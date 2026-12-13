@@ -1,82 +1,79 @@
-/* Shared Game Core: Persistent Ranks/Scores, WebAudio SFX, Particle Pool, Floating Combat Text, Quests */
+/* Shared Workspace Core: Persistent Scores, WebAudio Feedback, Particles, Floating Text & Project Directory */
 (function (global) {
   const STORAGE_KEY = "sv_arcade_profile_v1";
 
   const RANKS = [
-    { min: 0, label: "RECON_01" },
-    { min: 150, label: "SYS_02" },
-    { min: 350, label: "NET_03" },
-    { min: 650, label: "CORE_04" },
-    { min: 1000, label: "APEX_05" },
-    { min: 1600, label: "TITAN_06" },
-    { min: 2500, label: "LEGEND_07" },
+    { min: 0, label: "Systems Engineer" },
+    { min: 250, label: "Builder · Tier 2" },
+    { min: 700, label: "Systems · Tier 3" },
+    { min: 1500, label: "Architect · Tier 4" },
   ];
 
   const QUESTS = [
     {
-      id: "swiftdesk", num: 1, tag: "BOSS QUEST // S-RANK", title: "SwiftDesk",
+      id: "swiftdesk", num: 1, tag: "Flagship · Cross-Platform", title: "SwiftDesk",
       x: 800, y: 185, radius: 52, isBoss: true, rewardXp: 200,
       tech: ["Python", "Kotlin", "Jetpack Compose", "FastAPI", "DXGI <=60FPS", "X25519 + AES-256"],
-      desc: "Free, ultra-fast E2EE remote desktop for Windows and Android (Laptop ↔ Laptop, Mobile ↔ Mobile, Laptop ↔ Mobile) over LAN/Wi-Fi and Internet Wireless.",
-      extra: "Features 4-tier transport, 35s resume after drops, and pixel-accurate Android accessibility cursor.",
+      desc: "Low-latency, end-to-end encrypted remote desktop for Windows and Android (Laptop ↔ Laptop, Mobile ↔ Mobile, Laptop ↔ Mobile) over LAN/Wi-Fi and internet wireless.",
+      extra: "Includes 4-tier transport fallback, 35s resume after connection drops, and pixel-accurate Android accessibility pointer mapping.",
       url: "https://github.com/Sanidhya-Vashishth-2003/SwiftDesk",
     },
     {
-      id: "parekh", num: 2, tag: "QUEST 01 // WEB OPS", title: "parekh-consultancy-service",
+      id: "parekh", num: 2, tag: "01 · Web Platform", title: "parekh-consultancy-service",
       x: 270, y: 270, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["HTML5", "CSS3", "Responsive Web"],
-      desc: "Production client website built for Parekh Consultancy Service, a tax consultant and financial advisory firm.",
-      extra: "Structured service navigation and direct consultation workflows.",
+      desc: "Production client website built for Parekh Consultancy Service, a tax consultancy and financial advisory practice.",
+      extra: "Structured service navigation paired with direct client consultation flows.",
       url: "https://github.com/Sanidhya-Vashishth-2003/parekh-consultancy-service",
     },
     {
-      id: "astronaveen", num: 3, tag: "QUEST 02 // FRONTEND", title: "Astronaveen",
+      id: "astronaveen", num: 3, tag: "02 · Frontend App", title: "Astronaveen",
       x: 340, y: 740, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["React", "JavaScript", "Component UI"],
-      desc: "Interactive frontend web application built with modular React components and responsive state transitions.",
-      extra: "Clean visual flow tailored for interactive client presentation.",
+      desc: "Interactive web application engineered with modular React components and responsive state transitions.",
+      extra: "Designed with structured views for interactive client presentation.",
       url: "https://github.com/Sanidhya-Vashishth-2003/Astronaveen",
     },
     {
-      id: "fullstack", num: 4, tag: "QUEST 03 // FULL-STACK", title: "frontend + backend",
+      id: "fullstack", num: 4, tag: "03 · Full-Stack", title: "frontend + backend",
       x: 1330, y: 270, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["JavaScript", "Node.js", "REST APIs"],
-      desc: "Separated client frontend and Node.js backend service modules structured for scalable full-stack workflows.",
-      extra: "Includes both frontend UI and companion backend repository.",
+      desc: "Decoupled client frontend and Node.js backend service modules structured for maintainable full-stack workflows.",
+      extra: "Pairs both UI client source and companion backend REST services.",
       url: "https://github.com/Sanidhya-Vashishth-2003/frontend",
       secondaryUrl: "https://github.com/Sanidhya-Vashishth-2003/backend",
     },
     {
-      id: "java", num: 5, tag: "QUEST 04 // OOP ARSENAL", title: "JAVA_Programs",
+      id: "java", num: 5, tag: "04 · OOP Architecture", title: "JAVA_Programs",
       x: 1260, y: 740, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["Java", "OOP", "Data Structures"],
-      desc: "Object-oriented Java programs tackling core abstractions, algorithms, and classical problem-solving sets.",
-      extra: "Strong emphasis on clean class hierarchies and modularity.",
+      desc: "Object-oriented Java implementations covering core abstractions, algorithms, and classical problem sets.",
+      extra: "Emphasis on clean class hierarchies and modular problem solving.",
       url: "https://github.com/Sanidhya-Vashishth-2003/JAVA_Programs",
     },
     {
-      id: "python", num: 6, tag: "QUEST 05 // AUTOMATION", title: "Python-Programming",
+      id: "python", num: 6, tag: "05 · Scripting", title: "Python-Programming",
       x: 560, y: 815, radius: 38, isBoss: false, rewardXp: 100,
-      tech: ["Python", "Utilities", "Logic"],
-      desc: "Modular Python scripts, utility tools, and foundational problem-solving modules written for readability.",
-      extra: "Covers core language idioms, automation, and algorithmic drills.",
+      tech: ["Python", "Utilities", "Algorithms"],
+      desc: "Modular Python automation scripts, utilities, and structured foundational logic modules.",
+      extra: "Covers core Python idioms, file processing, and algorithmic exercises.",
       url: "https://github.com/Sanidhya-Vashishth-2003/Python-Programming",
     },
     {
-      id: "cpp", num: 7, tag: "QUEST 06 // SYSTEMS CORE", title: "C-Programming-",
+      id: "cpp", num: 7, tag: "06 · Systems Core", title: "C-Programming-",
       x: 1040, y: 815, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["C", "C++", "Memory & DSA"],
-      desc: "Low-level C and C++ implementations covering memory control, pointers, data structures, and systems fundamentals.",
-      extra: "Hands-on foundation in low-level algorithmic performance.",
+      desc: "Low-level C and C++ implementations covering memory management, pointers, data structures, and systems fundamentals.",
+      extra: "Hands-on foundation in low-level data structures and execution performance.",
       url: "https://github.com/Sanidhya-Vashishth-2003/C-Programming-",
     },
   ];
 
   const MODES = [
-    { id: "patrol", num: "01", name: "SECTOR PATROL", tag: "EXPLORE & SHOOT", desc: "Free-roam cyber-drone explorer. Blast Glitch Drones, collect Data Packets, and scan all 7 repo portals." },
-    { id: "breaker", num: "02", name: "CORE BREAKER", tag: "PHYSICS ARCADE", desc: "High-speed neon brick-breaker with aimable paddle physics, Multi-Ball x3 splits, Wide Shield, & Dual Lasers." },
-    { id: "runner", num: "03", name: "SKYLINE DASH", tag: "ROOFTOP PARKOUR", desc: "Multi-layer cyber-city parkour. Double-jump plasma gates, vault sky-bridges, slide under razor saws & unleash ⚡ Overdrive." },
-    { id: "drift", num: "04", name: "NITRO DRIFT", tag: "HIGHWAY RACER", desc: "4-lane night expressway street racer. Weave traffic at high speed, snag Nitro cans, and smash ⚡ Takedowns." },
+    { id: "patrol", num: "01", name: "Project Navigator", tag: "Interactive Map", desc: "Explore a 2D map of 7 shipped repositories, clear active nodes, and inspect project architectures." },
+    { id: "breaker", num: "02", name: "Brick Breaker", tag: "Physics Arcade", desc: "Precision paddle-and-ball arcade physics featuring multi-ball splits, wide paddle, and dual-beam upgrades." },
+    { id: "runner", num: "03", name: "Skyline Runner", tag: "Side-Scrolling", desc: "Multi-layer night cityscape runner with sky-bridges, obstacle slides, and magnetic boost cells." },
+    { id: "drift", num: "04", name: "Highway Express", tag: "Traffic Racer", desc: "Four-lane expressway traffic dodger with boost pacing, lane tracking, and slipstream passing." },
   ];
 
   function loadSave() {
@@ -143,16 +140,16 @@
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           const presets = {
-            shoot: [520, 320, 0.07, "sawtooth", 0.045],
-            hit: [240, 140, 0.11, "square", 0.05],
-            brick: [640, 440, 0.07, "triangle", 0.05],
-            pickup: [680, 960, 0.11, "sine", 0.055],
-            jump: [300, 560, 0.11, "triangle", 0.05],
-            dash: [420, 220, 0.09, "sawtooth", 0.04],
-            turret: [480, 720, 0.09, "triangle", 0.045],
-            boss: [520, 990, 0.24, "triangle", 0.06],
-            damage: [180, 80, 0.19, "sawtooth", 0.06],
-            rankup: [587, 1046, 0.28, "square", 0.055],
+            shoot: [480, 300, 0.06, "triangle", 0.04],
+            hit: [240, 140, 0.10, "sine", 0.045],
+            brick: [600, 420, 0.06, "triangle", 0.045],
+            pickup: [660, 880, 0.10, "sine", 0.045],
+            jump: [300, 520, 0.10, "triangle", 0.045],
+            dash: [400, 240, 0.08, "triangle", 0.04],
+            turret: [460, 680, 0.08, "triangle", 0.04],
+            boss: [520, 920, 0.22, "sine", 0.05],
+            damage: [180, 90, 0.16, "triangle", 0.05],
+            rankup: [587, 988, 0.24, "sine", 0.05],
           };
           const [f0, f1, dur, type, vol] = presets[kind] || presets.pickup;
           osc.type = type;
@@ -193,10 +190,10 @@
         const rankedUp = nextRankIdx > core.rankIdx;
         if (rankedUp) {
           core.rankIdx = nextRankIdx;
-          core.toast(`RANK UP! PROMOTED -> ${RANKS[core.rankIdx].label}`, "mint");
+          core.toast(`Milestone reached: ${RANKS[core.rankIdx].label}`, "mint");
           core.sfx("rankup");
         } else if (reason) {
-          core.toast(`+${pts} XP (${reason})`, tone || "");
+          core.toast(`+${pts} pts · ${reason}`, tone || "");
         }
         core.save();
         if (core.onUiSync) core.onUiSync(rankedUp);
@@ -215,7 +212,7 @@
             vy: Math.sin(a) * spd,
             life: 0.42 + Math.random() * 0.2,
             maxLife: 0.62,
-            size: 2.5 + Math.random() * 3,
+            size: 2.5 + Math.random() * 2.5,
             color,
           });
         }
@@ -224,11 +221,11 @@
       floatText(x, y, text, color) {
         if (core.reducedMotion) return;
         if (core.floaters.length > 30) core.floaters.shift();
-        core.floaters.push({ x, y, text, color: color || "#FBBF24", life: 0.75 });
+        core.floaters.push({ x, y, text, color: color || "#60A5FA", life: 0.75 });
       },
 
       kickShake(amount) {
-        if (!core.reducedMotion) core.shake = Math.min(12, Math.max(core.shake, amount));
+        if (!core.reducedMotion) core.shake = Math.min(10, Math.max(core.shake, amount));
       },
 
       updateEffects(dt) {
@@ -257,7 +254,7 @@
           ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
         });
         ctx.globalAlpha = 1;
-        ctx.font = "700 13px Consolas, monospace";
+        ctx.font = "600 12px 'JetBrains Mono', Consolas, monospace";
         ctx.textAlign = "center";
         core.floaters.forEach((f) => {
           ctx.fillStyle = f.color;
@@ -268,7 +265,7 @@
       },
 
       drawGrid(ctx, w, h, step, offsetX, offsetY) {
-        ctx.strokeStyle = "#171D28";
+        ctx.strokeStyle = "#161E2E";
         ctx.lineWidth = 1;
         const sx = -(offsetX || 0) % step;
         const sy = -(offsetY || 0) % step;

@@ -51,7 +51,7 @@
 
   function syncTopHud(rankedUp) {
     rankChip.textContent = core.RANKS[core.rankIdx].label;
-    comboChip.textContent = `x${core.combo} COMBO`;
+    comboChip.textContent = `${core.combo}× Multiplier`;
     const curFloor = core.RANKS[core.rankIdx].min;
     const nextCeil = core.RANKS[Math.min(core.RANKS.length - 1, core.rankIdx + 1)].min;
     const pct = nextCeil > curFloor ? Math.min(100, ((core.xp - curFloor) / (nextCeil - curFloor)) * 100) : 100;
@@ -63,15 +63,15 @@
         round: 1,
         duration: 340,
         easing: "cubicBezier(0.22, 1, 0.36, 1)",
-        update: () => { xpVal.textContent = `${core.displayXp} XP`; },
+        update: () => { xpVal.textContent = `${core.displayXp} pts`; },
       });
       anime({ targets: xpFill, width: `${pct}%`, duration: 340, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
       if (rankedUp) {
-        anime({ targets: rankChip, scale: [1, 1.14, 1], duration: 360, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
+        anime({ targets: rankChip, scale: [1, 1.08, 1], duration: 320, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
       }
     } else {
       core.displayXp = core.xp;
-      xpVal.textContent = `${core.xp} XP`;
+      xpVal.textContent = `${core.xp} pts`;
       xpFill.style.width = `${pct}%`;
     }
   }
@@ -92,10 +92,10 @@
   core.onRenderInspector = renderQuestList;
 
   const MODE_THUMBS = {
-    patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#18202C"/><line x1="140" y1="0" x2="140" y2="76" stroke="#18202C"/><polygon points="222,18 242,18 252,28 252,48 242,58 222,58 212,48 212,28" fill="#1A202B" stroke="#FF5E3A" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#F59E0B" stroke="#FBBF24" stroke-width="1.2"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#FBBF24"/><polygon points="164,26 176,38 164,50 152,38" fill="#FF5E3A"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#34D399"/></svg>`,
-    breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#F59E0B"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#F59E0B"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#34D399"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#34D399"/><circle cx="116" cy="44" r="5" fill="#FBBF24"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#34D399"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#F59E0B"/></svg>`,
-    runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><circle cx="242" cy="24" r="14" fill="none" stroke="#F59E0B" stroke-opacity="0.35"/><rect x="18" y="20" width="24" height="42" fill="#101520"/><rect x="52" y="14" width="26" height="48" fill="#141B27"/><rect x="52" y="14" width="26" height="2" fill="#34D399"/><rect x="128" y="34" width="44" height="4" fill="#34D399"/><line x1="0" y1="62" x2="280" y2="62" stroke="#F59E0B" stroke-width="2.5"/><path d="M 38 38 Q 48 32 56 26" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/><polygon points="56,24 65,26 63,37 54,37" fill="#F59E0B"/><circle cx="61" cy="19" r="4" fill="#F3F6FA"/><rect x="112" y="42" width="5" height="20" fill="#FF5E3A"/><circle cx="198" cy="34" r="9" fill="#1A202B" stroke="#FF5E3A" stroke-width="2" stroke-dasharray="3 2"/><polygon points="150,20 155,23 155,28 150,31 145,28 145,23" fill="#F59E0B"/></svg>`,
-    drift: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="74" y="0" width="132" height="76" fill="#12161F"/><rect x="70" y="0" width="4" height="76" fill="#F59E0B"/><rect x="206" y="0" width="4" height="76" fill="#F59E0B"/><line x1="118" y1="0" x2="118" y2="76" stroke="#334155" stroke-dasharray="10 8"/><line x1="162" y1="0" x2="162" y2="76" stroke="#334155" stroke-dasharray="10 8"/><polygon points="104,58 92,70 116,70" fill="#34D399" opacity="0.5"/><rect x="96" y="34" width="16" height="28" rx="4" fill="#F59E0B"/><rect x="132" y="10" width="16" height="28" rx="4" fill="#38BDF8"/><rect x="174" y="24" width="18" height="34" rx="3" fill="#475569"/><rect x="98" y="60" width="5" height="9" fill="#34D399"/><rect x="105" y="60" width="5" height="9" fill="#34D399"/></svg>`,
+    patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#182232"/><line x1="140" y1="0" x2="140" y2="76" stroke="#182232"/><circle cx="232" cy="38" r="18" fill="#182232" stroke="#3B82F6" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#60A5FA"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#93C5FD"/><circle cx="164" cy="38" r="9" fill="#EF4444" fill-opacity="0.85"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#10B981"/></svg>`,
+    breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#38BDF8"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#38BDF8"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#10B981"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#10B981"/><circle cx="116" cy="44" r="5" fill="#F8FAFC"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#10B981"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#60A5FA"/></svg>`,
+    runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><circle cx="242" cy="24" r="14" fill="none" stroke="#3B82F6" stroke-opacity="0.35"/><rect x="18" y="20" width="24" height="42" fill="#111827"/><rect x="52" y="14" width="26" height="48" fill="#182232"/><rect x="52" y="14" width="26" height="2" fill="#10B981"/><rect x="128" y="34" width="44" height="4" rx="2" fill="#10B981"/><line x1="0" y1="62" x2="280" y2="62" stroke="#3B82F6" stroke-width="2.5"/><path d="M 38 38 Q 48 32 56 26" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/><rect x="55" y="25" width="10" height="13" rx="2" fill="#60A5FA"/><circle cx="60" cy="19" r="4" fill="#F8FAFC"/><rect x="112" y="42" width="5" height="20" fill="#EF4444"/><circle cx="198" cy="34" r="9" fill="#182232" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="3 2"/></svg>`,
+    drift: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="74" y="0" width="132" height="76" fill="#111827"/><rect x="70" y="0" width="4" height="76" fill="#3B82F6"/><rect x="206" y="0" width="4" height="76" fill="#3B82F6"/><line x1="118" y1="0" x2="118" y2="76" stroke="#273449" stroke-dasharray="10 8"/><line x1="162" y1="0" x2="162" y2="76" stroke="#273449" stroke-dasharray="10 8"/><polygon points="104,58 92,70 116,70" fill="#10B981" opacity="0.45"/><rect x="96" y="34" width="16" height="28" rx="4" fill="#60A5FA"/><rect x="132" y="10" width="16" height="28" rx="4" fill="#CBD5E1"/><rect x="174" y="24" width="18" height="34" rx="3" fill="#475569"/></svg>`,
   };
 
   function resolveInitialMode() {
@@ -153,7 +153,7 @@
 
   function renderQuestList() {
     const cleared = core.discovered.size;
-    clearedText.textContent = `${cleared}/7 CLEARED`;
+    clearedText.textContent = `${cleared}/7 Reviewed`;
     mobCleared.textContent = `${cleared}/7`;
 
     const filtered = core.QUESTS.filter((q) => {
@@ -167,8 +167,8 @@
       const empty = document.createElement("div");
       empty.className = "empty-state";
       empty.innerHTML = questFilter === "pending"
-        ? `<div>ALL 7 PORTALS SCANNED!</div><button class="hud-btn" id="resetRadarBtn" type="button">RESET RADAR</button>`
-        : `<div>NO SECTORS MATCHED YET — PLAY SECTOR PATROL TO SCAN.</div>`;
+        ? `<div>All 7 repositories reviewed!</div><button class="hud-btn" id="resetRadarBtn" type="button">Reset Progress</button>`
+        : `<div>No repositories reviewed yet — explore the 2D map to inspect modules.</div>`;
       questListEl.appendChild(empty);
       const rb = document.getElementById("resetRadarBtn");
       if (rb) {
@@ -178,7 +178,7 @@
           questFilter = "all";
           syncFilterButtons();
           renderQuestList();
-          core.toast("RADAR RESET", "");
+          core.toast("Progress reset", "");
         });
       }
       return;
@@ -189,18 +189,18 @@
       const card = document.createElement("div");
       card.className = `quest-card ${q.isBoss ? "boss" : ""} ${isCleared ? "cleared" : ""}`;
       const badgeClass = isCleared ? "cleared" : q.isBoss ? "boss" : "pending";
-      const badgeLabel = isCleared ? "CLEARED" : q.isBoss ? "BOSS S-RANK" : `+${q.rewardXp} XP`;
+      const badgeLabel = isCleared ? "Reviewed" : q.isBoss ? "Flagship" : `+${q.rewardXp} pts`;
       card.innerHTML = `
         <div class="qc-top">
-          <span style="color:${q.isBoss ? "#FF7E5F" : "#8E9BB0"}">[${q.num}] ${q.tag}</span>
+          <span style="color:${q.isBoss ? "#60A5FA" : "#94A3B8"}">${q.tag}</span>
           <span class="qc-badge ${badgeClass}">${badgeLabel}</span>
         </div>
         <div class="qc-title">${q.title}</div>
         <p class="qc-desc">${q.desc}</p>
         <div class="qc-actions">
-          <button class="qc-btn warp-btn" type="button">WARP</button>
-          <button class="qc-btn inspect-btn" type="button">INSPECT</button>
-          <a class="qc-btn" href="${q.url}" target="_blank" rel="noopener noreferrer">REPO ↗</a>
+          <button class="qc-btn warp-btn" type="button">Focus</button>
+          <button class="qc-btn inspect-btn" type="button">Details</button>
+          <a class="qc-btn" href="${q.url}" target="_blank" rel="noopener noreferrer">Source ↗</a>
         </div>
       `;
       card.querySelector(".warp-btn").addEventListener("click", () => {
@@ -230,7 +230,7 @@
     core.modalOpen = true;
     if (!core.discovered.has(portal.id)) {
       core.discovered.add(portal.id);
-      core.gainXp(portal.rewardXp, `${portal.title} SCANNED`, portal.isBoss ? "coral" : "mint", false);
+      core.gainXp(portal.rewardXp, `${portal.title} inspected`, portal.isBoss ? "" : "mint", false);
       core.sfx("boss");
       renderQuestList();
     }
@@ -259,13 +259,13 @@
       <div class="hub-card ${core.mode === m.id ? "active" : ""}">
         <div class="hub-art">${MODE_THUMBS[m.id] || ""}</div>
         <div class="hub-top">
-          <span class="hub-num">${m.num} // ${m.tag}</span>
-          <span class="hub-best">BEST: ${core.best[m.id] || 0}</span>
+          <span class="hub-num">${m.num} · ${m.tag}</span>
+          <span class="hub-best">Best: ${core.best[m.id] || 0}</span>
         </div>
         <h3 class="hub-title">${m.name}</h3>
         <p class="hub-desc">${m.desc}</p>
-        <button class="hud-btn hud-btn-amber hub-play" data-launch="${m.id}" type="button">
-          ${core.mode === m.id ? "PLAY / RESUME ▸" : "PLAY THIS GAME ▸"}
+        <button class="hud-btn hud-btn-primary hub-play" data-launch="${m.id}" type="button">
+          ${core.mode === m.id ? "Resume Demo →" : "Open Demo →"}
         </button>
       </div>
     `).join("");
@@ -308,21 +308,21 @@
 
   // Defense Tools hidden (removed in favor of Nitro Drift)
 
-  // Sound & Motion Toggles
+  // Audio & Motion Toggles
   document.getElementById("soundBtn").addEventListener("click", (e) => {
     core.soundOn = !core.soundOn;
     e.currentTarget.setAttribute("aria-pressed", String(core.soundOn));
-    e.currentTarget.textContent = core.soundOn ? "SFX: ON" : "SFX: OFF";
+    e.currentTarget.textContent = core.soundOn ? "Audio: On" : "Audio: Off";
     e.currentTarget.classList.toggle("active", core.soundOn);
     if (core.soundOn) core.sfx("pickup");
   });
   const motionBtn = document.getElementById("motionBtn");
   motionBtn.setAttribute("aria-pressed", String(core.reducedMotion));
-  motionBtn.textContent = core.reducedMotion ? "MOTION: OFF" : "MOTION: ON";
+  motionBtn.textContent = core.reducedMotion ? "Motion: Off" : "Motion: On";
   motionBtn.addEventListener("click", () => {
     core.reducedMotion = !core.reducedMotion;
     motionBtn.setAttribute("aria-pressed", String(core.reducedMotion));
-    motionBtn.textContent = core.reducedMotion ? "MOTION: OFF" : "MOTION: ON";
+    motionBtn.textContent = core.reducedMotion ? "Motion: Off" : "Motion: On";
   });
 
   document.getElementById("mobileQuestToggle").addEventListener("click", () => inspectorPanel.classList.toggle("open"));
@@ -406,8 +406,8 @@
     canvas.style.display = "none";
     const fb = document.getElementById("canvasFallback");
     fb.classList.add("active");
-    fb.innerHTML = `<h2 style="font-family:var(--disp);margin-top:0;">Quest Sector Directory</h2>` +
-      core.QUESTS.map((q) => `<p><a href="${q.url}" target="_blank" rel="noopener noreferrer" style="color:var(--amber-bright);font-family:var(--mono);">${q.title}</a> — ${q.desc}</p>`).join("");
+    fb.innerHTML = `<h2 style="font-family:var(--sans);margin-top:0;">Project Repository Directory</h2>` +
+      core.QUESTS.map((q) => `<p><a href="${q.url}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright);font-family:var(--mono);">${q.title}</a> — ${q.desc}</p>`).join("");
     renderQuestList();
     syncTopHud(false);
     return;
@@ -439,16 +439,16 @@
     if (core.mode === "patrol") {
       const np = modes.patrol.getNearbyPortal();
       if (np) {
-        scanPrompt.textContent = window.innerWidth <= 640 ? `SCAN [${np.title}] ▸` : `SCAN [${np.title}] — PRESS E / CLICK`;
+        scanPrompt.textContent = window.innerWidth <= 640 ? `Inspect ${np.title}` : `Inspect ${np.title} (E or Click)`;
         scanPrompt.classList.add("visible");
         touchScanBtn.classList.add("ready");
         touchScanBtn.disabled = false;
-        touchScanBtn.textContent = `SCAN ${np.isBoss ? "BOSS" : "PORTAL"}`;
+        touchScanBtn.textContent = "Inspect Details";
       } else {
         scanPrompt.classList.remove("visible");
         touchScanBtn.classList.remove("ready");
         touchScanBtn.disabled = true;
-        touchScanBtn.textContent = "MOVE TO PORTAL";
+        touchScanBtn.textContent = "Move Near Node";
       }
     }
 
@@ -457,7 +457,7 @@
     statA.textContent = st.a;
     statB.textContent = st.b;
     statC.textContent = st.c;
-    statBest.textContent = `BEST: ${st.best}`;
+    statBest.textContent = `Best: ${st.best}`;
 
     // Render active canvas
     const dpr = canvas.width / Math.max(1, canvas.clientWidth);
@@ -465,7 +465,7 @@
     const ch = canvas.clientHeight;
     ctx.save();
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = "#0C0E12";
+    ctx.fillStyle = "#0B0F17";
     ctx.fillRect(0, 0, cw, ch);
     if (core.shake > 0.2) {
       ctx.translate((Math.random() - 0.5) * core.shake, (Math.random() - 0.5) * core.shake);

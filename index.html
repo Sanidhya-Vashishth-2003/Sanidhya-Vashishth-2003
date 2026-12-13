@@ -4,27 +4,31 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" href="data:," />
-  <title>SANIDHYA // ARCADE — 4 Playable Tactical Games</title>
+  <title>Sanidhya Vashishth — Interactive Project Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #0C0E12;
-      --bg-surface: #13171F;
-      --bg-elevated: #1A202B;
-      --bg-hover: #222938;
-      --ink-primary: #F3F6FA;
+      --bg-canvas: #0B0F17;
+      --bg-surface: #111827;
+      --bg-elevated: #182232;
+      --bg-hover: #1F2B3E;
+      --ink-primary: #F8FAFC;
       --ink-secondary: #CBD5E1;
-      --ink-muted: #8E9BB0;
-      --ink-on-fill: #0C0E12;
-      --amber: #F59E0B;
-      --amber-bright: #FBBF24;
-      --coral: #FF5E3A;
-      --coral-text: #FF7E5F;
-      --mint: #34D399;
-      --border-hairline: #2A3344;
-      --border-control: #64748B;
-      --disp: 'Bahnschrift', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      --sans: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-      --mono: 'Cascadia Code', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      --ink-muted: #94A3B8;
+      --ink-on-fill: #FFFFFF;
+      --accent: #3B82F6;
+      --accent-bright: #60A5FA;
+      --accent-dark: #1E3A8A;
+      --coral: #EF4444;
+      --coral-text: #F87171;
+      --mint: #10B981;
+      --mint-text: #34D399;
+      --border-hairline: #1E293B;
+      --border-control: #334155;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -32,78 +36,79 @@
       margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
       background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--sans);
       user-select: none; -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
     }
 
     .shell {
-      display: grid; grid-template-rows: 46px 38px 1fr; height: 100dvh; width: 100%; overflow: hidden;
+      display: grid; grid-template-rows: 50px 42px 1fr; height: 100dvh; width: 100%; overflow: hidden;
     }
 
-    /* Row 1: Top Telemetry Bar */
+    /* Row 1: Top Header Bar */
     header.hud-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 0 12px; background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 14px; background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline);
       min-width: 0; z-index: 25;
     }
-    .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .callsign {
-      font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
-      color: var(--amber-bright); white-space: nowrap; display: flex; align-items: center; gap: 6px;
+      font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+      color: var(--ink-primary); white-space: nowrap; display: flex; align-items: center; gap: 8px;
     }
     .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
     .rank-chip {
-      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 8px;
-      background: #332A1C; border: 1px solid #8F6114; color: var(--amber-bright);
-      border-radius: 2px; white-space: nowrap;
+      font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 3px 9px;
+      background: var(--bg-elevated); border: 1px solid var(--border-control); color: var(--accent-bright);
+      border-radius: 6px; white-space: nowrap;
     }
-    .xp-wrap { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; }
+    .xp-wrap { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
     .xp-track {
-      width: 96px; height: 8px; background: var(--bg-canvas); border: 1px solid var(--border-control);
-      border-radius: 1px; overflow: hidden; flex-shrink: 0;
+      width: 92px; height: 6px; background: var(--bg-canvas); border: 1px solid var(--border-control);
+      border-radius: 99px; overflow: hidden; flex-shrink: 0;
     }
-    .xp-fill { height: 100%; width: 0%; background: var(--amber); }
-    .xp-val { font-variant-numeric: tabular-nums; color: var(--amber-bright); font-weight: 700; white-space: nowrap; }
+    .xp-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 99px; }
+    .xp-val { font-variant-numeric: tabular-nums; color: var(--ink-secondary); font-weight: 600; white-space: nowrap; }
     .combo-chip {
-      font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 6px;
-      border-radius: 2px; background: rgba(52, 211, 153, 0.14); border: 1px solid #257E62;
-      color: var(--mint); white-space: nowrap;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 3px 8px;
+      border-radius: 6px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--mint-text); white-space: nowrap;
     }
 
     .hud-btn {
-      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-      padding: 5px 9px; border-radius: 3px; border: 1px solid var(--border-control);
+      font-family: var(--sans); font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border-control);
       background: var(--bg-elevated); color: var(--ink-primary); cursor: pointer;
       text-decoration: none; white-space: nowrap; transition: border-color 140ms ease, background-color 140ms ease;
     }
-    .hud-btn:hover { background: var(--bg-hover); border-color: var(--amber); }
-    .hud-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--amber-bright); }
-    .hud-btn.active { border-color: var(--amber); color: var(--amber-bright); }
-    .hud-btn-amber { background: var(--amber); border-color: var(--amber); color: var(--ink-on-fill); }
-    .hud-btn-amber:hover { background: var(--amber-bright); border-color: var(--amber-bright); }
+    .hud-btn:hover { background: var(--bg-hover); border-color: var(--accent-bright); }
+    .hud-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-bright); }
+    .hud-btn.active { border-color: var(--accent); color: var(--accent-bright); }
+    .hud-btn-primary { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
+    .hud-btn-primary:hover { background: #1D4ED8; border-color: #60A5FA; }
     .mobile-only { display: none; }
 
-    /* Row 2: 4-Cartridge Game Switcher Bar */
+    /* Row 2: Mode Navigation Bar */
     nav.mode-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 0 12px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-control);
+      padding: 0 14px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline);
       overflow-x: auto; scrollbar-width: none; min-width: 0;
     }
     nav.mode-bar::-webkit-scrollbar { display: none; }
     .mode-tabs { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .mode-tab {
-      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-      padding: 5px 11px; border-radius: 2px; border: 1px solid var(--border-hairline);
-      background: var(--bg-surface); color: var(--ink-muted); cursor: pointer; white-space: nowrap;
+      font-family: var(--sans); font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--ink-muted); cursor: pointer; white-space: nowrap;
       transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
     }
-    .mode-tab:hover { color: var(--ink-primary); border-color: var(--border-control); }
+    .mode-tab:hover { color: var(--ink-primary); background: var(--bg-surface); }
     .mode-tab.active {
-      background: #332A1C; border-color: var(--amber); color: var(--amber-bright);
+      background: var(--bg-elevated); border-color: var(--border-control); color: var(--accent-bright);
     }
-    .mode-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--amber-bright); }
+    .mode-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-bright); }
 
     /* Row 3: Workspace Split */
     .workspace {
-      display: grid; grid-template-columns: 1fr 332px; height: 100%; min-height: 0; min-width: 0; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 336px; height: 100%; min-height: 0; min-width: 0; overflow: hidden;
     }
 
     .arena-pane {
@@ -114,148 +119,140 @@
 
     .arena-hint {
       position: absolute; left: 14px; bottom: 12px; pointer-events: none;
-      background: rgba(19, 23, 31, 0.9); border: 1px solid var(--border-hairline);
-      padding: 6px 11px; border-radius: 3px; font-family: var(--mono); font-size: 11px; color: var(--ink-muted);
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border-hairline);
+      padding: 6px 12px; border-radius: 6px; font-family: var(--sans); font-size: 11.5px; color: var(--ink-muted);
       max-width: calc(100% - 28px);
     }
-    .arena-hint strong { color: var(--ink-primary); }
+    .arena-hint strong { color: var(--ink-primary); font-weight: 600; }
 
     .scan-prompt {
-      position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%);
-      display: none; align-items: center; gap: 8px; padding: 8px 14px;
-      background: var(--amber); color: var(--ink-on-fill); border: 2px solid var(--amber-bright);
-      border-radius: 3px; font-family: var(--mono); font-size: 12px; font-weight: 700;
-      cursor: pointer; z-index: 12; white-space: nowrap;
+      position: absolute; left: 50%; bottom: 54px; transform: translateX(-50%);
+      display: none; align-items: center; gap: 8px; padding: 8px 16px;
+      background: #2563EB; color: #FFFFFF; border: 1px solid #60A5FA;
+      border-radius: 8px; font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; z-index: 12; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
     .scan-prompt.visible { display: inline-flex; }
 
     .toast-feed {
-      position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 5px;
       pointer-events: none; z-index: 15; width: 92%; max-width: 440px;
     }
     .toast-item {
-      background: rgba(19, 23, 31, 0.95); border: 1px solid var(--amber);
-      color: var(--ink-primary); padding: 6px 12px; border-radius: 3px;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 700; text-align: center;
+      background: rgba(17, 24, 39, 0.96); border: 1px solid var(--border-control);
+      color: var(--ink-primary); padding: 7px 14px; border-radius: 8px;
+      font-family: var(--sans); font-size: 12px; font-weight: 600; text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
-    .toast-item.mint { border-color: var(--mint); color: var(--mint); }
+    .toast-item.mint { border-color: var(--mint); color: var(--mint-text); }
     .toast-item.coral { border-color: var(--coral); color: var(--coral-text); }
 
     /* Right Inspector Sidebar */
     aside.inspector {
       display: flex; flex-direction: column; min-height: 0; min-width: 0;
-      background: var(--bg-surface); border-left: 1px solid var(--border-control);
+      background: var(--bg-surface); border-left: 1px solid var(--border-hairline);
     }
     .inspector-head {
-      padding: 11px 13px; border-bottom: 1px solid var(--border-hairline);
-      display: flex; flex-direction: column; gap: 9px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border-hairline);
+      display: flex; flex-direction: column; gap: 10px;
     }
     .minimap-wrap {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 3px; padding: 7px 9px;
+      background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 8px 10px;
     }
-    canvas#minimapCanvas { width: 128px; height: 80px; display: block; border: 1px solid var(--border-hairline); background: #090B0E; flex-shrink: 0; }
+    canvas#minimapCanvas { width: 128px; height: 80px; display: block; border-radius: 4px; border: 1px solid var(--border-hairline); background: #090D14; flex-shrink: 0; }
     .mini-stats { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 10.8px; min-width: 0; flex: 1; }
     .mini-stats span { color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .defense-tools {
-      display: none; grid-template-columns: repeat(2, 1fr); gap: 6px;
-    }
-    .tool-btn {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 6px;
-      border-radius: 2px; border: 1px solid var(--border-control); background: var(--bg-elevated);
-      color: var(--ink-primary); cursor: pointer;
-    }
-    .tool-btn[aria-pressed="true"] { background: #332A1C; border-color: var(--amber); color: var(--amber-bright); }
+    .defense-tools { display: none; }
 
     .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .filter-btn {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 5px 4px;
+      font-family: var(--sans); font-size: 11px; font-weight: 600; padding: 6px 4px;
       background: var(--bg-elevated); border: 1px solid var(--border-hairline); color: var(--ink-muted);
-      border-radius: 2px; cursor: pointer;
+      border-radius: 6px; cursor: pointer;
     }
-    .filter-btn[aria-pressed="true"] { background: #332A1C; border-color: var(--amber); color: var(--amber-bright); }
+    .filter-btn[aria-pressed="true"] { background: #1E3A8A; border-color: var(--accent); color: #FFFFFF; }
 
     .quest-list {
-      flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 11px 13px;
-      display: flex; flex-direction: column; gap: 9px;
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .quest-card {
-      background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-left: 3px solid var(--amber);
-      border-radius: 3px; padding: 10px 11px; display: flex; flex-direction: column; gap: 6px;
+      background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-left: 3px solid var(--accent);
+      border-radius: 8px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
     }
-    .quest-card.boss { border-left-color: var(--coral); }
+    .quest-card.boss { border-left-color: #60A5FA; }
     .quest-card.cleared { border-left-color: var(--mint); }
     .quest-card:hover { background: var(--bg-hover); border-color: var(--border-control); }
     .qc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; }
-    .qc-badge { padding: 2px 6px; border-radius: 2px; font-weight: 700; }
-    .qc-badge.boss { background: var(--coral); color: var(--ink-on-fill); }
-    .qc-badge.pending { background: #332A1C; color: var(--amber-bright); border: 1px solid #8F6114; }
-    .qc-badge.cleared { background: rgba(52, 211, 153, 0.14); color: var(--mint); border: 1px solid #257E62; }
-    .qc-title { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink-primary); overflow-wrap: anywhere; }
-    .qc-desc { font-size: 11.8px; color: var(--ink-secondary); line-height: 1.4; margin: 0; }
-    .qc-actions { display: flex; gap: 6px; }
+    .qc-badge { padding: 2px 7px; border-radius: 5px; font-family: var(--sans); font-size: 10.5px; font-weight: 600; }
+    .qc-badge.boss { background: #1E3A8A; color: #DBEAFE; }
+    .qc-badge.pending { background: var(--bg-surface); color: var(--ink-muted); border: 1px solid var(--border-control); }
+    .qc-badge.cleared { background: rgba(16, 185, 129, 0.14); color: var(--mint-text); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .qc-title { font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--ink-primary); overflow-wrap: anywhere; }
+    .qc-desc { font-size: 12px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
+    .qc-actions { display: flex; gap: 6px; margin-top: 2px; }
     .qc-btn {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 4px 8px;
-      border-radius: 2px; border: 1px solid var(--border-control); background: var(--bg-surface);
+      font-family: var(--sans); font-size: 11px; font-weight: 600; padding: 5px 9px;
+      border-radius: 5px; border: 1px solid var(--border-control); background: var(--bg-surface);
       color: var(--ink-primary); cursor: pointer; text-decoration: none;
     }
-    .qc-btn:hover { border-color: var(--amber); color: var(--amber-bright); }
+    .qc-btn:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
 
     .empty-state {
       border: 1px dashed var(--border-control); padding: 20px 14px; text-align: center;
-      border-radius: 3px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted);
+      border-radius: 8px; font-family: var(--sans); font-size: 12px; color: var(--ink-muted);
       display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
 
     /* Mobile Adaptive Touch Controls Deck */
     .touch-deck {
-      display: none; background: var(--bg-surface); border-top: 1px solid var(--border-control);
+      display: none; background: var(--bg-surface); border-top: 1px solid var(--border-hairline);
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); z-index: 20;
     }
     .touch-row { display: none; width: 100%; align-items: center; justify-content: space-between; gap: 10px; }
     .dpad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 40px); gap: 4px; }
     .dpad-btn {
       width: 44px; height: 40px; background: var(--bg-elevated); border: 1px solid var(--border-control);
-      color: var(--ink-primary); font-family: var(--mono); font-size: 15px; font-weight: 700;
-      border-radius: 3px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer;
+      color: var(--ink-primary); font-family: var(--sans); font-size: 14px; font-weight: 700;
+      border-radius: 6px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer;
     }
-    .dpad-btn.active, .dpad-btn:active { background: var(--amber); color: var(--ink-on-fill); border-color: var(--amber-bright); }
+    .dpad-btn.active, .dpad-btn:active { background: var(--accent); color: #FFFFFF; border-color: var(--accent-bright); }
     .dpad-up { grid-column: 2; grid-row: 1; } .dpad-left { grid-column: 1; grid-row: 2; }
     .dpad-down { grid-column: 2; grid-row: 2; } .dpad-right { grid-column: 3; grid-row: 2; }
 
     .touch-actions { display: flex; flex-direction: column; gap: 6px; flex: 1; max-width: 170px; }
     .act-btn {
-      width: 100%; min-height: 42px; border-radius: 3px; border: 1px solid var(--border-control);
-      font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer;
+      width: 100%; min-height: 42px; border-radius: 8px; border: 1px solid var(--border-control);
+      font-family: var(--sans); font-size: 12.5px; font-weight: 600; cursor: pointer;
       background: var(--bg-elevated); color: var(--ink-primary); touch-action: none;
     }
     .act-btn.active, .act-btn:active { opacity: 0.9; }
-    .act-coral { background: var(--coral); border-color: var(--coral); color: var(--ink-on-fill); }
-    .act-amber { background: var(--amber); border-color: var(--amber-bright); color: var(--ink-on-fill); }
-    .act-mint { background: var(--mint); border-color: var(--mint); color: var(--ink-on-fill); }
+    .act-primary { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
+    .act-mint { background: #059669; border-color: #10B981; color: #FFFFFF; }
     .act-scan { background: var(--bg-elevated); color: var(--ink-muted); }
-    .act-scan.ready { background: var(--amber); border-color: var(--amber-bright); color: var(--ink-on-fill); }
+    .act-scan.ready { background: #2563EB; border-color: #60A5FA; color: #FFFFFF; }
 
     /* Modals */
     dialog.hud-modal {
       margin: auto; padding: 0; width: min(740px, calc(100vw - 24px));
-      background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--amber);
-      border-radius: 4px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78); overflow: hidden;
+      background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-control);
+      border-radius: 12px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); overflow: hidden;
     }
-    dialog.hud-modal::backdrop { background: rgba(6, 8, 12, 0.78); }
+    dialog.hud-modal::backdrop { background: rgba(6, 10, 18, 0.78); backdrop-filter: blur(4px); }
     .modal-head {
-      padding: 12px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-hairline);
+      padding: 13px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-hairline);
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .modal-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 86dvh; overflow-y: auto; }
-    .modal-title { font-family: var(--disp); font-size: 24px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
-    .modal-desc { font-size: 14px; line-height: 1.5; color: var(--ink-secondary); margin: 0; }
+    .modal-title { font-family: var(--sans); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
+    .modal-desc { font-size: 14px; line-height: 1.55; color: var(--ink-secondary); margin: 0; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 3px 8px;
-      background: var(--bg-canvas); border: 1px solid var(--border-hairline); color: var(--mint); border-radius: 2px;
+      font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 4px 9px;
+      background: var(--bg-canvas); border: 1px solid var(--border-hairline); color: var(--accent-bright); border-radius: 6px;
     }
     .modal-foot {
       padding: 12px 16px; border-top: 1px solid var(--border-hairline); background: var(--bg-canvas);
@@ -264,22 +261,22 @@
 
     .arcade-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .hub-card {
-      background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 3px;
-      padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+      background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 10px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
       transition: border-color 140ms ease, background-color 140ms ease;
     }
     .hub-card:hover { border-color: var(--border-control); background: var(--bg-hover); }
-    .hub-card.active { border-color: var(--amber); }
+    .hub-card.active { border-color: var(--accent); }
     .hub-art {
-      width: 100%; height: 54px; border-radius: 2px; border: 1px solid var(--border-hairline);
-      background: #0C0E12; overflow: hidden; display: block;
+      width: 100%; height: 54px; border-radius: 6px; border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas); overflow: hidden; display: block;
     }
     .hub-art svg { width: 100%; height: 100%; display: block; }
-    .hub-top { display: flex; justify-content: space-between; gap: 6px; font-family: var(--mono); font-size: 10.5px; }
-    .hub-num { color: var(--amber-bright); font-weight: 700; }
-    .hub-best { color: var(--mint); font-weight: 700; }
-    .hub-title { font-family: var(--disp); font-size: 19px; font-weight: 700; margin: 0; color: var(--ink-primary); }
-    .hub-desc { font-size: 12.2px; color: var(--ink-secondary); line-height: 1.4; margin: 0; }
+    .hub-top { display: flex; justify-content: space-between; gap: 6px; font-family: var(--mono); font-size: 11px; }
+    .hub-num { color: var(--accent-bright); font-weight: 600; }
+    .hub-best { color: var(--mint-text); font-weight: 600; }
+    .hub-title { font-family: var(--sans); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin: 0; color: var(--ink-primary); }
+    .hub-desc { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
     .hub-label-mob { display: none; }
 
     .canvas-fallback { display: none; padding: 20px; overflow-y: auto; height: 100%; }
@@ -293,24 +290,24 @@
       .arena-hint { display: none; }
       .scan-prompt { bottom: 12px; }
       aside.inspector {
-        position: fixed; inset: 84px 0 0 0; z-index: 40; border-left: none;
+        position: fixed; inset: 92px 0 0 0; z-index: 40; border-left: none;
         transform: translateY(105%); transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       aside.inspector.open { transform: translateY(0); }
     }
     @media (max-width: 600px) {
       .arcade-grid { grid-template-columns: 1fr; }
-      header.hud-bar { padding: 0 8px; gap: 6px; }
+      header.hud-bar { padding: 0 10px; gap: 6px; }
       .hud-left, .hud-right { gap: 5px; }
       .callsign-label, .xp-track, .combo-chip, .hub-label-desk { display: none; }
       .hub-label-mob { display: inline; }
-      .hud-btn { padding: 5px 7px; font-size: 10.5px; }
+      .hud-btn { padding: 5px 8px; font-size: 11px; }
       .rank-chip { padding: 2px 6px; font-size: 10.5px; }
       .xp-val { font-size: 11px; }
       nav.mode-bar { padding: 0 6px; gap: 4px; }
       .mode-tabs { gap: 4px; flex: 1; min-width: 0; }
-      .mode-tab { padding: 4px 5px; font-size: 9.6px; letter-spacing: 0.01em; flex: 1; text-align: center; }
-      #openArcadeHub { padding: 4px 7px; font-size: 9.8px; }
+      .mode-tab { padding: 4px 5px; font-size: 10.5px; flex: 1; text-align: center; }
+      #openArcadeHub { padding: 4px 8px; font-size: 10.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -323,81 +320,76 @@
       <div class="hud-left">
         <div class="callsign">
           <span class="dot-online" aria-hidden="true"></span>
-          <span class="callsign-label">SV-2003</span>
+          <span class="callsign-label">Sanidhya Vashishth</span>
         </div>
-        <span id="rankChip" class="rank-chip">RECON_01</span>
-        <div class="xp-wrap" aria-label="Experience progress">
+        <span id="rankChip" class="rank-chip">Systems Engineer</span>
+        <div class="xp-wrap" aria-label="Session score progress">
           <div class="xp-track"><div id="xpFill" class="xp-fill"></div></div>
-          <span id="xpVal" class="xp-val">0 XP</span>
+          <span id="xpVal" class="xp-val">0 pts</span>
         </div>
-        <span id="comboChip" class="combo-chip">x1 COMBO</span>
+        <span id="comboChip" class="combo-chip">1× Multiplier</span>
       </div>
       <div class="hud-right">
-        <button id="mobileQuestToggle" class="hud-btn mobile-only" type="button">QUESTS <span id="mobCleared">0/7</span></button>
-        <button id="motionBtn" class="hud-btn desktop-only" type="button" aria-pressed="false">MOTION: ON</button>
-        <button id="soundBtn" class="hud-btn" type="button" aria-pressed="false">SFX: OFF</button>
-        <a class="hud-btn hud-btn-amber" href="https://github.com/Sanidhya-Vashishth-2003" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <button id="mobileQuestToggle" class="hud-btn mobile-only" type="button">Projects <span id="mobCleared">0/7</span></button>
+        <button id="motionBtn" class="hud-btn desktop-only" type="button" aria-pressed="false">Motion: On</button>
+        <button id="soundBtn" class="hud-btn" type="button" aria-pressed="false">Audio: Off</button>
+        <a class="hud-btn hud-btn-primary" href="https://github.com/Sanidhya-Vashishth-2003" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </header>
 
-    <nav class="mode-bar" aria-label="Arcade Game Selector">
-      <div class="mode-tabs" role="group" aria-label="Switch game mode">
-        <button class="mode-tab active" data-mode="patrol" aria-pressed="true" type="button">01 PATROL</button>
-        <button class="mode-tab" data-mode="breaker" aria-pressed="false" type="button">02 BREAKER</button>
-        <button class="mode-tab" data-mode="runner" aria-pressed="false" type="button">03 SKYLINE</button>
-        <button class="mode-tab" data-mode="drift" aria-pressed="false" type="button">04 DRIFT</button>
+    <nav class="mode-bar" aria-label="Workspace mode switcher">
+      <div class="mode-tabs" role="group" aria-label="Switch interactive mode">
+        <button class="mode-tab active" data-mode="patrol" aria-pressed="true" type="button">01 Navigator</button>
+        <button class="mode-tab" data-mode="breaker" aria-pressed="false" type="button">02 Breaker</button>
+        <button class="mode-tab" data-mode="runner" aria-pressed="false" type="button">03 Skyline</button>
+        <button class="mode-tab" data-mode="drift" aria-pressed="false" type="button">04 Highway</button>
       </div>
-      <button id="openArcadeHub" class="hud-btn hud-btn-amber" type="button" style="flex-shrink:0;">
-        <span class="hub-label-desk">4 GAMES [H]</span><span class="hub-label-mob">HUB</span>
+      <button id="openArcadeHub" class="hud-btn hud-btn-primary" type="button" style="flex-shrink:0;">
+        <span class="hub-label-desk">All Demos [H]</span><span class="hub-label-mob">Modes</span>
       </button>
     </nav>
 
     <div class="workspace">
       <main class="arena-pane">
-        <canvas id="arenaCanvas" aria-label="Playable multi-game arena"></canvas>
+        <canvas id="arenaCanvas" aria-label="Interactive HTML5 Canvas Workspace"></canvas>
         <div id="canvasFallback" class="canvas-fallback"></div>
         <div id="toastFeed" class="toast-feed" role="status" aria-live="polite"></div>
-        <button id="scanPrompt" class="scan-prompt" type="button">SCAN PORTAL</button>
+        <button id="scanPrompt" class="scan-prompt" type="button">Inspect Project</button>
         <div id="arenaHint" class="arena-hint"></div>
       </main>
 
-      <aside id="inspectorPanel" class="inspector" aria-label="Arcade & Quest Inspector">
+      <aside id="inspectorPanel" class="inspector" aria-label="Session Overview and Repositories">
         <div class="inspector-head">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:0.06em;">ARCADE TELEMETRY</span>
+            <span style="font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink-primary);">Session Overview</span>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span id="clearedText" style="font-family:var(--mono);font-size:11px;color:var(--mint);font-weight:700;">0/7 CLEARED</span>
-              <button id="closeInspector" class="hud-btn mobile-only" type="button">CLOSE</button>
+              <span id="clearedText" style="font-family:var(--mono);font-size:11px;color:var(--mint-text);font-weight:600;">0/7 Reviewed</span>
+              <button id="closeInspector" class="hud-btn mobile-only" type="button">Close</button>
             </div>
           </div>
 
           <div class="minimap-wrap">
             <canvas id="minimapCanvas" width="128" height="80" aria-hidden="true"></canvas>
             <div class="mini-stats">
-              <span id="statA">POS: 800, 520</span>
-              <span id="statB">SCORE: 0</span>
-              <span id="statC">DRONES: 0</span>
-              <span id="statBest" style="color:var(--amber-bright);font-weight:700;">BEST: 0</span>
+              <span id="statA">Pos: 800, 520</span>
+              <span id="statB">Score: 0</span>
+              <span id="statC">Targets: 0</span>
+              <span id="statBest" style="color:var(--accent-bright);font-weight:600;">Best: 0</span>
             </div>
           </div>
 
-          <div id="defenseTools" class="defense-tools">
-            <button class="tool-btn" data-tool="PULSE" aria-pressed="true" type="button">[1] PULSE 40⚡</button>
-            <button class="tool-btn" data-tool="CRYO" aria-pressed="false" type="button">[2] CRYO 55⚡</button>
-            <button class="tool-btn" data-tool="RAIL" aria-pressed="false" type="button">[3] RAIL 85⚡</button>
-            <button id="nextWaveBtn" class="hud-btn hud-btn-amber" type="button">NEXT WAVE ▸</button>
-          </div>
+          <div id="defenseTools" class="defense-tools"></div>
 
-          <div class="filter-row" role="group" aria-label="Filter quests">
-            <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">ALL (7)</button>
-            <button class="filter-btn" data-filter="pending" aria-pressed="false" type="button">PENDING</button>
-            <button class="filter-btn" data-filter="cleared" aria-pressed="false" type="button">CLEARED</button>
+          <div class="filter-row" role="group" aria-label="Filter repositories">
+            <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">All (7)</button>
+            <button class="filter-btn" data-filter="pending" aria-pressed="false" type="button">Unvisited</button>
+            <button class="filter-btn" data-filter="cleared" aria-pressed="false" type="button">Reviewed</button>
           </div>
         </div>
         <div id="questList" class="quest-list"></div>
       </aside>
 
-      <div class="touch-deck" aria-label="Adaptive mobile game controls">
+      <div class="touch-deck" aria-label="Touch controls">
         <div id="touchPatrol" class="touch-row">
           <div class="dpad">
             <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="Move up">▲</button>
@@ -406,59 +398,59 @@
             <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="Move right">▶</button>
           </div>
           <div class="touch-actions">
-            <button id="touchFire" class="act-btn act-coral" type="button">FIRE PULSE</button>
-            <button id="touchScan" class="act-btn act-scan" type="button" disabled>MOVE TO PORTAL</button>
+            <button id="touchFire" class="act-btn act-primary" type="button">Pulse</button>
+            <button id="touchScan" class="act-btn act-scan" type="button" disabled>Move Near Node</button>
           </div>
         </div>
 
         <div id="touchBreaker" class="touch-row">
-          <button class="act-btn brk-left" type="button" style="flex:1;">◀ LEFT</button>
-          <button class="act-btn brk-right" type="button" style="flex:1;">RIGHT ▶</button>
-          <button id="touchBreakerLaunch" class="act-btn act-amber" type="button" style="flex:1.2;">LAUNCH / LASER</button>
+          <button class="act-btn brk-left" type="button" style="flex:1;">◀ Left</button>
+          <button class="act-btn brk-right" type="button" style="flex:1;">Right ▶</button>
+          <button id="touchBreakerLaunch" class="act-btn act-primary" type="button" style="flex:1.2;">Launch / Fire</button>
           <button id="touchBreakerReset" class="act-btn" type="button" style="width:48px;flex:none;">↻</button>
         </div>
 
         <div id="touchRunner" class="touch-row">
-          <button id="touchRunnerSlide" class="act-btn act-mint" type="button" style="flex:1;">SLIDE / DROP ▼</button>
-          <button id="touchRunnerJump" class="act-btn act-amber" type="button" style="flex:1.3;">JUMP (×2) ▲</button>
+          <button id="touchRunnerSlide" class="act-btn" type="button" style="flex:1;">Slide / Drop</button>
+          <button id="touchRunnerJump" class="act-btn act-primary" type="button" style="flex:1.3;">Jump (×2)</button>
         </div>
 
         <div id="touchDrift" class="touch-row">
-          <button class="act-btn drift-left" type="button" style="flex:1;">◀ LEFT</button>
-          <button class="act-btn drift-right" type="button" style="flex:1;">RIGHT ▶</button>
-          <button id="touchDriftBoost" class="act-btn act-mint" type="button" style="flex:1.2;">⚡ NITRO</button>
+          <button class="act-btn drift-left" type="button" style="flex:1;">◀ Left</button>
+          <button class="act-btn drift-right" type="button" style="flex:1;">Right ▶</button>
+          <button id="touchDriftBoost" class="act-btn act-mint" type="button" style="flex:1.2;">Boost</button>
           <button id="touchDriftReset" class="act-btn" type="button" style="width:48px;flex:none;">↻</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Repo Briefing Modal -->
+  <!-- Repository Details Modal -->
   <dialog id="questModal" class="hud-modal" aria-labelledby="modalTitle">
     <div class="modal-head">
-      <span id="modalKicker" style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--amber-bright);">BOSS QUEST</span>
-      <button id="modalCloseX" class="hud-btn" type="button">ESC</button>
+      <span id="modalKicker" style="font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent-bright);">Flagship Project</span>
+      <button id="modalCloseX" class="hud-btn" type="button">Close</button>
     </div>
     <div class="modal-body">
       <h2 id="modalTitle" class="modal-title">SwiftDesk</h2>
       <p id="modalDesc" class="modal-desc"></p>
       <div id="modalChips" class="chips"></div>
-      <div id="modalExtra" style="font-family:var(--mono);font-size:12px;color:var(--ink-muted);"></div>
+      <div id="modalExtra" style="font-family:var(--sans);font-size:13px;color:var(--ink-muted);"></div>
     </div>
     <div class="modal-foot">
-      <button id="modalResume" class="hud-btn" type="button">CONTINUE</button>
+      <button id="modalResume" class="hud-btn" type="button">Resume</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a id="modalSecondaryRepo" class="hud-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">BACKEND ↗</a>
-        <a id="modalOpenRepo" class="hud-btn hud-btn-amber" href="#" target="_blank" rel="noopener noreferrer">OPEN ON GITHUB ↗</a>
+        <a id="modalSecondaryRepo" class="hud-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Backend Repo ↗</a>
+        <a id="modalOpenRepo" class="hud-btn hud-btn-primary" href="#" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
       </div>
     </div>
   </dialog>
 
-  <!-- 4-Game Arcade Hub Modal -->
+  <!-- Interactive Workspace Mode Switcher Modal -->
   <dialog id="arcadeModal" class="hud-modal" aria-labelledby="arcadeTitle">
     <div class="modal-head">
-      <span id="arcadeTitle" style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--amber-bright);">ARCADE HUB // 4 PLAYABLE MODES</span>
-      <button id="arcadeCloseX" class="hud-btn" type="button">ESC</button>
+      <span id="arcadeTitle" style="font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink-primary);">Interactive Workspace — Select Mode</span>
+      <button id="arcadeCloseX" class="hud-btn" type="button">Close</button>
     </div>
     <div class="modal-body">
       <div id="arcadeGrid" class="arcade-grid"></div>
