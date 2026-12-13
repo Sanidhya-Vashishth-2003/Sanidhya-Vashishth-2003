@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 400" width="588" height="400" role="img" aria-label="Operator Skill Tree">
+<title>Skill Tree — Systems, Native/OOP, and Full-Stack Web</title>
+<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}@keyframes hudIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes beacon{0%,100%{opacity:1}50%{opacity:.35}}.in{animation:hudIn .42s cubic-bezier(0.22,1,0.36,1) both}.pulse{animation:beacon 2.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
+<polygon points="18,2 570,2 586,18 586,382 570,398 18,398 2,382 2,18" fill="#13171F" stroke="#64748B" stroke-width="1.5"/><polyline points="2,34 2,18 18,2 34,2" fill="none" stroke="#34D399" stroke-width="2.5"/><polyline points="554,2 570,2 586,18 586,34" fill="none" stroke="#34D399" stroke-width="2.5"/><polyline points="2,366 2,382 18,398 34,398" fill="none" stroke="#34D399" stroke-width="2.5"/><polyline points="554,398 570,398 586,382 586,366" fill="none" stroke="#34D399" stroke-width="2.5"/>
+<text class="mono" x="28" y="40" font-size="16" font-weight="700" letter-spacing="0.8" fill="#F3F6FA">SKILL TREE // PROGRESSION</text>
+<text class="mono" x="560" y="40" text-anchor="end" font-size="14.5" font-weight="600" fill="#FBBF24">TIER 3 UNLOCKED</text>
+<line x1="28" y1="56" x2="560" y2="56" stroke="#2A3344" stroke-width="1"/>
+
+<!-- Root Node -->
+<polygon points="194,74 394,74 404,84 404,116 394,126 194,126 184,116 184,84" fill="#332A1C" stroke="#F59E0B" stroke-width="1.6"/>
+<text class="mono" x="294" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#FBBF24">CORE CS &amp; ALGORITHMS</text>
+
+<!-- Orthogonal Connector Lines -->
+<path d="M 294 126 L 294 146 L 106 146 L 106 164" fill="none" stroke="#34D399" stroke-width="1.5"/>
+<path d="M 294 126 L 294 164" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+<path d="M 294 126 L 294 146 L 482 146 L 482 164" fill="none" stroke="#FF5E3A" stroke-width="1.5"/>
+<line x1="106" y1="232" x2="106" y2="254" stroke="#34D399" stroke-width="1.5"/>
+<line x1="294" y1="232" x2="294" y2="254" stroke="#F59E0B" stroke-width="1.5"/>
+<line x1="482" y1="232" x2="482" y2="254" stroke="#FF5E3A" stroke-width="1.5"/>
+
+<!-- Row 1 Branches (w=172 each: x=20, 208, 396) -->
+<polygon points="28,164 184,164 192,172 192,224 184,232 28,232 20,224 20,172" fill="#1A202B" stroke="#34D399" stroke-width="1.4"/><text class="mono" x="32" y="190" font-size="14.5" font-weight="700" fill="#34D399">C / C++</text><text class="sans" x="32" y="214" font-size="13.5" fill="#CBD5E1">Memory &amp; DSA</text><rect x="150" y="178" width="8" height="10" rx="1" fill="#34D399"/><rect x="161" y="178" width="8" height="10" rx="1" fill="#34D399"/><rect x="172" y="178" width="8" height="10" rx="1" fill="#34D399"/>
+<polygon points="216,164 372,164 380,172 380,224 372,232 216,232 208,224 208,172" fill="#1A202B" stroke="#F59E0B" stroke-width="1.4"/><text class="mono" x="220" y="190" font-size="14.5" font-weight="700" fill="#FBBF24">JAVA // OOP</text><text class="sans" x="220" y="214" font-size="13.5" fill="#CBD5E1">Design Patterns</text><rect x="338" y="178" width="8" height="10" rx="1" fill="#F59E0B"/><rect x="349" y="178" width="8" height="10" rx="1" fill="#F59E0B"/><rect x="360" y="178" width="8" height="10" rx="1" fill="#F59E0B"/>
+<polygon points="404,164 560,164 568,172 568,224 560,232 404,232 396,224 396,172" fill="#1A202B" stroke="#FF5E3A" stroke-width="1.4"/><text class="mono" x="408" y="190" font-size="14.5" font-weight="700" fill="#FF7E5F">HTML / CSS</text><text class="sans" x="408" y="214" font-size="13.5" fill="#CBD5E1">React &amp; JS UI</text><rect x="526" y="178" width="8" height="10" rx="1" fill="#FF5E3A"/><rect x="537" y="178" width="8" height="10" rx="1" fill="#FF5E3A"/><rect x="548" y="178" width="8" height="10" rx="1" fill="#FF5E3A"/>
+
+<!-- Row 2 Mastery Tier -->
+<polygon points="28,254 184,254 192,262 192,314 184,322 28,322 20,314 20,262" fill="#1A202B" stroke="#34D399" stroke-width="1.4"/><text class="mono" x="32" y="280" font-size="14.5" font-weight="700" fill="#34D399">PYTHON</text><text class="sans" x="32" y="304" font-size="13.5" fill="#CBD5E1">FastAPI &amp; Async</text><rect x="150" y="268" width="8" height="10" rx="1" fill="#34D399"/><rect x="161" y="268" width="8" height="10" rx="1" fill="#34D399"/><rect x="172" y="268" width="8" height="10" rx="1" fill="#34D399"/>
+<polygon points="216,254 372,254 380,262 380,314 372,322 216,322 208,314 208,262" fill="#1A202B" stroke="#F59E0B" stroke-width="1.4"/><text class="mono" x="220" y="280" font-size="14.5" font-weight="700" fill="#FBBF24">ANDROID</text><text class="sans" x="220" y="304" font-size="13.5" fill="#CBD5E1">Kotlin &amp; Compose</text><rect x="338" y="268" width="8" height="10" rx="1" fill="#F59E0B"/><rect x="349" y="268" width="8" height="10" rx="1" fill="#F59E0B"/><rect x="360" y="268" width="8" height="10" rx="1" fill="#F59E0B"/>
+<polygon points="404,254 560,254 568,262 568,314 560,322 404,322 396,314 396,262" fill="#1A202B" stroke="#FF5E3A" stroke-width="1.4"/><text class="mono" x="408" y="280" font-size="14.5" font-weight="700" fill="#FF7E5F">NODE.JS</text><text class="sans" x="408" y="304" font-size="13.5" fill="#CBD5E1">APIs &amp; Sockets</text><rect x="526" y="268" width="8" height="10" rx="1" fill="#FF5E3A"/><rect x="537" y="268" width="8" height="10" rx="1" fill="#FF5E3A"/><rect x="548" y="268" width="8" height="10" rx="1" fill="#FF5E3A"/>
+
+<!-- Bottom Mastery Bar -->
+<line x1="28" y1="342" x2="560" y2="342" stroke="#2A3344" stroke-width="1"/>
+<text class="mono" x="28" y="368" font-size="14" font-weight="600" fill="#8E9BB0">ACTIVE ULTIMATE: </text>
+<text class="mono" x="172" y="368" font-size="14" font-weight="700" fill="#F3F6FA">DXGI 60FPS · WEBCODECS · X25519 E2EE</text>
+</svg>

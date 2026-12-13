@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="Boss Quest: SwiftDesk">
+<title>BOSS QUEST [S-RANK]: SwiftDesk — Free E2EE remote desktop for Windows and Android</title>
+<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}@keyframes hudIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes beacon{0%,100%{opacity:1}50%{opacity:.35}}.in{animation:hudIn .42s cubic-bezier(0.22,1,0.36,1) both}.pulse{animation:beacon 2.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
+<polygon points="18,2 1182,2 1198,18 1198,202 1182,218 18,218 2,202 2,18" fill="#13171F" stroke="#B84932" stroke-width="1.5"/><polyline points="2,34 2,18 18,2 34,2" fill="none" stroke="#FF5E3A" stroke-width="2.5"/><polyline points="1166,2 1182,2 1198,18 1198,34" fill="none" stroke="#FF5E3A" stroke-width="2.5"/><polyline points="2,186 2,202 18,218 34,218" fill="none" stroke="#FF5E3A" stroke-width="2.5"/><polyline points="1166,218 1182,218 1198,202 1198,186" fill="none" stroke="#FF5E3A" stroke-width="2.5"/>
+
+<rect x="34" y="28" width="198" height="28" rx="2" fill="#FF5E3A"/>
+<text class="mono" x="133" y="47" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0C0E12">BOSS QUEST // S-RANK</text>
+<rect x="244" y="28" width="96" height="28" rx="2" fill="#332A1C" stroke="#8F6114" stroke-width="1"/>
+<text class="mono" x="292" y="47" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FBBF24">+500 XP</text>
+<text class="mono" x="1164" y="47" text-anchor="end" font-size="15.5" font-weight="600" fill="#34D399">STATUS: DEPLOYED &amp; PLAYABLE</text>
+
+<text class="disp" x="34" y="102" font-size="36" font-weight="700" letter-spacing="-0.4" fill="#F3F6FA">SwiftDesk</text>
+<rect x="234" y="76" width="144" height="28" rx="2" fill="#1A202B" stroke="#64748B" stroke-width="1"/>
+<text class="mono" x="306" y="95" text-anchor="middle" font-size="14" fill="#34D399">DXGI &lt;=60FPS</text>
+<rect x="388" y="76" width="144" height="28" rx="2" fill="#1A202B" stroke="#64748B" stroke-width="1"/>
+<text class="mono" x="460" y="95" text-anchor="middle" font-size="14" fill="#FBBF24">X25519 AES-256</text>
+<rect x="542" y="76" width="136" height="28" rx="2" fill="#1A202B" stroke="#64748B" stroke-width="1"/>
+<text class="mono" x="610" y="95" text-anchor="middle" font-size="14" fill="#F3F6FA">4-TIER P2P</text>
+
+<text class="sans" x="34" y="142" font-size="20" fill="#CBD5E1">Free, ultra-fast E2EE remote desktop for Windows &amp; Android over LAN/Wi-Fi and Internet Wireless.</text>
+
+<line x1="34" y1="164" x2="1164" y2="164" stroke="#2A3344" stroke-width="1"/>
+<text class="mono" x="34" y="194" font-size="16" font-weight="700" fill="#FF7E5F">INSPECT BOSS REPOSITORY  &#x25B8;</text>
+<text class="mono" x="1164" y="194" text-anchor="end" font-size="15" fill="#8E9BB0">LOOT: WINDOWS EXE · ANDROID APK · PYTHON ENGINE</text>
+</svg>
