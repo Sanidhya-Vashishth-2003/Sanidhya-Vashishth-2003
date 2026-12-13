@@ -6,7 +6,7 @@
     patrol: window.createPatrolMode(core),
     breaker: window.createBreakerMode(core),
     runner: window.createRunnerMode(core),
-    defense: window.createDefenseMode(core),
+    drift: window.createDriftMode(core),
   };
 
   let activeMode = modes.patrol;
@@ -43,7 +43,7 @@
   const touchPatrol = document.getElementById("touchPatrol");
   const touchBreaker = document.getElementById("touchBreaker");
   const touchRunner = document.getElementById("touchRunner");
-  const touchDefense = document.getElementById("touchDefense");
+  const touchDrift = document.getElementById("touchDrift");
   const touchScanBtn = document.getElementById("touchScan");
 
   const input = { up: false, down: false, left: false, right: false };
@@ -95,7 +95,7 @@
     patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#18202C"/><line x1="140" y1="0" x2="140" y2="76" stroke="#18202C"/><polygon points="222,18 242,18 252,28 252,48 242,58 222,58 212,48 212,28" fill="#1A202B" stroke="#FF5E3A" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#F59E0B" stroke="#FBBF24" stroke-width="1.2"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#FBBF24"/><polygon points="164,26 176,38 164,50 152,38" fill="#FF5E3A"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#34D399"/></svg>`,
     breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#F59E0B"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#F59E0B"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#34D399"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#34D399"/><circle cx="116" cy="44" r="5" fill="#FBBF24"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#34D399"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#F59E0B"/></svg>`,
     runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><circle cx="242" cy="24" r="14" fill="none" stroke="#F59E0B" stroke-opacity="0.35"/><rect x="18" y="20" width="24" height="42" fill="#101520"/><rect x="52" y="14" width="26" height="48" fill="#141B27"/><rect x="52" y="14" width="26" height="2" fill="#34D399"/><rect x="128" y="34" width="44" height="4" fill="#34D399"/><line x1="0" y1="62" x2="280" y2="62" stroke="#F59E0B" stroke-width="2.5"/><path d="M 38 38 Q 48 32 56 26" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/><polygon points="56,24 65,26 63,37 54,37" fill="#F59E0B"/><circle cx="61" cy="19" r="4" fill="#F3F6FA"/><rect x="112" y="42" width="5" height="20" fill="#FF5E3A"/><circle cx="198" cy="34" r="9" fill="#1A202B" stroke="#FF5E3A" stroke-width="2" stroke-dasharray="3 2"/><polygon points="150,20 155,23 155,28 150,31 145,28 145,23" fill="#F59E0B"/></svg>`,
-    defense: `<svg viewBox="0 0 280 76" aria-hidden="true"><polyline points="16,22 94,22 124,52 222,52" fill="none" stroke="#171F2C" stroke-width="12" stroke-linecap="round"/><polyline points="16,22 94,22 124,52 222,52" fill="none" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="240" cy="52" r="14" fill="none" stroke="#34D399" stroke-width="1.5" stroke-dasharray="5 3"/><circle cx="240" cy="52" r="8" fill="#111722" stroke="#34D399" stroke-width="1.5"/><circle cx="82" cy="52" r="16" fill="rgba(52,211,153,0.12)" stroke="#34D399" stroke-dasharray="3 3"/><polygon points="82,45 89,52 82,59 75,52" fill="#34D399"/><circle cx="164" cy="22" r="10" fill="#121721" stroke="#FF5E3A" stroke-width="1.5"/><line x1="164" y1="22" x2="114" y2="42" stroke="#FF5E3A" stroke-width="2"/><polygon points="120,42 108,36 108,48" fill="#FF7E5F"/><polygon points="62,22 52,17 52,27" fill="#FBBF24"/></svg>`,
+    drift: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="74" y="0" width="132" height="76" fill="#12161F"/><rect x="70" y="0" width="4" height="76" fill="#F59E0B"/><rect x="206" y="0" width="4" height="76" fill="#F59E0B"/><line x1="118" y1="0" x2="118" y2="76" stroke="#334155" stroke-dasharray="10 8"/><line x1="162" y1="0" x2="162" y2="76" stroke="#334155" stroke-dasharray="10 8"/><polygon points="104,58 92,70 116,70" fill="#34D399" opacity="0.5"/><rect x="96" y="34" width="16" height="28" rx="4" fill="#F59E0B"/><rect x="132" y="10" width="16" height="28" rx="4" fill="#38BDF8"/><rect x="174" y="24" width="18" height="34" rx="3" fill="#475569"/><rect x="98" y="60" width="5" height="9" fill="#34D399"/><rect x="105" y="60" width="5" height="9" fill="#34D399"/></svg>`,
   };
 
   function resolveInitialMode() {
@@ -104,7 +104,7 @@
       patrol: "patrol", sector: "patrol", "1": "patrol", "01": "patrol",
       breaker: "breaker", brick: "breaker", "2": "breaker", "02": "breaker",
       runner: "runner", skyline: "runner", dash: "runner", "3": "runner", "03": "runner",
-      defense: "defense", tower: "defense", orbital: "defense", "4": "defense", "04": "defense",
+      drift: "drift", nitro: "drift", race: "drift", racing: "drift", defense: "drift", "4": "drift", "04": "drift",
     };
     const raw = (params.get("mode") || window.location.hash.replace("#", "")).trim().toLowerCase();
     const resolved = aliases[raw] || "";
@@ -135,12 +135,12 @@
     });
 
     arenaHint.innerHTML = activeMode.hint;
-    defenseTools.style.display = modeId === "defense" ? "grid" : "none";
+    if (defenseTools) defenseTools.style.display = "none";
 
     touchPatrol.style.display = modeId === "patrol" ? "flex" : "none";
     touchBreaker.style.display = modeId === "breaker" ? "flex" : "none";
     touchRunner.style.display = modeId === "runner" ? "flex" : "none";
-    touchDefense.style.display = modeId === "defense" ? "flex" : "none";
+    touchDrift.style.display = modeId === "drift" ? "flex" : "none";
 
     if (modeId !== "patrol") scanPrompt.classList.remove("visible");
 
@@ -306,18 +306,7 @@
     btn.addEventListener("click", () => switchMode(btn.dataset.mode));
   });
 
-  // Defense Turret Tool Selector (Desktop + Mobile)
-  function syncToolButtons(tool) {
-    modes.defense.setTool(tool);
-    document.querySelectorAll(".tool-btn").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.tool === tool));
-    });
-  }
-  document.querySelectorAll(".tool-btn").forEach((b) => {
-    b.addEventListener("click", () => syncToolButtons(b.dataset.tool));
-  });
-  document.getElementById("nextWaveBtn").addEventListener("click", () => modes.defense.onActionA());
-  document.getElementById("mobNextWave").addEventListener("click", () => modes.defense.onActionA());
+  // Defense Tools hidden (removed in favor of Nitro Drift)
 
   // Sound & Motion Toggles
   document.getElementById("soundBtn").addEventListener("click", (e) => {
@@ -362,11 +351,8 @@
     if (k === "1" && e.shiftKey) { switchMode("patrol"); return; }
     if (k === "2" && e.shiftKey) { switchMode("breaker"); return; }
     if (k === "3" && e.shiftKey) { switchMode("runner"); return; }
-    if (k === "4" && e.shiftKey) { switchMode("defense"); return; }
+    if (k === "4" && e.shiftKey) { switchMode("drift"); return; }
     if (activeMode.onKeyDown) activeMode.onKeyDown(k);
-    if (core.mode === "defense" && ["1", "2", "3"].includes(k)) {
-      syncToolButtons(modes.defense.getSelectedTool());
-    }
   });
   window.addEventListener("keyup", (e) => {
     keys.delete(e.key.toLowerCase());
@@ -403,6 +389,8 @@
   bindHoldBtn(".dpad-btn", null);
   bindHoldBtn(".brk-left", "left");
   bindHoldBtn(".brk-right", "right");
+  bindHoldBtn(".drift-left", "left");
+  bindHoldBtn(".drift-right", "right");
 
   document.getElementById("touchFire").addEventListener("click", () => modes.patrol.onActionA());
   touchScanBtn.addEventListener("click", () => modes.patrol.onActionB());
@@ -410,6 +398,8 @@
   document.getElementById("touchBreakerReset").addEventListener("click", () => modes.breaker.onActionB());
   document.getElementById("touchRunnerJump").addEventListener("pointerdown", (e) => { e.preventDefault(); modes.runner.onActionA(); });
   document.getElementById("touchRunnerSlide").addEventListener("pointerdown", (e) => { e.preventDefault(); modes.runner.onActionB(); });
+  document.getElementById("touchDriftBoost").addEventListener("pointerdown", (e) => { e.preventDefault(); modes.drift.onActionA(); });
+  document.getElementById("touchDriftReset").addEventListener("click", () => modes.drift.onActionB());
 
   // Canvas Fallback
   if (!ctx) {
