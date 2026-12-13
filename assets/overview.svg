@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 132" width="900" height="132" role="img" aria-label="GitHub Account Snapshot">
+  <defs>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="898" height="130" rx="14" fill="#0B1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="36" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">GitHub Snapshot</text>
+  <text x="748" y="36" fill="#60A5FA" font-family="ui-monospace, Consolas, monospace" font-size="12">Active Since 2023</text>
+  <line x1="28" y1="50" x2="872" y2="50" stroke="#1E293B" stroke-width="1"/>
+
+  <g transform="translate(28, 72)" font-family="Segoe UI, sans-serif">
+    <text x="0" y="16" fill="#60A5FA" font-size="24" font-weight="700">14</text>
+    <text x="0" y="38" fill="#94A3B8" font-size="12.5">Public Repositories</text>
+
+    <text x="210" y="16" fill="#F8FAFC" font-size="20" font-weight="700">Java · Python · C++</text>
+    <text x="210" y="38" fill="#94A3B8" font-size="12.5">Core Engineering Languages</text>
+
+    <text x="485" y="16" fill="#34D399" font-size="20" font-weight="700">JS · React · HTML</text>
+    <text x="485" y="38" fill="#94A3B8" font-size="12.5">Web Applications</text>
+
+    <text x="735" y="16" fill="#CBD5E1" font-size="20" font-weight="700">India</text>
+    <text x="735" y="38" fill="#94A3B8" font-size="12.5">RD Engineering</text>
+  </g>
+  <rect x="28" y="121" width="844" height="3" rx="1.5" fill="url(#barGrad)" opacity="0.7"/>
+</svg>
