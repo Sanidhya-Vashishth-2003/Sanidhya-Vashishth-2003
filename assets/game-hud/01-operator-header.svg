@@ -1,66 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="Sanidhya Vashishth — Systems and Full-Stack Engineer">
 <title>Sanidhya Vashishth — Systems &amp; Full-Stack Engineer</title>
 <style>
-.disp{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
-.sans{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
-.mono{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.live{animation:pulse 2.4s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.disp{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.sans{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Consolas,monospace}
 </style>
 <defs>
   <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#3B82F6"/>
-    <stop offset="100%" stop-color="#38BDF8"/>
+    <stop offset="0%" stop-color="#B8C58A"/>
+    <stop offset="100%" stop-color="#D0DCA5"/>
   </linearGradient>
   <radialGradient id="glowSpot" cx="15%" cy="20%" r="55%">
-    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#B8C58A" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#111512" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<rect x="1" y="1" width="1198" height="308" rx="14" fill="#111827" stroke="#273449" stroke-width="1.5"/>
+<rect x="1" y="1" width="1198" height="308" rx="14" fill="#191F1B" stroke="#2A342D" stroke-width="1.5"/>
 <rect x="1" y="1" width="1198" height="308" rx="14" fill="url(#glowSpot)"/>
 <rect x="44" y="1" width="140" height="3" rx="1.5" fill="url(#accentGrad)"/>
 
 <!-- Clean Monogram Badge -->
-<rect x="44" y="42" width="76" height="76" rx="16" fill="#182232" stroke="#334155" stroke-width="1.5"/>
-<text class="disp" x="82" y="90" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">SV</text>
-<circle class="live" cx="110" cy="52" r="5" fill="#10B981" stroke="#111827" stroke-width="2"/>
+<rect x="44" y="42" width="76" height="76" rx="16" fill="#222A24" stroke="#3B473D" stroke-width="1.5"/>
+<text class="disp" x="82" y="90" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="-0.8" fill="#F1F0E9">SV</text>
+<circle cx="110" cy="52" r="5" fill="#9DB78A" stroke="#191F1B" stroke-width="2"/>
 
 <!-- Identity & Bio -->
-<text class="disp" x="142" y="76" font-size="38" font-weight="700" letter-spacing="-0.8" fill="#F8FAFC">Sanidhya Vashishth</text>
-<text class="sans" x="142" y="106" font-size="18" font-weight="500" fill="#60A5FA">Systems &amp; Full-Stack Software Engineer</text>
+<text class="disp" x="142" y="76" font-size="38" font-weight="700" letter-spacing="-0.8" fill="#F1F0E9">Sanidhya Vashishth</text>
+<text class="sans" x="142" y="106" font-size="18" font-weight="500" fill="#B8C58A">Systems &amp; Full-Stack Software Engineer</text>
 
-<text class="sans" x="44" y="156" font-size="16" fill="#CBD5E1">Low-latency desktop &amp; Android systems, real-time web apps, and clean code.</text>
-<text class="sans" x="44" y="182" font-size="14.5" fill="#94A3B8">B.Tech CS (RD Engineering College, India) · DSA, OS, TypeScript &amp; Python.</text>
+<text class="sans" x="44" y="156" font-size="16" fill="#C0C5BD">Low-latency desktop &amp; Android systems, real-time web apps, and clean code.</text>
+<text class="sans" x="44" y="182" font-size="14.5" fill="#89938A">B.Tech CS (RD Engineering College, India) · DSA, OS, TypeScript &amp; Python.</text>
 
 <!-- Tech Pill Badges -->
 <g font-size="13.5" font-weight="600">
-  <rect x="44" y="216" width="128" height="34" rx="8" fill="#182232" stroke="#273449"/><text class="mono" x="108" y="238" text-anchor="middle" fill="#E2E8F0">Java &amp; C/C++</text>
-  <rect x="184" y="216" width="152" height="34" rx="8" fill="#182232" stroke="#273449"/><text class="mono" x="260" y="238" text-anchor="middle" fill="#E2E8F0">Python &amp; FastAPI</text>
-  <rect x="348" y="216" width="152" height="34" rx="8" fill="#182232" stroke="#273449"/><text class="mono" x="424" y="238" text-anchor="middle" fill="#E2E8F0">React &amp; Node.js</text>
-  <rect x="512" y="216" width="164" height="34" rx="8" fill="#182232" stroke="#273449"/><text class="mono" x="594" y="238" text-anchor="middle" fill="#60A5FA">Android &amp; Kotlin</text>
+  <rect x="44" y="216" width="128" height="34" rx="8" fill="#222A24" stroke="#2A342D"/><text class="mono" x="108" y="238" text-anchor="middle" fill="#F1F0E9">Java &amp; C/C++</text>
+  <rect x="184" y="216" width="152" height="34" rx="8" fill="#222A24" stroke="#2A342D"/><text class="mono" x="260" y="238" text-anchor="middle" fill="#F1F0E9">Python &amp; FastAPI</text>
+  <rect x="348" y="216" width="152" height="34" rx="8" fill="#222A24" stroke="#2A342D"/><text class="mono" x="424" y="238" text-anchor="middle" fill="#F1F0E9">React &amp; Node.js</text>
+  <rect x="512" y="216" width="164" height="34" rx="8" fill="#222A24" stroke="#3B473D"/><text class="mono" x="594" y="238" text-anchor="middle" fill="#D0DCA5">Android &amp; Kotlin</text>
 </g>
-<text class="mono" x="44" y="280" font-size="13" fill="#64748B">github.com/Sanidhya-Vashishth-2003  ·  4 Interactive Projects Live</text>
+<text class="mono" x="44" y="280" font-size="13" fill="#89938A">github.com/Sanidhya-Vashishth-2003  ·  4 Interactive Demos Live</text>
 
 <!-- Right Engineering Summary Card -->
-<rect x="836" y="34" width="320" height="242" rx="12" fill="#0B0F17" stroke="#273449" stroke-width="1.2"/>
-<text class="sans" x="860" y="66" font-size="13.5" font-weight="600" letter-spacing="0.4" fill="#94A3B8">ENGINEERING SUMMARY</text>
-<circle class="live" cx="1132" cy="61" r="4.5" fill="#10B981"/>
-<line x1="860" y1="82" x2="1132" y2="82" stroke="#1E293B" stroke-width="1"/>
+<rect x="836" y="34" width="320" height="242" rx="12" fill="#111512" stroke="#2A342D" stroke-width="1.2"/>
+<text class="sans" x="860" y="66" font-size="13.5" font-weight="600" letter-spacing="0.4" fill="#89938A">ENGINEERING SUMMARY</text>
+<circle cx="1132" cy="61" r="4.5" fill="#9DB78A"/>
+<line x1="860" y1="82" x2="1132" y2="82" stroke="#2A342D" stroke-width="1"/>
 
-<text class="sans" x="860" y="114" font-size="14" fill="#94A3B8">Location</text>
-<text class="sans" x="1132" y="114" text-anchor="end" font-size="14.5" font-weight="600" fill="#F8FAFC">India (IST)</text>
+<text class="sans" x="860" y="114" font-size="14" fill="#89938A">Location</text>
+<text class="sans" x="1132" y="114" text-anchor="end" font-size="14.5" font-weight="600" fill="#F1F0E9">India (IST)</text>
 
-<text class="sans" x="860" y="150" font-size="14" fill="#94A3B8">Repositories</text>
-<text class="mono" x="1132" y="150" text-anchor="end" font-size="14.5" font-weight="600" fill="#F8FAFC">13 Public</text>
+<text class="sans" x="860" y="150" font-size="14" fill="#89938A">Repositories</text>
+<text class="mono" x="1132" y="150" text-anchor="end" font-size="14.5" font-weight="600" fill="#F1F0E9">13 Public</text>
 
-<text class="sans" x="860" y="186" font-size="14" fill="#94A3B8">Flagship System</text>
-<text class="sans" x="1132" y="186" text-anchor="end" font-size="14.5" font-weight="600" fill="#60A5FA">SwiftDesk E2EE</text>
+<text class="sans" x="860" y="186" font-size="14" fill="#89938A">Flagship System</text>
+<text class="sans" x="1132" y="186" text-anchor="end" font-size="14.5" font-weight="600" fill="#D0DCA5">SwiftDesk E2EE</text>
 
-<text class="sans" x="860" y="222" font-size="14" fill="#94A3B8">Availability</text>
-<text class="sans" x="1132" y="222" text-anchor="end" font-size="14.5" font-weight="600" fill="#34D399">Open to Roles</text>
+<text class="sans" x="860" y="222" font-size="14" fill="#89938A">Availability</text>
+<text class="sans" x="1132" y="222" text-anchor="end" font-size="14.5" font-weight="600" fill="#BED4A8">Open to Roles</text>
 
-<rect x="860" y="238" width="272" height="26" rx="6" fill="#182232" stroke="#273449"/>
-<text class="sans" x="996" y="255" text-anchor="middle" font-size="12.5" font-weight="500" fill="#CBD5E1">Windows · Android · Web Apps</text>
+<rect x="860" y="238" width="272" height="26" rx="6" fill="#222A24" stroke="#2A342D"/>
+<text class="sans" x="996" y="255" text-anchor="middle" font-size="12.5" font-weight="500" fill="#C0C5BD">Windows · Android · Web Apps</text>
 </svg>

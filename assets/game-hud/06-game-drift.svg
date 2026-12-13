@@ -1,34 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 208" width="588" height="208" role="img" aria-label="Highway Express">
 <title>Highway Express — Interactive HTML5 Canvas Demo</title>
 <style>
-.disp{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
-.sans{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
-.mono{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.live{animation:pulse 2.4s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.disp{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.sans{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Consolas,monospace}
 </style>
-<rect x="1" y="1" width="586" height="206" rx="12" fill="#111827" stroke="#273449" stroke-width="1.5"/>
-<text class="mono" x="26" y="34" font-size="12.5" font-weight="600" fill="#60A5FA">04 · Express Traffic</text>
-<rect x="466" y="16" width="96" height="26" rx="6" fill="#182232" stroke="#334155"/>
-<text class="sans" x="514" y="33" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F8FAFC">Launch 04 &#x2192;</text>
-<line x1="26" y1="52" x2="562" y2="52" stroke="#1E293B" stroke-width="1"/>
-<text class="disp" x="26" y="88" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#F8FAFC">Highway Express</text>
-<text class="sans" x="26" y="116" font-size="14.5" fill="#CBD5E1">Four-lane night highway racer with boost</text>
-<text class="sans" x="26" y="138" font-size="14.5" fill="#CBD5E1">pacing and slipstream overtaking.</text>
-<text class="mono" x="26" y="182" font-size="12" fill="#64748B">A/D or Drag Steer · W/Space Boost</text>
-<rect x="372" y="68" width="190" height="122" rx="8" fill="#0B0F17" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="1" y="1" width="586" height="206" rx="12" fill="#191F1B" stroke="#2A342D" stroke-width="1.5"/>
+<text class="mono" x="26" y="34" font-size="12.5" font-weight="600" fill="#B8C58A">04 · Express Traffic</text>
+<rect x="466" y="16" width="96" height="26" rx="6" fill="#222A24" stroke="#3B473D"/>
+<text class="sans" x="514" y="33" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F1F0E9">Launch 04 &#x2192;</text>
+<line x1="26" y1="52" x2="562" y2="52" stroke="#2A342D" stroke-width="1"/>
+<text class="disp" x="26" y="88" font-size="23" font-weight="700" letter-spacing="-0.4" fill="#F1F0E9">Highway Express</text>
+<text class="sans" x="26" y="116" font-size="14.5" fill="#C0C5BD">Four-lane expressway racer with boost</text>
+<text class="sans" x="26" y="138" font-size="14.5" fill="#C0C5BD">pacing and slipstream overtaking.</text>
+<text class="mono" x="26" y="182" font-size="12" fill="#89938A">A/D or Drag Steer · W/Space Boost</text>
+<rect x="372" y="68" width="190" height="122" rx="8" fill="#111512" stroke="#2A342D" stroke-width="1.2"/>
 
-<rect x="406" y="68" width="122" height="122" fill="#111827"/>
-<rect x="403" y="68" width="3" height="122" fill="#3B82F6"/>
-<rect x="528" y="68" width="3" height="122" fill="#3B82F6"/>
-<line x1="436" y1="68" x2="436" y2="190" stroke="#273449" stroke-width="1.5" stroke-dasharray="10 8"/>
-<line x1="467" y1="68" x2="467" y2="190" stroke="#273449" stroke-width="1.5" stroke-dasharray="10 8"/>
-<line x1="498" y1="68" x2="498" y2="190" stroke="#273449" stroke-width="1.5" stroke-dasharray="10 8"/>
-<polygon points="444,136 428,90 476,90 460,136" fill="#60A5FA" fill-opacity="0.22"/>
-<rect x="443" y="136" width="18" height="34" rx="4" fill="#60A5FA"/>
-<rect x="413" y="84" width="16" height="28" rx="3" fill="#CBD5E1"/>
-<rect x="502" y="104" width="20" height="44" rx="2" fill="#475569"/>
-<circle cx="481" cy="104" r="6" fill="#10B981"/>
+<rect x="406" y="68" width="122" height="122" fill="#191F1B"/>
+<rect x="403" y="68" width="3" height="122" fill="#B8C58A"/>
+<rect x="528" y="68" width="3" height="122" fill="#B8C58A"/>
+<line x1="436" y1="68" x2="436" y2="190" stroke="#2A342D" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="467" y1="68" x2="467" y2="190" stroke="#2A342D" stroke-width="1.5" stroke-dasharray="10 8"/>
+<line x1="498" y1="68" x2="498" y2="190" stroke="#2A342D" stroke-width="1.5" stroke-dasharray="10 8"/>
+<polygon points="444,136 428,90 476,90 460,136" fill="#D0DCA5" fill-opacity="0.18"/>
+<rect x="443" y="136" width="18" height="34" rx="4" fill="#D0DCA5"/>
+<rect x="413" y="84" width="16" height="28" rx="3" fill="#C0C5BD"/>
+<rect x="502" y="104" width="20" height="44" rx="2" fill="#5A665C"/>
+<circle cx="481" cy="104" r="6" fill="#9DB78A"/>
 
 </svg>

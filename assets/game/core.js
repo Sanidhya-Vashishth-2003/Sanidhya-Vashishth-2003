@@ -233,7 +233,7 @@
       floatText(x, y, text, color) {
         if (core.reducedMotion) return;
         if (core.floaters.length > 30) core.floaters.shift();
-        core.floaters.push({ x, y, text, color: color || "#60A5FA", life: 0.75 });
+        core.floaters.push({ x, y, text, color: color || "#D0DCA5", life: 0.75 });
       },
 
       kickShake(amount) {
@@ -266,7 +266,7 @@
           ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
         });
         ctx.globalAlpha = 1;
-        ctx.font = "600 12px 'JetBrains Mono', Consolas, monospace";
+        ctx.font = "600 12px 'IBM Plex Mono', Consolas, monospace";
         ctx.textAlign = "center";
         core.floaters.forEach((f) => {
           ctx.fillStyle = f.color;
@@ -277,7 +277,7 @@
       },
 
       drawGrid(ctx, w, h, step, offsetX, offsetY) {
-        ctx.strokeStyle = "#161E2E";
+        ctx.strokeStyle = "#1D241E";
         ctx.lineWidth = 1;
         const sx = -(offsetX || 0) % step;
         const sy = -(offsetY || 0) % step;

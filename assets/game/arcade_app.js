@@ -65,14 +65,19 @@
         easing: "cubicBezier(0.22, 1, 0.36, 1)",
         update: () => { xpVal.textContent = `${core.displayXp} pts`; },
       });
-      anime({ targets: xpFill, width: `${pct}%`, duration: 340, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
+      anime({
+        targets: xpFill,
+        scaleX: pct / 100,
+        duration: 360,
+        easing: "cubicBezier(0.22, 1, 0.36, 1)",
+      });
       if (rankedUp) {
-        anime({ targets: rankChip, scale: [1, 1.08, 1], duration: 320, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
+        anime({ targets: rankChip, scale: [1, 1.035, 1], duration: 320, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
       }
     } else {
       core.displayXp = core.xp;
       xpVal.textContent = `${core.xp} pts`;
-      xpFill.style.width = `${pct}%`;
+      xpFill.style.transform = `scaleX(${pct / 100})`;
     }
   }
 
@@ -92,10 +97,10 @@
   core.onRenderInspector = renderQuestList;
 
   const MODE_THUMBS = {
-    patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#182232"/><line x1="140" y1="0" x2="140" y2="76" stroke="#182232"/><circle cx="232" cy="38" r="18" fill="#182232" stroke="#3B82F6" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#60A5FA"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#93C5FD"/><circle cx="164" cy="38" r="9" fill="#EF4444" fill-opacity="0.85"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#10B981"/></svg>`,
-    breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#3B82F6"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#38BDF8"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#38BDF8"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#10B981"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#10B981"/><circle cx="116" cy="44" r="5" fill="#F8FAFC"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#10B981"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#60A5FA"/></svg>`,
-    runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><circle cx="242" cy="24" r="14" fill="none" stroke="#3B82F6" stroke-opacity="0.35"/><rect x="18" y="20" width="24" height="42" fill="#111827"/><rect x="52" y="14" width="26" height="48" fill="#182232"/><rect x="52" y="14" width="26" height="2" fill="#10B981"/><rect x="128" y="34" width="44" height="4" rx="2" fill="#10B981"/><line x1="0" y1="62" x2="280" y2="62" stroke="#3B82F6" stroke-width="2.5"/><path d="M 38 38 Q 48 32 56 26" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/><rect x="55" y="25" width="10" height="13" rx="2" fill="#60A5FA"/><circle cx="60" cy="19" r="4" fill="#F8FAFC"/><rect x="112" y="42" width="5" height="20" fill="#EF4444"/><circle cx="198" cy="34" r="9" fill="#182232" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="3 2"/></svg>`,
-    drift: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="74" y="0" width="132" height="76" fill="#111827"/><rect x="70" y="0" width="4" height="76" fill="#3B82F6"/><rect x="206" y="0" width="4" height="76" fill="#3B82F6"/><line x1="118" y1="0" x2="118" y2="76" stroke="#273449" stroke-dasharray="10 8"/><line x1="162" y1="0" x2="162" y2="76" stroke="#273449" stroke-dasharray="10 8"/><polygon points="104,58 92,70 116,70" fill="#10B981" opacity="0.45"/><rect x="96" y="34" width="16" height="28" rx="4" fill="#60A5FA"/><rect x="132" y="10" width="16" height="28" rx="4" fill="#CBD5E1"/><rect x="174" y="24" width="18" height="34" rx="3" fill="#475569"/></svg>`,
+    patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#222A24"/><line x1="140" y1="0" x2="140" y2="76" stroke="#222A24"/><circle cx="232" cy="38" r="18" fill="#222A24" stroke="#B8C58A" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#D0DCA5"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#B8C58A"/><circle cx="164" cy="38" r="9" fill="#C77E71" fill-opacity="0.9"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#9DB78A"/></svg>`,
+    breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#D0DCA5"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#D0DCA5"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#9DB78A"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#9DB78A"/><circle cx="116" cy="44" r="5" fill="#F1F0E9"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#9DB78A"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#D0DCA5"/></svg>`,
+    runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><circle cx="242" cy="24" r="14" fill="none" stroke="#B8C58A" stroke-opacity="0.35"/><rect x="18" y="20" width="24" height="42" fill="#191F1B"/><rect x="52" y="14" width="26" height="48" fill="#222A24"/><rect x="52" y="14" width="26" height="2" fill="#9DB78A"/><rect x="128" y="34" width="44" height="4" rx="2" fill="#9DB78A"/><line x1="0" y1="62" x2="280" y2="62" stroke="#B8C58A" stroke-width="2.5"/><path d="M 38 38 Q 48 32 56 26" fill="none" stroke="#D0DCA5" stroke-width="2.5" stroke-linecap="round"/><rect x="55" y="25" width="10" height="13" rx="2" fill="#D0DCA5"/><circle cx="60" cy="19" r="4" fill="#F1F0E9"/><rect x="112" y="42" width="5" height="20" fill="#C77E71"/><circle cx="198" cy="34" r="9" fill="#222A24" stroke="#C77E71" stroke-width="1.8" stroke-dasharray="3 2"/></svg>`,
+    drift: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="74" y="0" width="132" height="76" fill="#191F1B"/><rect x="70" y="0" width="4" height="76" fill="#B8C58A"/><rect x="206" y="0" width="4" height="76" fill="#B8C58A"/><line x1="118" y1="0" x2="118" y2="76" stroke="#2A342D" stroke-dasharray="10 8"/><line x1="162" y1="0" x2="162" y2="76" stroke="#2A342D" stroke-dasharray="10 8"/><polygon points="104,58 92,70 116,70" fill="#9DB78A" opacity="0.45"/><rect x="96" y="34" width="16" height="28" rx="4" fill="#D0DCA5"/><rect x="132" y="10" width="16" height="28" rx="4" fill="#C0C5BD"/><rect x="174" y="24" width="18" height="34" rx="3" fill="#5A665C"/></svg>`,
   };
 
   function resolveInitialMode() {
@@ -193,7 +198,7 @@
       const badgeLabel = isCleared ? "Reviewed" : q.isBoss ? "Flagship" : `+${q.rewardXp} pts`;
       card.innerHTML = `
         <div class="qc-top">
-          <span style="color:${q.isBoss ? "#60A5FA" : "#94A3B8"}">${q.tag}</span>
+          <span style="color:${q.isBoss ? "var(--accent-bright)" : "var(--ink-muted)"}">${q.tag}</span>
           <span class="qc-badge ${badgeClass}">${badgeLabel}</span>
         </div>
         <div class="qc-title">${q.title}</div>
@@ -353,12 +358,18 @@
     if (core.soundOn) core.sfx("pickup");
   });
   const motionBtn = document.getElementById("motionBtn");
-  motionBtn.setAttribute("aria-pressed", String(core.reducedMotion));
-  motionBtn.textContent = core.reducedMotion ? "Motion: Off" : "Motion: On";
-  motionBtn.addEventListener("click", () => {
-    core.reducedMotion = !core.reducedMotion;
+
+  function syncMotionPreference() {
+    document.documentElement.classList.toggle("motion-off", core.reducedMotion);
     motionBtn.setAttribute("aria-pressed", String(core.reducedMotion));
     motionBtn.textContent = core.reducedMotion ? "Motion: Off" : "Motion: On";
+  }
+
+  syncMotionPreference();
+
+  motionBtn.addEventListener("click", () => {
+    core.reducedMotion = !core.reducedMotion;
+    syncMotionPreference();
   });
 
   document.getElementById("mobileQuestToggle").addEventListener("click", () => inspectorPanel.classList.toggle("open"));
@@ -501,7 +512,7 @@
     const ch = canvas.clientHeight;
     ctx.save();
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = "#0B0F17";
+    ctx.fillStyle = "#111512";
     ctx.fillRect(0, 0, cw, ch);
     if (core.shake > 0.2) {
       ctx.translate((Math.random() - 0.5) * core.shake, (Math.random() - 0.5) * core.shake);
@@ -510,7 +521,7 @@
     ctx.restore();
 
     if (miniCtx && activeMode.drawMinimap) {
-      miniCtx.fillStyle = "#090B0E";
+      miniCtx.fillStyle = "#0E120F";
       miniCtx.fillRect(0, 0, 128, 80);
       activeMode.drawMinimap(miniCtx);
     }

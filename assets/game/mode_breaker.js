@@ -109,7 +109,7 @@
       if (br.hp <= 0) {
         const cx = br.x + br.w / 2;
         const cy = br.y + br.h / 2;
-        const col = br.maxHp === 3 ? "#3B82F6" : br.maxHp === 2 ? "#38BDF8" : "#10B981";
+        const col = br.maxHp === 3 ? "#B8C58A" : br.maxHp === 2 ? "#D0DCA5" : "#9DB78A";
         core.emitBurst(cx, cy, col, 10);
         maybeDropPowerup(br);
         s.bricks.splice(bIdx, 1);
@@ -192,7 +192,7 @@
           pu.y += pu.vy * dt;
           if (pu.y >= ARENA_H - 74 && pu.y <= ARENA_H - 46 && Math.abs(pu.x - pad.x) <= pad.w / 2 + 14) {
             core.sfx("pickup");
-            core.emitBurst(pu.x, pu.y, "#60A5FA", 10);
+            core.emitBurst(pu.x, pu.y, "#D0DCA5", 10);
             if (pu.kind === "WIDE") {
               pad.wideTimer = 11;
               pad.w = pad.baseW * 1.48;
@@ -309,13 +309,13 @@
         ctx.scale(scale, scale);
 
         core.drawGrid(ctx, ARENA_W, ARENA_H, 45, 0, 0);
-        ctx.strokeStyle = "#2A3344"; ctx.lineWidth = 2;
+        ctx.strokeStyle = "#2A342D"; ctx.lineWidth = 2;
         ctx.strokeRect(8, 8, ARENA_W - 16, ARENA_H - 16);
 
         // Bricks
         s.bricks.forEach((br) => {
-          const col = br.hp === 3 ? "#3B82F6" : br.hp === 2 ? "#38BDF8" : "#10B981";
-          ctx.fillStyle = "#1A202B";
+          const col = br.hp === 3 ? "#B8C58A" : br.hp === 2 ? "#D0DCA5" : "#9DB78A";
+          ctx.fillStyle = "#222A24";
           ctx.fillRect(br.x, br.y, br.w, br.h);
           ctx.fillStyle = col;
           ctx.fillRect(br.x, br.y, br.w, 5);
@@ -323,8 +323,8 @@
           ctx.lineWidth = 1.4;
           ctx.strokeRect(br.x, br.y, br.w, br.h);
           if (br.hp > 1) {
-            ctx.fillStyle = "#F3F6FA";
-            ctx.font = "700 11px 'JetBrains Mono', monospace";
+            ctx.fillStyle = "#F1F0E9";
+            ctx.font = "700 11px 'IBM Plex Mono', monospace";
             ctx.textAlign = "center";
             ctx.fillText(String(br.hp), br.x + br.w / 2, br.y + 19);
           }
@@ -332,63 +332,63 @@
 
         // Powerups
         s.powerups.forEach((pu) => {
-          const col = pu.kind === "LASER" ? "#3B82F6" : pu.kind === "WIDE" ? "#10B981" : "#60A5FA";
+          const col = pu.kind === "LASER" ? "#B8C58A" : pu.kind === "WIDE" ? "#9DB78A" : "#D0DCA5";
           ctx.fillStyle = col;
           ctx.fillRect(pu.x - 22, pu.y - 10, 44, 20);
-          ctx.fillStyle = "#0B0F17";
-          ctx.font = "700 10px 'JetBrains Mono', monospace";
+          ctx.fillStyle = "#151A13";
+          ctx.font = "700 10px 'IBM Plex Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText(pu.kind, pu.x, pu.y + 4);
         });
 
         // Lasers
-        ctx.fillStyle = "#93C5FD";
+        ctx.fillStyle = "#D0DCA5";
         s.lasers.forEach((lz) => ctx.fillRect(lz.x - 2, lz.y - 10, 4, 14));
 
         // Paddle
         const p = s.paddle;
-        ctx.fillStyle = p.laserTimer > 0 ? "#38BDF8" : p.wideTimer > 0 ? "#10B981" : "#3B82F6";
+        ctx.fillStyle = p.laserTimer > 0 ? "#D0DCA5" : p.wideTimer > 0 ? "#9DB78A" : "#B8C58A";
         ctx.fillRect(p.x - p.w / 2, ARENA_H - 68, p.w, 14);
-        ctx.strokeStyle = "#F3F6FA";
+        ctx.strokeStyle = "#F1F0E9";
         ctx.lineWidth = 1.5;
         ctx.strokeRect(p.x - p.w / 2, ARENA_H - 68, p.w, 14);
 
         // Balls
         s.balls.forEach((b) => {
-          ctx.fillStyle = "#F3F6FA";
+          ctx.fillStyle = "#F1F0E9";
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "#60A5FA"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = "#D0DCA5"; ctx.lineWidth = 2; ctx.stroke();
         });
 
         core.drawEffects(ctx);
 
         // HUD Overlay inside Arena
-        ctx.fillStyle = "#8E9BB0";
-        ctx.font = "700 13px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#89938A";
+        ctx.font = "700 13px 'IBM Plex Mono', monospace";
         ctx.textAlign = "left";
         ctx.fillText(`Wave ${s.wave}  ·  Score ${s.score}`, 22, 32);
         ctx.textAlign = "right";
-        ctx.fillStyle = s.lives > 1 ? "#10B981" : "#F87171";
+        ctx.fillStyle = s.lives > 1 ? "#BED4A8" : "#E5A095";
         ctx.fillText(`Shields: ${"◆ ".repeat(Math.max(0, s.lives)).trim()}`, ARENA_W - 22, 32);
 
         if (s.balls[0] && s.balls[0].stuck && !s.gameOver) {
-          ctx.fillStyle = "#60A5FA";
-          ctx.font = "600 15px 'JetBrains Mono', monospace";
+          ctx.fillStyle = "#D0DCA5";
+          ctx.font = "600 15px 'IBM Plex Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText("Press Space or tap to launch", ARENA_W / 2, ARENA_H / 2 + 40);
         }
 
         if (s.gameOver) {
-          ctx.fillStyle = "rgba(11, 15, 23, 0.88)";
+          ctx.fillStyle = "rgba(17, 21, 18, 0.90)";
           ctx.fillRect(ARENA_W / 2 - 200, ARENA_H / 2 - 80, 400, 160);
-          ctx.strokeStyle = "#3B82F6"; ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#B8C58A"; ctx.lineWidth = 1.5;
           ctx.strokeRect(ARENA_W / 2 - 200, ARENA_H / 2 - 80, 400, 160);
-          ctx.fillStyle = "#F8FAFC"; ctx.font = "700 24px 'Inter', sans-serif";
+          ctx.fillStyle = "#F1F0E9"; ctx.font = "700 24px 'Manrope', sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("Session Ended", ARENA_W / 2, ARENA_H / 2 - 26);
-          ctx.fillStyle = "#CBD5E1"; ctx.font = "600 14px 'JetBrains Mono', monospace";
+          ctx.fillStyle = "#C0C5BD"; ctx.font = "600 14px 'IBM Plex Mono', monospace";
           ctx.fillText(`Score: ${s.score}  |  Best: ${core.best.breaker || 0}`, ARENA_W / 2, ARENA_H / 2 + 8);
-          ctx.fillStyle = "#60A5FA";
+          ctx.fillStyle = "#D0DCA5";
           ctx.fillText("Press Space or click to retry", ARENA_W / 2, ARENA_H / 2 + 44);
         }
 
@@ -396,10 +396,10 @@
       },
       drawMinimap(mctx) {
         s.bricks.forEach((br) => {
-          mctx.fillStyle = br.hp === 3 ? "#3B82F6" : br.hp === 2 ? "#38BDF8" : "#10B981";
+          mctx.fillStyle = br.hp === 3 ? "#B8C58A" : br.hp === 2 ? "#D0DCA5" : "#9DB78A";
           mctx.fillRect((br.x / ARENA_W) * 128, (br.y / ARENA_H) * 80, Math.max(2, (br.w / ARENA_W) * 128), 3);
         });
-        mctx.fillStyle = "#F8FAFC";
+        mctx.fillStyle = "#F1F0E9";
         mctx.fillRect((s.paddle.x / ARENA_W) * 128 - 8, 72, 16, 3);
       },
     };

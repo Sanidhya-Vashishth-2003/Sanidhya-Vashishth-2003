@@ -7,28 +7,48 @@
   <title>Sanidhya Vashishth — Interactive Project Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #0B0F17;
-      --bg-surface: #111827;
-      --bg-elevated: #182232;
-      --bg-hover: #1F2B3E;
-      --ink-primary: #F8FAFC;
-      --ink-secondary: #CBD5E1;
-      --ink-muted: #94A3B8;
-      --ink-on-fill: #FFFFFF;
-      --accent: #3B82F6;
-      --accent-bright: #60A5FA;
-      --accent-dark: #1E3A8A;
-      --coral: #EF4444;
-      --coral-text: #F87171;
-      --mint: #10B981;
-      --mint-text: #34D399;
-      --border-hairline: #1E293B;
-      --border-control: #334155;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      /* Core surfaces */
+      --bg-canvas: #111512;
+      --bg-surface: #191F1B;
+      --bg-elevated: #222A24;
+      --bg-hover: #2B342D;
+
+      /* Typography */
+      --ink-primary: #F1F0E9;
+      --ink-secondary: #C0C5BD;
+      --ink-muted: #89938A;
+      --ink-on-fill: #151A13;
+
+      /* Brand accent */
+      --accent: #B8C58A;
+      --accent-bright: #D0DCA5;
+      --accent-dark: #3B472B;
+
+      /* Semantic colours */
+      --coral: #C77E71;
+      --coral-text: #E5A095;
+
+      --mint: #9DB78A;
+      --mint-text: #BED4A8;
+
+      /* Borders */
+      --border-hairline: #2A342D;
+      --border-control: #3B473D;
+
+      /* Typography system */
+      --sans: 'Manrope', -apple-system,
+              BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --mono: 'IBM Plex Mono', ui-monospace,
+              'SFMono-Regular', Consolas, monospace;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --duration-fast: 140ms;
+      --duration-normal: 220ms;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -69,7 +89,7 @@
     .xp-val { font-variant-numeric: tabular-nums; color: var(--ink-secondary); font-weight: 600; white-space: nowrap; }
     .combo-chip {
       font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 3px 8px;
-      border-radius: 6px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 6px; background: rgba(157, 183, 138, 0.12); border: 1px solid rgba(157, 183, 138, 0.35);
       color: var(--mint-text); white-space: nowrap;
     }
 
@@ -77,13 +97,10 @@
       font-family: var(--sans); font-size: 12px; font-weight: 600;
       padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border-control);
       background: var(--bg-elevated); color: var(--ink-primary); cursor: pointer;
-      text-decoration: none; white-space: nowrap; transition: border-color 140ms ease, background-color 140ms ease;
+      text-decoration: none; white-space: nowrap;
     }
     .hud-btn:hover { background: var(--bg-hover); border-color: var(--accent-bright); }
-    .hud-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-bright); }
     .hud-btn.active { border-color: var(--accent); color: var(--accent-bright); }
-    .hud-btn-primary { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
-    .hud-btn-primary:hover { background: #1D4ED8; border-color: #60A5FA; }
     .mobile-only { display: none; }
 
     /* Row 2: Mode Navigation Bar */
@@ -98,13 +115,8 @@
       font-family: var(--sans); font-size: 12px; font-weight: 600;
       padding: 5px 12px; border-radius: 6px; border: 1px solid transparent;
       background: transparent; color: var(--ink-muted); cursor: pointer; white-space: nowrap;
-      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
     }
     .mode-tab:hover { color: var(--ink-primary); background: var(--bg-surface); }
-    .mode-tab.active {
-      background: var(--bg-elevated); border-color: var(--border-control); color: var(--accent-bright);
-    }
-    .mode-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-bright); }
 
     /* Row 3: Workspace Split */
     .workspace {
@@ -119,7 +131,7 @@
 
     .arena-hint {
       position: absolute; left: 14px; bottom: 12px; pointer-events: none;
-      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--border-hairline);
+      background: rgba(25, 31, 27, 0.92); border: 1px solid var(--border-hairline);
       padding: 6px 12px; border-radius: 6px; font-family: var(--sans); font-size: 11.5px; color: var(--ink-muted);
       max-width: calc(100% - 28px);
     }
@@ -128,10 +140,11 @@
     .scan-prompt {
       position: absolute; left: 50%; bottom: 54px; transform: translateX(-50%);
       display: none; align-items: center; gap: 8px; padding: 8px 16px;
-      background: #2563EB; color: #FFFFFF; border: 1px solid #60A5FA;
+      background: var(--accent); color: var(--ink-on-fill); border: 1px solid var(--accent-bright);
       border-radius: 8px; font-family: var(--sans); font-size: 12.5px; font-weight: 600;
-      cursor: pointer; z-index: 12; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      cursor: pointer; z-index: 12; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
+    .scan-prompt:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
     .scan-prompt.visible { display: inline-flex; }
 
     .toast-feed {
@@ -140,7 +153,7 @@
       pointer-events: none; z-index: 15; width: 92%; max-width: 440px;
     }
     .toast-item {
-      background: rgba(17, 24, 39, 0.96); border: 1px solid var(--border-control);
+      background: rgba(25, 31, 27, 0.96); border: 1px solid var(--border-control);
       color: var(--ink-primary); padding: 7px 14px; border-radius: 8px;
       font-family: var(--sans); font-size: 12px; font-weight: 600; text-align: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
@@ -161,7 +174,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 8px 10px;
     }
-    canvas#minimapCanvas { width: 128px; height: 80px; display: block; border-radius: 4px; border: 1px solid var(--border-hairline); background: #090D14; flex-shrink: 0; }
+    canvas#minimapCanvas { width: 128px; height: 80px; display: block; border-radius: 4px; border: 1px solid var(--border-hairline); background: #0E120F; flex-shrink: 0; }
     .mini-stats { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 10.8px; min-width: 0; flex: 1; }
     .mini-stats span { color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -173,64 +186,34 @@
       background: var(--bg-elevated); border: 1px solid var(--border-hairline); color: var(--ink-muted);
       border-radius: 6px; cursor: pointer;
     }
-    .filter-btn[aria-pressed="true"] { background: #1E3A8A; border-color: var(--accent); color: #FFFFFF; }
+    .filter-btn[aria-pressed="true"] { background: var(--accent-dark); border-color: var(--accent); color: var(--ink-primary); }
 
     .quest-list {
       flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 14px;
       display: flex; flex-direction: column; gap: 10px;
     }
     .quest-card {
-      background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-left: 3px solid var(--accent);
-      border-radius: 8px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease, background-color 180ms ease;
-    }
-    .quest-card.boss { border-left-color: #60A5FA; }
-    .quest-card.cleared { border-left-color: var(--mint); }
-    .quest-card:hover {
-      background: var(--bg-hover); border-color: var(--accent-bright);
-      transform: translateY(-2px); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.55);
+      display: flex; flex-direction: column; gap: 6px;
+      transition: transform var(--duration-normal) var(--ease-out), border-color var(--duration-fast) ease, box-shadow var(--duration-normal) ease, background-color var(--duration-fast) ease;
     }
     .qc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; }
     .qc-badge { padding: 2px 7px; border-radius: 5px; font-family: var(--sans); font-size: 10.5px; font-weight: 600; }
-    .qc-badge.boss { background: #1E3A8A; color: #DBEAFE; }
-    .qc-badge.pending { background: var(--bg-surface); color: var(--ink-muted); border: 1px solid var(--border-control); }
-    .qc-badge.cleared { background: rgba(16, 185, 129, 0.14); color: var(--mint-text); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .qc-badge.pending { background: var(--bg-elevated); color: var(--ink-muted); border: 1px solid var(--border-control); }
+    .qc-badge.cleared { background: rgba(157, 183, 138, 0.14); color: var(--mint-text); border: 1px solid rgba(157, 183, 138, 0.35); }
     .qc-title { font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--ink-primary); overflow-wrap: anywhere; }
     .qc-desc { font-size: 12px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
-    @keyframes previewSheen {
-      0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
-      20% { opacity: 0.7; }
-      65% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
-      100% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
-    }
-    @keyframes liveBeacon {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.35); }
-    }
     .qc-thumb-wrap {
-      position: relative; overflow: hidden; border-radius: 6px;
+      position: relative; overflow: hidden;
       border: 1px solid var(--border-hairline); margin: 2px 0 4px; background: var(--bg-canvas);
-      transition: border-color 220ms ease;
+      transition: border-color var(--duration-fast) ease;
     }
-    .quest-card:hover .qc-thumb-wrap { border-color: rgba(96, 165, 250, 0.55); }
-    .qc-thumb-wrap::after {
-      content: ""; position: absolute; inset: 0; width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.16), transparent);
-      pointer-events: none; animation: previewSheen 4.5s ease-in-out infinite;
-    }
+    .quest-card:hover .qc-thumb-wrap { border-color: rgba(184, 197, 138, 0.45); }
     .qc-thumb {
       width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
-      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .quest-card:hover .qc-thumb { transform: scale(1.025); }
     .modal-preview-wrap {
-      position: relative; overflow: hidden; border-radius: 8px;
+      position: relative; overflow: hidden;
       border: 1px solid var(--border-control); background: var(--bg-canvas); display: none;
-    }
-    .modal-preview-wrap::after {
-      content: ""; position: absolute; inset: 0; width: 40%;
-      background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.18), transparent);
-      pointer-events: none; animation: previewSheen 3.8s ease-in-out infinite;
     }
     .modal-preview {
       width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
@@ -238,16 +221,11 @@
     .modal-live-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.45);
-      font-family: var(--mono); font-size: 11px; font-weight: 600; color: #34D399;
+      background: rgba(157, 183, 138, 0.12); border: 1px solid rgba(190, 212, 168, 0.40);
+      font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--mint-text);
     }
     .modal-live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #10B981;
-      animation: liveBeacon 2s ease-in-out infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .quest-card, .qc-thumb-wrap, .qc-thumb { transition: none !important; }
-      .qc-thumb-wrap::after, .modal-preview-wrap::after, .modal-live-dot { animation: none !important; }
+      width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
     }
     .qc-actions { display: flex; gap: 6px; margin-top: 2px; }
     .qc-btn {
@@ -275,7 +253,7 @@
       color: var(--ink-primary); font-family: var(--sans); font-size: 14px; font-weight: 700;
       border-radius: 6px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer;
     }
-    .dpad-btn.active, .dpad-btn:active { background: var(--accent); color: #FFFFFF; border-color: var(--accent-bright); }
+    .dpad-btn.active, .dpad-btn:active { background: var(--accent); color: var(--ink-on-fill); border-color: var(--accent-bright); }
     .dpad-up { grid-column: 2; grid-row: 1; } .dpad-left { grid-column: 1; grid-row: 2; }
     .dpad-down { grid-column: 2; grid-row: 2; } .dpad-right { grid-column: 3; grid-row: 2; }
 
@@ -287,9 +265,8 @@
     }
     .act-btn.active, .act-btn:active { opacity: 0.9; }
     .act-primary { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
-    .act-mint { background: #059669; border-color: #10B981; color: #FFFFFF; }
+    .act-mint { background: var(--mint); border-color: var(--mint-text); color: var(--ink-on-fill); }
     .act-scan { background: var(--bg-elevated); color: var(--ink-muted); }
-    .act-scan.ready { background: #2563EB; border-color: #60A5FA; color: #FFFFFF; }
 
     /* Modals */
     dialog.hud-modal {
@@ -297,7 +274,7 @@
       background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-control);
       border-radius: 12px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); overflow: hidden;
     }
-    dialog.hud-modal::backdrop { background: rgba(6, 10, 18, 0.78); backdrop-filter: blur(4px); }
+    dialog.hud-modal::backdrop { background: rgba(10, 14, 11, 0.80); backdrop-filter: blur(4px); }
     .modal-head {
       padding: 13px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-hairline);
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -365,8 +342,142 @@
       .mode-tab { padding: 4px 5px; font-size: 10.5px; flex: 1; text-align: center; }
       #openArcadeHub { padding: 4px 8px; font-size: 10.5px; }
     }
+    @media (max-width: 480px) {
+      .rank-chip { display: none; }
+      .hud-btn { padding: 5px 7px; font-size: 11px; }
+    }
+    /* --------------------------------
+       Refined interface components
+    --------------------------------- */
+
+    .hud-btn,
+    .mode-tab,
+    .filter-btn,
+    .qc-btn,
+    .act-btn {
+      transition:
+        color var(--duration-fast) ease,
+        background-color var(--duration-fast) ease,
+        border-color var(--duration-fast) ease,
+        transform var(--duration-normal) var(--ease-out);
+    }
+
+    .hud-btn-primary,
+    .act-primary,
+    .act-scan.ready {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-on-fill);
+      box-shadow: none;
+    }
+
+    .hud-btn-primary:hover,
+    .act-primary:hover {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      color: var(--ink-on-fill);
+    }
+
+    .mode-tab.active {
+      background: rgba(184, 197, 138, 0.10);
+      border-color: rgba(184, 197, 138, 0.35);
+      color: var(--accent-bright);
+    }
+
+    .quest-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: none;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .quest-card.boss {
+      border-color: rgba(184, 197, 138, 0.55);
+    }
+
+    .quest-card.cleared {
+      border-color: rgba(157, 183, 138, 0.40);
+    }
+
+    .quest-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .qc-badge.boss {
+      background: rgba(184, 197, 138, 0.12);
+      color: var(--accent-bright);
+    }
+
+    .qc-thumb-wrap,
+    .modal-preview-wrap {
+      border-radius: 9px;
+    }
+
+    /* No continuous decorative scanning effects */
+    .qc-thumb-wrap::after,
+    .modal-preview-wrap::after {
+      content: none !important;
+      display: none !important;
+      animation: none !important;
+    }
+
+    /* A small, purposeful image interaction */
+    .qc-thumb {
+      transition: transform 260ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .quest-card:hover .qc-thumb {
+        transform: scale(1.015);
+      }
+    }
+
+    /* More refined progress indicator */
+    .xp-track {
+      height: 5px;
+      border: none;
+      background: var(--bg-hover);
+    }
+
+    .xp-fill {
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* Remove unnecessary status blinking */
+    .modal-live-dot {
+      animation: none;
+    }
+
+    /* Consistent keyboard accessibility */
+    .hud-btn:focus-visible,
+    .mode-tab:focus-visible,
+    .qc-btn:focus-visible,
+    .filter-btn:focus-visible,
+    .act-btn:focus-visible,
+    .dpad-btn:focus-visible,
+    .scan-prompt:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* Manual motion toggle */
+    .motion-off *,
+    .motion-off *::before,
+    .motion-off *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
     }
   </style>
 </head>
