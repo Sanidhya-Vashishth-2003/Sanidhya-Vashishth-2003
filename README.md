@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/"><img src="./assets/game-hud/01-operator-header.svg?v=20261213-1" alt="OP-SANIDHYA // LVL 23 Tactical Game HUD" width="100%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/"><img src="./assets/game-hud/01-operator-header.svg?v=20261213-2" alt="OP-SANIDHYA // LVL 23 Tactical Game HUD" width="100%" /></a>
 
 <br />
 
-<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/"><img src="./assets/game-hud/05-cta-launch-arena.svg?v=20261213-1" alt="Launch Playable Interactive Game Arena" width="100%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/"><img src="./assets/game-hud/05-cta-launch-arena.svg?v=20261213-2" alt="Launch 4-Game Playable Arcade" width="100%" /></a>
 
 <br />
 
@@ -30,6 +30,6 @@
 
 <br />
 
-<sub>Backend module for Quest 03: <a href="https://github.com/Sanidhya-Vashishth-2003/backend">Sanidhya-Vashishth-2003/backend</a> · Playable 60 FPS Canvas + <code>anime.js</code> Arena: <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/">Launch Live Arena</a></sub>
+<sub>Backend module for Quest 03: <a href="https://github.com/Sanidhya-Vashishth-2003/backend">Sanidhya-Vashishth-2003/backend</a> · Playable 4-Game Arcade (Patrol · Breaker · Skyline Dash · Orbital Defense): <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/">Launch Live Arcade</a></sub>
 
 </div>
