@@ -21,15 +21,43 @@
 
 </div>
 
-## Featured Engineering Projects
+## Featured Engineering Projects & Visual Previews
 
 <div align="center">
 
-<a href="https://github.com/Sanidhya-Vashishth-2003/SwiftDesk"><img src="./assets/game-hud/04-boss-swiftdesk.svg?v=20261213-7" alt="Flagship Project: SwiftDesk" width="100%" /></a>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/Sanidhya-Vashishth-2003/SwiftDesk">
+        <img src="./assets/previews/swiftdesk.png?v=20261213-1" alt="SwiftDesk — Free E2EE Remote Desktop Preview" width="100%" /><br />
+        <strong>SwiftDesk — E2EE Remote Desktop (Windows &amp; Android)</strong>
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/Sanidhya-Vashishth-2003/myntra-order-processing-extension">
+        <img src="./assets/previews/myntra-extension.png?v=20261213-1" alt="Myntra Order Processing Extension Preview" width="100%" /><br />
+        <strong>Myntra Order Processing Extension (Chrome MV3)</strong>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/Sanidhya-Vashishth-2003/amazon-clothing-mapping">
+        <img src="./assets/previews/amazon-clothing-mapping.png?v=20261213-1" alt="Amazon Clothing Mapping Preview" width="100%" /><br />
+        <strong>Amazon Clothing Mapping (FastAPI XS–XL Monitor)</strong>
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/Sanidhya-Vashishth-2003/thermal-batch-label-printer">
+        <img src="./assets/previews/thermal-batch-label-printer.png?v=20261213-1" alt="PrintOS Thermal Batch Label Printer Preview" width="100%" /><br />
+        <strong>PrintOS Thermal — Batch Label Printer (.btw / TSPL)</strong>
+      </a>
+    </td>
+  </tr>
+</table>
+
 <br />
-<a href="https://github.com/Sanidhya-Vashishth-2003/amazon-clothing-mapping"><img src="./assets/game-hud/04-q01.svg?v=20261213-7" alt="01: amazon-clothing-mapping" width="49%" /></a>
-<a href="https://github.com/Sanidhya-Vashishth-2003/thermal-batch-label-printer"><img src="./assets/game-hud/04-q02.svg?v=20261213-7" alt="02: thermal-batch-label-printer" width="49%" /></a>
-<br />
+
 <a href="https://github.com/Sanidhya-Vashishth-2003/frontend"><img src="./assets/game-hud/04-q03.svg?v=20261213-7" alt="03: frontend + backend" width="49%" /></a>
 <a href="https://github.com/Sanidhya-Vashishth-2003/JAVA_Programs"><img src="./assets/game-hud/04-q04.svg?v=20261213-7" alt="04: JAVA_Programs" width="49%" /></a>
 <br />
@@ -38,6 +66,6 @@
 
 <br />
 
-<sub>Companion modules: <a href="https://github.com/Sanidhya-Vashishth-2003/backend">backend</a> · <a href="https://github.com/Sanidhya-Vashishth-2003/myntra-order-processing-extension">myntra-order-processing-extension</a> · Launch directly: <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=patrol">01 Project Navigator</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=breaker">02 Brick Breaker</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=runner">03 Skyline Runner</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=drift">04 Highway Express</a></sub>
+<sub>Companion modules: <a href="https://github.com/Sanidhya-Vashishth-2003/backend">backend</a> · Launch directly: <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=patrol">01 Project Navigator</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=breaker">02 Brick Breaker</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=runner">03 Skyline Runner</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=drift">04 Highway Express</a></sub>
 
 </div>

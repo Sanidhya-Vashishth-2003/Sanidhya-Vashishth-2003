@@ -152,9 +152,10 @@
   }
 
   function renderQuestList() {
+    const total = core.QUESTS.length;
     const cleared = core.discovered.size;
-    clearedText.textContent = `${cleared}/7 Reviewed`;
-    mobCleared.textContent = `${cleared}/7`;
+    clearedText.textContent = `${cleared}/${total} Reviewed`;
+    mobCleared.textContent = `${cleared}/${total}`;
 
     const filtered = core.QUESTS.filter((q) => {
       if (questFilter === "cleared") return core.discovered.has(q.id);
@@ -167,7 +168,7 @@
       const empty = document.createElement("div");
       empty.className = "empty-state";
       empty.innerHTML = questFilter === "pending"
-        ? `<div>All 7 repositories reviewed!</div><button class="hud-btn" id="resetRadarBtn" type="button">Reset Progress</button>`
+        ? `<div>All ${total} repositories reviewed!</div><button class="hud-btn" id="resetRadarBtn" type="button">Reset Progress</button>`
         : `<div>No repositories reviewed yet — explore the 2D map to inspect modules.</div>`;
       questListEl.appendChild(empty);
       const rb = document.getElementById("resetRadarBtn");
@@ -196,6 +197,7 @@
           <span class="qc-badge ${badgeClass}">${badgeLabel}</span>
         </div>
         <div class="qc-title">${q.title}</div>
+        ${q.preview ? `<img class="qc-thumb" src="${q.preview}" alt="${q.title} preview" loading="lazy" />` : ""}
         <p class="qc-desc">${q.desc}</p>
         <div class="qc-actions">
           <button class="qc-btn warp-btn" type="button">Focus</button>
@@ -235,6 +237,17 @@
       renderQuestList();
     }
     document.getElementById("modalKicker").textContent = portal.tag;
+    const prevEl = document.getElementById("modalPreview");
+    if (prevEl) {
+      if (portal.preview) {
+        prevEl.src = portal.preview;
+        prevEl.alt = `${portal.title} preview`;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.removeAttribute("src");
+        prevEl.style.display = "none";
+      }
+    }
     document.getElementById("modalTitle").textContent = portal.title;
     document.getElementById("modalDesc").textContent = portal.desc;
     document.getElementById("modalExtra").textContent = portal.extra;

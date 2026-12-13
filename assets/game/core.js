@@ -13,6 +13,7 @@
     {
       id: "swiftdesk", num: 1, tag: "Flagship · Cross-Platform", title: "SwiftDesk",
       x: 800, y: 185, radius: 52, isBoss: true, rewardXp: 200,
+      preview: "./assets/previews/swiftdesk.png",
       tech: ["Python", "Kotlin", "Jetpack Compose", "FastAPI", "DXGI <=60FPS", "X25519 + AES-256"],
       desc: "Low-latency, end-to-end encrypted remote desktop for Windows and Android (Laptop ↔ Laptop, Mobile ↔ Mobile, Laptop ↔ Mobile) over LAN/Wi-Fi and internet wireless.",
       extra: "Includes 4-tier transport fallback, 35s resume after connection drops, and pixel-accurate Android accessibility pointer mapping.",
@@ -21,6 +22,7 @@
     {
       id: "amazon-mapping", num: 2, tag: "01 · E-Commerce Ops", title: "amazon-clothing-mapping",
       x: 270, y: 270, radius: 38, isBoss: false, rewardXp: 100,
+      preview: "./assets/previews/amazon-clothing-mapping.png",
       tech: ["Python", "FastAPI", "Google Sheets", "Scraper"],
       desc: "Automated Amazon catalog price, deal, and buybox seller monitor built for clean e-commerce ops tracking.",
       extra: "Uses sanitized demo catalogs, scheduled scan cycles, Excel reporting, and configurable alerts.",
@@ -29,13 +31,23 @@
     {
       id: "thermal-printer", num: 3, tag: "02 · Desktop Printing", title: "thermal-batch-label-printer",
       x: 340, y: 740, radius: 38, isBoss: false, rewardXp: 100,
+      preview: "./assets/previews/thermal-batch-label-printer.png",
       tech: ["Python", "PyWebView", "TSPL", "Windows GDI"],
       desc: "Desktop thermal barcode label batch printer supporting native TSPL, Windows GDI, and .NET fallback.",
       extra: "Features barcode PNG caching, Excel batch queue loading, and dual desktop/HTTP runtime.",
       url: "https://github.com/Sanidhya-Vashishth-2003/thermal-batch-label-printer",
     },
     {
-      id: "fullstack", num: 4, tag: "03 · Full-Stack", title: "frontend + backend",
+      id: "myntra-extension", num: 4, tag: "03 · Browser Extension", title: "myntra-order-processing-extension",
+      x: 800, y: 690, radius: 38, isBoss: false, rewardXp: 100,
+      preview: "./assets/previews/myntra-extension.png",
+      tech: ["JavaScript", "Chrome MV3", "HUD Overlays", "Offline Simulator"],
+      desc: "Manifest V3 Chrome extension automating warehouse picklist packing and manual tracking label reprints.",
+      extra: "Includes 8 live HUD overlay themes, checkpoint auto-resume, and a standalone simulator testbed.",
+      url: "https://github.com/Sanidhya-Vashishth-2003/myntra-order-processing-extension",
+    },
+    {
+      id: "fullstack", num: 5, tag: "04 · Full-Stack", title: "frontend + backend",
       x: 1330, y: 270, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["JavaScript", "Node.js", "REST APIs"],
       desc: "Decoupled client frontend and Node.js backend service modules structured for maintainable full-stack workflows.",
@@ -44,7 +56,7 @@
       secondaryUrl: "https://github.com/Sanidhya-Vashishth-2003/backend",
     },
     {
-      id: "java", num: 5, tag: "04 · OOP Architecture", title: "JAVA_Programs",
+      id: "java", num: 6, tag: "05 · OOP Architecture", title: "JAVA_Programs",
       x: 1260, y: 740, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["Java", "OOP", "Data Structures"],
       desc: "Object-oriented Java implementations covering core abstractions, algorithms, and classical problem sets.",
@@ -52,16 +64,16 @@
       url: "https://github.com/Sanidhya-Vashishth-2003/JAVA_Programs",
     },
     {
-      id: "python", num: 6, tag: "05 · Scripting", title: "Python-Programming",
-      x: 560, y: 815, radius: 38, isBoss: false, rewardXp: 100,
+      id: "python", num: 7, tag: "06 · Scripting", title: "Python-Programming",
+      x: 560, y: 845, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["Python", "Utilities", "Algorithms"],
       desc: "Modular Python automation scripts, utilities, and structured foundational logic modules.",
       extra: "Covers core Python idioms, file processing, and algorithmic exercises.",
       url: "https://github.com/Sanidhya-Vashishth-2003/Python-Programming",
     },
     {
-      id: "cpp", num: 7, tag: "06 · Systems Core", title: "C-Programming-",
-      x: 1040, y: 815, radius: 38, isBoss: false, rewardXp: 100,
+      id: "cpp", num: 8, tag: "07 · Systems Core", title: "C-Programming-",
+      x: 1040, y: 845, radius: 38, isBoss: false, rewardXp: 100,
       tech: ["C", "C++", "Memory & DSA"],
       desc: "Low-level C and C++ implementations covering memory management, pointers, data structures, and systems fundamentals.",
       extra: "Hands-on foundation in low-level data structures and execution performance.",
@@ -70,7 +82,7 @@
   ];
 
   const MODES = [
-    { id: "patrol", num: "01", name: "Project Navigator", tag: "Interactive Map", desc: "Explore a 2D map of 7 shipped repositories, clear active nodes, and inspect project architectures." },
+    { id: "patrol", num: "01", name: "Project Navigator", tag: "Interactive Map", desc: "Explore a 2D map of 8 shipped repositories, clear active nodes, and inspect project previews." },
     { id: "breaker", num: "02", name: "Brick Breaker", tag: "Physics Arcade", desc: "Precision paddle-and-ball arcade physics featuring multi-ball splits, wide paddle, and dual-beam upgrades." },
     { id: "runner", num: "03", name: "Skyline Runner", tag: "Side-Scrolling", desc: "Multi-layer night cityscape runner with sky-bridges, obstacle slides, and magnetic boost cells." },
     { id: "drift", num: "04", name: "Highway Express", tag: "Traffic Racer", desc: "Four-lane expressway traffic dodger with boost pacing, lane tracking, and slipstream passing." },

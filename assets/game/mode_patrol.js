@@ -69,7 +69,7 @@
 
     return {
       id: "patrol",
-      hint: "<strong>WASD / Arrows</strong> Navigate · <strong>Click</strong> Move / Pulse · <strong>Space</strong> Pulse · <strong>1-7</strong> Jump Project",
+      hint: "<strong>WASD / Arrows</strong> Navigate · <strong>Click</strong> Move / Pulse · <strong>Space</strong> Pulse · <strong>1-8</strong> Jump Project",
       enter() {
         core.toast("01 Project Navigator — Inspect nodes or clear blockers", "");
       },
@@ -81,7 +81,7 @@
       onKeyDown(k) {
         if (k === " ") firePulse();
         if ((k === "e" || k === "enter") && s.nearbyPortal && core.onOpenModal) core.onOpenModal(s.nearbyPortal);
-        if (k >= "1" && k <= "7") {
+        if (k >= "1" && k <= "8") {
           const q = core.QUESTS[Number(k) - 1];
           if (q) this.warpTo(q);
         }
