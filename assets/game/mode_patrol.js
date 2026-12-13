@@ -69,14 +69,14 @@
 
     return {
       id: "patrol",
-      hint: "<strong>WASD / ARROWS</strong> Fly · <strong>CLICK</strong> Move / Shoot · <strong>SPACE</strong> Pulse · <strong>1-7</strong> Warp Portal",
+      hint: "<strong>WASD / Arrows</strong> Navigate · <strong>Click</strong> Move / Pulse · <strong>Space</strong> Pulse · <strong>1-7</strong> Jump Project",
       enter() {
-        core.toast("01 SECTOR PATROL — FLY INTO PORTALS OR BLAST DRONES", "");
+        core.toast("01 Project Navigator — Inspect nodes or clear blockers", "");
       },
       warpTo(quest) {
         s.waypoint = { x: quest.x, y: quest.y };
         s.warpTargetId = quest.id;
-        core.toast(`AUTOPILOT -> ${quest.title}`, "");
+        core.toast(`Navigating to ${quest.title}`, "");
       },
       onKeyDown(k) {
         if (k === " ") firePulse();
@@ -112,9 +112,9 @@
       getNearbyPortal() { return s.nearbyPortal; },
       getStats() {
         return {
-          a: `POS: ${Math.round(s.player.x)}, ${Math.round(s.player.y)}`,
-          b: `SCORE: ${s.score}`,
-          c: `DRONES: ${s.dronesDefeated} | PKT: ${s.packetsCollected}`,
+          a: `Pos: ${Math.round(s.player.x)}, ${Math.round(s.player.y)}`,
+          b: `Score: ${s.score}`,
+          c: `Cleared: ${s.dronesDefeated} | Nodes: ${s.packetsCollected}`,
           best: core.best.patrol || 0,
         };
       },
@@ -163,14 +163,14 @@
               const d = s.drones[j];
               if (Math.hypot(b.x - d.x, b.y - d.y) < 23) {
                 hit = true;
-                core.emitBurst(d.x, d.y, "#FF5E3A", 12);
+                core.emitBurst(d.x, d.y, "#EF4444", 12);
                 core.kickShake(4);
                 s.drones.splice(j, 1);
                 s.dronesDefeated += 1;
-                const pts = core.gainXp(50, "GLITCH DRONE", "coral", true);
+                const pts = core.gainXp(50, "Anomaly", "coral", true);
                 s.score += pts;
                 core.updateBest("patrol", s.score);
-                core.floatText(d.x, d.y - 10, `+${pts}`, "#FF7E5F");
+                core.floatText(d.x, d.y - 10, `+${pts}`, "#F87171");
                 core.sfx("hit");
                 setTimeout(spawnDrone, 1200);
                 break;
@@ -187,7 +187,7 @@
             core.emitBurst(pk.x, pk.y, "#34D399", 8);
             s.packets.splice(i, 1);
             s.packetsCollected += 1;
-            const pts = core.gainXp(25, "DATA PACKET", "mint", true);
+            const pts = core.gainXp(25, "Data Node", "mint", true);
             s.score += pts;
             core.updateBest("patrol", s.score);
             core.floatText(pk.x, pk.y - 8, `+${pts}`, "#34D399");
@@ -220,7 +220,7 @@
         if (found && !core.discovered.has(found.id) && s.lastAutoOpenedId !== found.id) {
           s.lastAutoOpenedId = found.id;
           core.discovered.add(found.id);
-          const pts = core.gainXp(found.rewardXp, `${found.title} UNLOCKED`, found.isBoss ? "coral" : "mint", false);
+          const pts = core.gainXp(found.rewardXp, `${found.title} inspected`, found.isBoss ? "" : "mint", false);
           s.score += pts;
           core.updateBest("patrol", s.score);
           core.sfx("boss");
@@ -233,25 +233,25 @@
         ctx.save();
         ctx.translate(cw / 2 - s.cam.x, ch / 2 - s.cam.y);
         core.drawGrid(ctx, WORLD_W, WORLD_H, 64, 0, 0);
-        ctx.strokeStyle = "#2A3344"; ctx.lineWidth = 2;
+        ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 2;
         ctx.strokeRect(16, 16, WORLD_W - 32, WORLD_H - 32);
 
-        ctx.strokeStyle = "#1F2633"; ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = "#182232"; ctx.setLineDash([6, 6]);
         core.QUESTS.forEach((q) => { ctx.beginPath(); ctx.moveTo(800, 520); ctx.lineTo(q.x, q.y); ctx.stroke(); });
         ctx.setLineDash([]);
 
         if (s.waypoint) {
-          ctx.strokeStyle = "#FBBF24"; ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#60A5FA"; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(s.waypoint.x, s.waypoint.y, 12, 0, Math.PI * 2); ctx.stroke();
         }
 
         core.QUESTS.forEach((q) => {
           const cleared = core.discovered.has(q.id);
           const near = s.nearbyPortal && s.nearbyPortal.id === q.id;
-          const col = cleared ? "#34D399" : q.isBoss ? "#FF5E3A" : "#F59E0B";
+          const col = cleared ? "#10B981" : q.isBoss ? "#3B82F6" : "#60A5FA";
           const pulse = core.reducedMotion ? 0 : Math.sin(now / 360 + q.num) * 4;
           ctx.save(); ctx.translate(q.x, q.y);
-          ctx.fillStyle = "#13171F"; ctx.strokeStyle = near ? "#FBBF24" : col; ctx.lineWidth = near ? 3 : 2;
+          ctx.fillStyle = "#111827"; ctx.strokeStyle = near ? "#93C5FD" : col; ctx.lineWidth = near ? 3 : 2;
           ctx.beginPath();
           const sides = q.isBoss ? 8 : 6;
           for (let i = 0; i < sides; i++) {
@@ -263,9 +263,9 @@
           ctx.strokeStyle = col; ctx.globalAlpha = 0.25; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(0, 0, q.radius + 10 + pulse, 0, Math.PI * 2); ctx.stroke();
           ctx.globalAlpha = 1;
-          ctx.fillStyle = col; ctx.font = "700 13px Consolas, monospace"; ctx.textAlign = "center";
-          ctx.fillText(cleared ? "OK" : q.isBoss ? "BOSS" : `Q0${q.num - 1}`, 0, 5);
-          ctx.fillStyle = "#F3F6FA"; ctx.font = "700 13px 'Segoe UI', sans-serif";
+          ctx.fillStyle = col; ctx.font = "600 11px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+          ctx.fillText(cleared ? "✓" : q.isBoss ? "Flagship" : `0${q.num - 1}`, 0, 4);
+          ctx.fillStyle = "#F8FAFC"; ctx.font = "600 13px 'Inter', sans-serif";
           ctx.fillText(q.title, 0, q.radius + 24);
           ctx.restore();
         });
@@ -273,25 +273,25 @@
         s.packets.forEach((pk) => {
           ctx.save(); ctx.translate(pk.x, pk.y); ctx.rotate(core.reducedMotion ? 0 : pk.rot);
           ctx.fillStyle = "#34D399"; ctx.fillRect(-7, -7, 14, 14);
-          ctx.strokeStyle = "#0C0E12"; ctx.lineWidth = 1.5; ctx.strokeRect(-7, -7, 14, 14);
+          ctx.strokeStyle = "#0B0F17"; ctx.lineWidth = 1.5; ctx.strokeRect(-7, -7, 14, 14);
           ctx.restore();
         });
 
         s.drones.forEach((d) => {
           ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(Math.atan2(d.vy, d.vx));
-          ctx.fillStyle = "#FF5E3A"; ctx.beginPath();
+          ctx.fillStyle = "#EF4444"; ctx.beginPath();
           ctx.moveTo(16, 0); ctx.lineTo(-12, 11); ctx.lineTo(-7, 0); ctx.lineTo(-12, -11);
           ctx.closePath(); ctx.fill(); ctx.restore();
         });
 
-        ctx.fillStyle = "#FBBF24";
+        ctx.fillStyle = "#60A5FA";
         s.bullets.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill(); });
 
         core.drawEffects(ctx);
 
         const p = s.player;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.fillStyle = p.hitFlash > 0 ? "#FF5E3A" : "#F59E0B";
+        ctx.fillStyle = p.hitFlash > 0 ? "#EF4444" : "#3B82F6";
         ctx.strokeStyle = "#F3F6FA"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-12, 12); ctx.lineTo(-6, 0); ctx.lineTo(-12, -12);
         ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
@@ -300,7 +300,7 @@
       },
       drawMinimap(mctx) {
         core.QUESTS.forEach((q) => {
-          mctx.fillStyle = core.discovered.has(q.id) ? "#34D399" : q.isBoss ? "#FF5E3A" : "#F59E0B";
+          mctx.fillStyle = core.discovered.has(q.id) ? "#10B981" : q.isBoss ? "#3B82F6" : "#60A5FA";
           mctx.fillRect((q.x / WORLD_W) * 128 - 2.5, (q.y / WORLD_H) * 80 - 2.5, 5, 5);
         });
         mctx.fillStyle = "#F3F6FA";

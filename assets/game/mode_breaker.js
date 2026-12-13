@@ -71,7 +71,7 @@
     function launchOrFire() {
       if (s.gameOver) {
         restartAll();
-        core.toast("CORE BREAKER RESTARTED", "");
+        core.toast("Brick Breaker Reset", "");
         return;
       }
       let launched = false;
@@ -109,7 +109,7 @@
       if (br.hp <= 0) {
         const cx = br.x + br.w / 2;
         const cy = br.y + br.h / 2;
-        const col = br.maxHp === 3 ? "#FF5E3A" : br.maxHp === 2 ? "#F59E0B" : "#34D399";
+        const col = br.maxHp === 3 ? "#3B82F6" : br.maxHp === 2 ? "#38BDF8" : "#10B981";
         core.emitBurst(cx, cy, col, 10);
         maybeDropPowerup(br);
         s.bricks.splice(bIdx, 1);
@@ -120,7 +120,7 @@
         core.floatText(cx, cy, `+${pts}`, col);
         if (s.bricks.length === 0) {
           s.wave += 1;
-          const waveBonus = core.gainXp(120, `WAVE ${s.wave - 1} CLEARED`, "mint", false);
+          const waveBonus = core.gainXp(120, `Wave ${s.wave - 1} Cleared`, "mint", false);
           s.score += waveBonus;
           core.updateBest("breaker", s.score);
           core.sfx("boss");
@@ -140,9 +140,9 @@
 
     return {
       id: "breaker",
-      hint: "<strong>A/D or MOUSE/DRAG</strong> Move Paddle · <strong>SPACE / TAP</strong> Launch Ball &amp; Lasers · Catch <strong>MULTI / WIDE / LASER</strong> Drops",
+      hint: "<strong>A/D or Drag</strong> Move Paddle · <strong>Space / Tap</strong> Launch &amp; Pulse · Collect <strong>Multi / Wide / Dual</strong> upgrades",
       enter() {
-        core.toast("02 CORE BREAKER — MOVE PADDLE & PRESS SPACE / TAP TO LAUNCH", "");
+        core.toast("02 Brick Breaker — Press Space or tap to launch", "");
       },
       onKeyDown(k) {
         if (k === " " || k === "enter") launchOrFire();
@@ -161,9 +161,9 @@
       onActionB() { restartAll(); },
       getStats() {
         return {
-          a: `WAVE: ${s.wave} | SHIELDS: ${s.lives}`,
-          b: `SCORE: ${s.score}`,
-          c: `BRICKS LEFT: ${s.bricks.length}`,
+          a: `Wave: ${s.wave} | Shields: ${s.lives}`,
+          b: `Score: ${s.score}`,
+          c: `Remaining: ${s.bricks.length}`,
           best: core.best.breaker || 0,
         };
       },
@@ -192,14 +192,14 @@
           pu.y += pu.vy * dt;
           if (pu.y >= ARENA_H - 74 && pu.y <= ARENA_H - 46 && Math.abs(pu.x - pad.x) <= pad.w / 2 + 14) {
             core.sfx("pickup");
-            core.emitBurst(pu.x, pu.y, "#FBBF24", 10);
+            core.emitBurst(pu.x, pu.y, "#60A5FA", 10);
             if (pu.kind === "WIDE") {
               pad.wideTimer = 11;
               pad.w = pad.baseW * 1.48;
-              core.toast("POWER-UP: WIDE PADDLE", "mint");
+              core.toast("Upgrade: Wide Paddle", "mint");
             } else if (pu.kind === "LASER") {
               pad.laserTimer = 9;
-              core.toast("POWER-UP: DUAL LASERS (SPACE / TAP)", "coral");
+              core.toast("Upgrade: Dual Pulse (Space / Tap)", "");
             } else if (pu.kind === "MULTI" && s.balls.length > 0) {
               const src = s.balls[0];
               [-0.4, 0.4].forEach((offset) => {
@@ -212,7 +212,7 @@
                   });
                 }
               });
-              core.toast("POWER-UP: MULTI-BALL x3!", "mint");
+              core.toast("Upgrade: Multi-Ball x3", "mint");
             }
             s.powerups.splice(i, 1);
             continue;
@@ -295,10 +295,10 @@
           if (s.lives <= 0) {
             s.gameOver = true;
             core.updateBest("breaker", s.score);
-            core.toast(`GAME OVER — SCORE ${s.score} (SPACE / TAP TO RETRY)`, "coral");
+            core.toast(`Session complete — Score ${s.score} (Space / Tap to retry)`, "coral");
           } else {
             resetBall(true);
-            core.toast(`SHIELD LOST (${s.lives} LEFT) — LAUNCH!`, "coral");
+            core.toast(`Shield lost (${s.lives} remaining) — Launch`, "coral");
           }
         }
       },
@@ -314,7 +314,7 @@
 
         // Bricks
         s.bricks.forEach((br) => {
-          const col = br.hp === 3 ? "#FF5E3A" : br.hp === 2 ? "#F59E0B" : "#34D399";
+          const col = br.hp === 3 ? "#3B82F6" : br.hp === 2 ? "#38BDF8" : "#10B981";
           ctx.fillStyle = "#1A202B";
           ctx.fillRect(br.x, br.y, br.w, br.h);
           ctx.fillStyle = col;
@@ -324,7 +324,7 @@
           ctx.strokeRect(br.x, br.y, br.w, br.h);
           if (br.hp > 1) {
             ctx.fillStyle = "#F3F6FA";
-            ctx.font = "700 11px Consolas, monospace";
+            ctx.font = "700 11px 'JetBrains Mono', monospace";
             ctx.textAlign = "center";
             ctx.fillText(String(br.hp), br.x + br.w / 2, br.y + 19);
           }
@@ -332,22 +332,22 @@
 
         // Powerups
         s.powerups.forEach((pu) => {
-          const col = pu.kind === "LASER" ? "#FF5E3A" : pu.kind === "WIDE" ? "#34D399" : "#FBBF24";
+          const col = pu.kind === "LASER" ? "#3B82F6" : pu.kind === "WIDE" ? "#10B981" : "#60A5FA";
           ctx.fillStyle = col;
           ctx.fillRect(pu.x - 22, pu.y - 10, 44, 20);
-          ctx.fillStyle = "#0C0E12";
-          ctx.font = "700 10px Consolas, monospace";
+          ctx.fillStyle = "#0B0F17";
+          ctx.font = "700 10px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText(pu.kind, pu.x, pu.y + 4);
         });
 
         // Lasers
-        ctx.fillStyle = "#FF5E3A";
+        ctx.fillStyle = "#93C5FD";
         s.lasers.forEach((lz) => ctx.fillRect(lz.x - 2, lz.y - 10, 4, 14));
 
         // Paddle
         const p = s.paddle;
-        ctx.fillStyle = p.laserTimer > 0 ? "#FF5E3A" : p.wideTimer > 0 ? "#34D399" : "#F59E0B";
+        ctx.fillStyle = p.laserTimer > 0 ? "#38BDF8" : p.wideTimer > 0 ? "#10B981" : "#3B82F6";
         ctx.fillRect(p.x - p.w / 2, ARENA_H - 68, p.w, 14);
         ctx.strokeStyle = "#F3F6FA";
         ctx.lineWidth = 1.5;
@@ -357,49 +357,49 @@
         s.balls.forEach((b) => {
           ctx.fillStyle = "#F3F6FA";
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = "#60A5FA"; ctx.lineWidth = 2; ctx.stroke();
         });
 
         core.drawEffects(ctx);
 
         // HUD Overlay inside Arena
         ctx.fillStyle = "#8E9BB0";
-        ctx.font = "700 13px Consolas, monospace";
+        ctx.font = "700 13px 'JetBrains Mono', monospace";
         ctx.textAlign = "left";
-        ctx.fillText(`WAVE ${s.wave}  ·  SCORE ${s.score}`, 22, 32);
+        ctx.fillText(`Wave ${s.wave}  ·  Score ${s.score}`, 22, 32);
         ctx.textAlign = "right";
-        ctx.fillStyle = s.lives > 1 ? "#34D399" : "#FF7E5F";
-        ctx.fillText(`SHIELDS: ${"◆ ".repeat(Math.max(0, s.lives)).trim()}`, ARENA_W - 22, 32);
+        ctx.fillStyle = s.lives > 1 ? "#10B981" : "#F87171";
+        ctx.fillText(`Shields: ${"◆ ".repeat(Math.max(0, s.lives)).trim()}`, ARENA_W - 22, 32);
 
         if (s.balls[0] && s.balls[0].stuck && !s.gameOver) {
-          ctx.fillStyle = "#FBBF24";
-          ctx.font = "700 16px Consolas, monospace";
+          ctx.fillStyle = "#60A5FA";
+          ctx.font = "600 15px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText("PRESS SPACE OR TAP SCREEN TO LAUNCH", ARENA_W / 2, ARENA_H / 2 + 40);
+          ctx.fillText("Press Space or tap to launch", ARENA_W / 2, ARENA_H / 2 + 40);
         }
 
         if (s.gameOver) {
-          ctx.fillStyle = "rgba(12, 14, 18, 0.84)";
+          ctx.fillStyle = "rgba(11, 15, 23, 0.88)";
           ctx.fillRect(ARENA_W / 2 - 200, ARENA_H / 2 - 80, 400, 160);
-          ctx.strokeStyle = "#FF5E3A"; ctx.lineWidth = 2;
+          ctx.strokeStyle = "#3B82F6"; ctx.lineWidth = 1.5;
           ctx.strokeRect(ARENA_W / 2 - 200, ARENA_H / 2 - 80, 400, 160);
-          ctx.fillStyle = "#FF7E5F"; ctx.font = "700 26px Bahnschrift, Segoe UI, sans-serif";
+          ctx.fillStyle = "#F8FAFC"; ctx.font = "700 24px 'Inter', sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("CORE BREACHED", ARENA_W / 2, ARENA_H / 2 - 26);
-          ctx.fillStyle = "#F3F6FA"; ctx.font = "700 15px Consolas, monospace";
-          ctx.fillText(`FINAL SCORE: ${s.score}  |  BEST: ${core.best.breaker || 0}`, ARENA_W / 2, ARENA_H / 2 + 8);
-          ctx.fillStyle = "#FBBF24";
-          ctx.fillText("PRESS SPACE OR CLICK TO PLAY AGAIN", ARENA_W / 2, ARENA_H / 2 + 44);
+          ctx.fillText("Session Ended", ARENA_W / 2, ARENA_H / 2 - 26);
+          ctx.fillStyle = "#CBD5E1"; ctx.font = "600 14px 'JetBrains Mono', monospace";
+          ctx.fillText(`Score: ${s.score}  |  Best: ${core.best.breaker || 0}`, ARENA_W / 2, ARENA_H / 2 + 8);
+          ctx.fillStyle = "#60A5FA";
+          ctx.fillText("Press Space or click to retry", ARENA_W / 2, ARENA_H / 2 + 44);
         }
 
         ctx.restore();
       },
       drawMinimap(mctx) {
         s.bricks.forEach((br) => {
-          mctx.fillStyle = br.hp === 3 ? "#FF5E3A" : br.hp === 2 ? "#F59E0B" : "#34D399";
+          mctx.fillStyle = br.hp === 3 ? "#3B82F6" : br.hp === 2 ? "#38BDF8" : "#10B981";
           mctx.fillRect((br.x / ARENA_W) * 128, (br.y / ARENA_H) * 80, Math.max(2, (br.w / ARENA_W) * 128), 3);
         });
-        mctx.fillStyle = "#F3F6FA";
+        mctx.fillStyle = "#F8FAFC";
         mctx.fillRect((s.paddle.x / ARENA_W) * 128 - 8, 72, 16, 3);
       },
     };
