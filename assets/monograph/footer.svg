@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="1200" height="140" role="img" aria-label="Profile footer">
+<title>Sanidhya Vashishth — Thanks for stopping by</title>
+<style>.serif{font-family:Georgia,'Palatino Linotype','DejaVu Serif',serif}.sans{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Liberation Sans',Arial,sans-serif}.mono{font-family:ui-monospace,'SFMono-Regular','Cascadia Code','DejaVu Sans Mono',Consolas,monospace}@keyframes enterY{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes maskUp{from{transform:translateY(26px);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}.e{animation:enterY .52s cubic-bezier(0.22,1,0.36,1) both}.m{animation:maskUp .62s cubic-bezier(0.22,1,0.36,1) both}.f{animation:fadeIn .48s cubic-bezier(0.22,1,0.36,1) both}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
+<rect x="1" y="1" width="1198" height="138" rx="4" fill="#171614" stroke="#2E2B27" stroke-width="1"/>
+<text class="serif" x="56" y="64" font-size="30" font-weight="700" fill="#F2EFE9">Thanks for stopping by.</text>
+<text class="sans" x="56" y="98" font-size="18" fill="#B8B2A6">Explore the repositories or star a project if it helped.</text>
+<circle cx="1000" cy="56" r="4.5" fill="#7D9B76"/><circle cx="1024" cy="56" r="4.5" fill="#7D9B76"/><circle cx="1048" cy="56" r="4.5" fill="#7D9B76"/><circle cx="1072" cy="56" r="4.5" fill="#C96442"/><circle cx="1096" cy="56" r="4.5" fill="#7D9B76"/><circle cx="1120" cy="56" r="4.5" fill="#7D9B76"/><circle cx="1144" cy="56" r="4.5" fill="#7D9B76"/>
+<text class="mono" x="1144" y="98" text-anchor="end" font-size="15.5" fill="#9E988D">SANIDHYA VASHISHTH · @Sanidhya-Vashishth-2003</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 168" width="1200" height="168" role="img" aria-label="15 public repositories, 8 featured">
+<title>Snapshot: 15 Public Repositories, 8 Featured</title>
+<style>.serif{font-family:Georgia,'Palatino Linotype','DejaVu Serif',serif}.sans{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Liberation Sans',Arial,sans-serif}.mono{font-family:ui-monospace,'SFMono-Regular','Cascadia Code','DejaVu Sans Mono',Consolas,monospace}@keyframes enterY{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes maskUp{from{transform:translateY(26px);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}.e{animation:enterY .52s cubic-bezier(0.22,1,0.36,1) both}.m{animation:maskUp .62s cubic-bezier(0.22,1,0.36,1) both}.f{animation:fadeIn .48s cubic-bezier(0.22,1,0.36,1) both}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
+<rect x="1" y="1" width="1198" height="166" rx="4" fill="#F2EFE9" stroke="#8A8377" stroke-width="1"/>
+<line x1="300" y1="26" x2="300" y2="142" stroke="#CFC9BD" stroke-width="1"/>
+<line x1="600" y1="26" x2="600" y2="142" stroke="#CFC9BD" stroke-width="1"/>
+<line x1="900" y1="26" x2="900" y2="142" stroke="#CFC9BD" stroke-width="1"/>
+
+<g class="e" style="animation-delay:80ms">
+  <text class="mono" x="40" y="52" font-size="16" font-weight="600" letter-spacing="0.9" fill="#5C574F">PUBLIC REPOSITORIES</text>
+  <text class="serif" x="40" y="114" font-size="48" font-weight="700" fill="#171614">15</text>
+  <text class="mono" x="112" y="110" font-size="16" font-weight="600" fill="#9E4325">08 FEATURED</text>
+</g>
+
+<g class="e" style="animation-delay:140ms">
+  <text class="mono" x="336" y="52" font-size="16" font-weight="600" letter-spacing="0.9" fill="#5C574F">FLAGSHIP SYSTEM</text>
+  <text class="sans" x="336" y="102" font-size="27" font-weight="700" letter-spacing="-0.4" fill="#171614">SwiftDesk</text>
+  <text class="sans" x="336" y="132" font-size="17" fill="#5C574F">E2EE Windows &amp; Android</text>
+</g>
+
+<g class="e" style="animation-delay:200ms">
+  <text class="mono" x="636" y="52" font-size="16" font-weight="600" letter-spacing="0.9" fill="#5C574F">FOCUS AREAS</text>
+  <text class="sans" x="636" y="102" font-size="23" font-weight="700" letter-spacing="-0.3" fill="#171614">Systems · Web · Mobile</text>
+  <text class="sans" x="636" y="132" font-size="17" fill="#5C574F">Java, Python, Kotlin, React, C++</text>
+</g>
+
+<g class="e" style="animation-delay:260ms">
+  <text class="mono" x="936" y="52" font-size="16" font-weight="600" letter-spacing="0.9" fill="#5C574F">CURATED RATIO</text>
+  <rect x="936" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="950" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="964" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="978" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="992" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="1006" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="1020" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="1034" y="82" width="10" height="22" rx="1.5" fill="#9E4325"/><rect x="1048" y="82" width="10" height="22" rx="1.5" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/><rect x="1062" y="82" width="10" height="22" rx="1.5" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/><rect x="1076" y="82" width="10" height="22" rx="1.5" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/><rect x="1090" y="82" width="10" height="22" rx="1.5" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/><rect x="1104" y="82" width="10" height="22" rx="1.5" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/><rect x="1118" y="82" width="10" height="22" rx="1.5" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/><rect x="1132" y="82" width="10" height="22" rx="1.5" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/>
+  <text class="mono" x="936" y="132" font-size="16" fill="#5C574F">ACTIVE 2023–2026</text>
+</g>
+</svg>

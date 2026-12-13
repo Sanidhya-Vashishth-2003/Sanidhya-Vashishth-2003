@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="1200" height="236" role="img" aria-label="Featured Project: SwiftDesk">
+<title>SwiftDesk — Free E2EE remote desktop for Windows and Android</title>
+<style>.serif{font-family:Georgia,'Palatino Linotype','DejaVu Serif',serif}.sans{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Liberation Sans',Arial,sans-serif}.mono{font-family:ui-monospace,'SFMono-Regular','Cascadia Code','DejaVu Sans Mono',Consolas,monospace}@keyframes enterY{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes maskUp{from{transform:translateY(26px);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}.e{animation:enterY .52s cubic-bezier(0.22,1,0.36,1) both}.m{animation:maskUp .62s cubic-bezier(0.22,1,0.36,1) both}.f{animation:fadeIn .48s cubic-bezier(0.22,1,0.36,1) both}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
+<rect x="1" y="1" width="1198" height="234" rx="4" fill="#FAF8F4" stroke="#8A8377" stroke-width="1"/>
+<rect x="1" y="1" width="5" height="234" fill="#C96442"/>
+
+<rect x="40" y="30" width="234" height="32" rx="4" fill="#EFE2DC" stroke="#D9C2B9" stroke-width="1"/>
+<text class="mono" x="157" y="51" text-anchor="middle" font-size="15.5" font-weight="600" letter-spacing="0.8" fill="#9E4325">00 / FLAGSHIP SPOTLIGHT</text>
+<text class="mono" x="1160" y="51" text-anchor="end" font-size="16" fill="#5C574F">PYTHON · KOTLIN · COMPOSE · FASTAPI</text>
+
+<text class="mono" x="40" y="110" font-size="34" font-weight="700" letter-spacing="-0.5" fill="#171614">SwiftDesk</text>
+<rect x="260" y="82" width="142" height="32" rx="4" fill="#E3EAE1" stroke="#B9C9B5" stroke-width="1"/>
+<text class="mono" x="331" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#466240">X25519 + AES</text>
+<rect x="414" y="82" width="134" height="32" rx="4" fill="#E3EAE1" stroke="#B9C9B5" stroke-width="1"/>
+<text class="mono" x="481" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#466240">DXGI &lt;=60FPS</text>
+<rect x="560" y="82" width="128" height="32" rx="4" fill="#EAE5DC" stroke="#CFC9BD" stroke-width="1"/>
+<text class="mono" x="624" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#171614">P2P / RELAY</text>
+
+<text class="sans" x="40" y="152" font-size="20" fill="#2E2B27">Free, ultra-fast E2EE remote desktop for Windows &amp; Android over LAN/Wi-Fi and Internet Wireless.</text>
+
+<line x1="40" y1="176" x2="1160" y2="176" stroke="#CFC9BD" stroke-width="1"/>
+<text class="sans" x="40" y="210" font-size="18" font-weight="700" fill="#9E4325">Inspect repository &#x2192;</text>
+<text class="mono" x="1160" y="210" text-anchor="end" font-size="15.5" fill="#5C574F">WINDOWS DESKTOP + ANDROID APK</text>
+</svg>
