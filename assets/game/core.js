@@ -76,7 +76,7 @@
     { id: "patrol", num: "01", name: "SECTOR PATROL", tag: "EXPLORE & SHOOT", desc: "Free-roam cyber-drone explorer. Blast Glitch Drones, collect Data Packets, and scan all 7 repo portals." },
     { id: "breaker", num: "02", name: "CORE BREAKER", tag: "PHYSICS ARCADE", desc: "High-speed neon brick-breaker with aimable paddle physics, Multi-Ball x3 splits, Wide Shield, & Dual Lasers." },
     { id: "runner", num: "03", name: "SKYLINE DASH", tag: "ROOFTOP PARKOUR", desc: "Multi-layer cyber-city parkour. Double-jump plasma gates, vault sky-bridges, slide under razor saws & unleash ⚡ Overdrive." },
-    { id: "defense", num: "04", name: "ORBITAL DEFENSE", tag: "SCI-FI BASTION", desc: "Hover hex pads to preview firing ranges, upgrade twin Pulse/Cryo/Railgun turrets, and fire Commander Orbital Strikes." },
+    { id: "drift", num: "04", name: "NITRO DRIFT", tag: "HIGHWAY RACER", desc: "4-lane night expressway street racer. Weave traffic at high speed, snag Nitro cans, and smash ⚡ Takedowns." },
   ];
 
   function loadSave() {
@@ -87,11 +87,11 @@
         return {
           xp: Number(parsed.xp) || 0,
           discovered: Array.isArray(parsed.discovered) ? parsed.discovered : [],
-          best: Object.assign({ patrol: 0, breaker: 0, runner: 0, defense: 0 }, parsed.best || {}),
+          best: Object.assign({ patrol: 0, breaker: 0, runner: 0, drift: 0 }, parsed.best || {}),
         };
       }
     } catch (_) {}
-    return { xp: 0, discovered: [], best: { patrol: 0, breaker: 0, runner: 0, defense: 0 } };
+    return { xp: 0, discovered: [], best: { patrol: 0, breaker: 0, runner: 0, drift: 0 } };
   }
 
   function createCore() {
