@@ -13,7 +13,7 @@
     {
       id: "swiftdesk", num: 1, tag: "Flagship · Cross-Platform", title: "SwiftDesk",
       x: 800, y: 185, radius: 52, isBoss: true, rewardXp: 200,
-      preview: "./assets/previews/swiftdesk.png",
+      preview: "./assets/previews/swiftdesk.webp",
       tech: ["Python", "Kotlin", "Jetpack Compose", "FastAPI", "DXGI <=60FPS", "X25519 + AES-256"],
       desc: "Low-latency, end-to-end encrypted remote desktop for Windows and Android (Laptop ↔ Laptop, Mobile ↔ Mobile, Laptop ↔ Mobile) over LAN/Wi-Fi and internet wireless.",
       extra: "Includes 4-tier transport fallback, 35s resume after connection drops, and pixel-accurate Android accessibility pointer mapping.",
@@ -22,7 +22,7 @@
     {
       id: "amazon-mapping", num: 2, tag: "01 · E-Commerce Ops", title: "amazon-clothing-mapping",
       x: 270, y: 270, radius: 38, isBoss: false, rewardXp: 100,
-      preview: "./assets/previews/amazon-clothing-mapping.png",
+      preview: "./assets/previews/amazon-clothing-mapping.webp",
       tech: ["Python", "FastAPI", "Google Sheets", "Scraper"],
       desc: "Automated Amazon catalog price, deal, and buybox seller monitor built for clean e-commerce ops tracking.",
       extra: "Uses sanitized demo catalogs, scheduled scan cycles, Excel reporting, and configurable alerts.",
@@ -31,7 +31,7 @@
     {
       id: "thermal-printer", num: 3, tag: "02 · Desktop Printing", title: "thermal-batch-label-printer",
       x: 340, y: 740, radius: 38, isBoss: false, rewardXp: 100,
-      preview: "./assets/previews/thermal-batch-label-printer.png",
+      preview: "./assets/previews/thermal-batch-label-printer.webp",
       tech: ["Python", "PyWebView", "TSPL", "Windows GDI"],
       desc: "Desktop thermal barcode label batch printer supporting native TSPL, Windows GDI, and .NET fallback.",
       extra: "Features barcode PNG caching, Excel batch queue loading, and dual desktop/HTTP runtime.",
@@ -40,7 +40,7 @@
     {
       id: "myntra-extension", num: 4, tag: "03 · Browser Extension", title: "myntra-order-processing-extension",
       x: 800, y: 690, radius: 38, isBoss: false, rewardXp: 100,
-      preview: "./assets/previews/myntra-extension.png",
+      preview: "./assets/previews/myntra-extension.webp",
       tech: ["JavaScript", "Chrome MV3", "HUD Overlays", "Offline Simulator"],
       desc: "Manifest V3 Chrome extension automating warehouse picklist packing and manual tracking label reprints.",
       extra: "Includes 8 live HUD overlay themes, checkpoint auto-resume, and a standalone simulator testbed.",

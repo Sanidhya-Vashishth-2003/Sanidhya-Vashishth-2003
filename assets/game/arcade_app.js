@@ -197,7 +197,7 @@
           <span class="qc-badge ${badgeClass}">${badgeLabel}</span>
         </div>
         <div class="qc-title">${q.title}</div>
-        ${q.preview ? `<img class="qc-thumb" src="${q.preview}" alt="${q.title} preview" loading="lazy" />` : ""}
+        ${q.preview ? `<div class="qc-thumb-wrap"><img class="qc-thumb" src="${q.preview}" alt="${q.title} preview" loading="lazy" /></div>` : ""}
         <p class="qc-desc">${q.desc}</p>
         <div class="qc-actions">
           <button class="qc-btn warp-btn" type="button">Focus</button>
@@ -213,6 +213,17 @@
       card.querySelector(".inspect-btn").addEventListener("click", () => openPortalModal(q));
       questListEl.appendChild(card);
     });
+
+    if (!core.reducedMotion && window.anime) {
+      anime({
+        targets: questListEl.querySelectorAll(".quest-card"),
+        opacity: [0, 1],
+        translateY: [10, 0],
+        delay: anime.stagger(32),
+        duration: 260,
+        easing: "cubicBezier(0.22, 1, 0.36, 1)",
+      });
+    }
   }
 
   function syncFilterButtons() {
@@ -237,15 +248,16 @@
       renderQuestList();
     }
     document.getElementById("modalKicker").textContent = portal.tag;
+    const prevWrap = document.getElementById("modalPreviewWrap");
     const prevEl = document.getElementById("modalPreview");
-    if (prevEl) {
+    if (prevWrap && prevEl) {
       if (portal.preview) {
         prevEl.src = portal.preview;
         prevEl.alt = `${portal.title} preview`;
-        prevEl.style.display = "block";
+        prevWrap.style.display = "block";
       } else {
         prevEl.removeAttribute("src");
-        prevEl.style.display = "none";
+        prevWrap.style.display = "none";
       }
     }
     document.getElementById("modalTitle").textContent = portal.title;
@@ -262,7 +274,18 @@
     }
     if (questModal.showModal) questModal.showModal();
     if (!core.reducedMotion && window.anime) {
-      anime({ targets: questModal, opacity: [0, 1], translateY: [10, 0], duration: 180, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
+      anime({ targets: questModal, opacity: [0, 1], translateY: [12, 0], duration: 220, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
+      if (portal.preview && prevWrap) {
+        anime({ targets: prevWrap, opacity: [0, 1], scale: [0.97, 1], duration: 300, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
+      }
+      anime({
+        targets: "#modalChips .chip",
+        opacity: [0, 1],
+        translateY: [6, 0],
+        delay: anime.stagger(28, { start: 80 }),
+        duration: 220,
+        easing: "cubicBezier(0.22, 1, 0.36, 1)",
+      });
     }
   }
 

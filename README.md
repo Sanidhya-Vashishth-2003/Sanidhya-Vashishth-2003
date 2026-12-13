@@ -29,13 +29,13 @@
   <tr>
     <td align="center" width="50%">
       <a href="https://github.com/Sanidhya-Vashishth-2003/SwiftDesk">
-        <img src="./assets/previews/swiftdesk.png?v=20261213-1" alt="SwiftDesk — Free E2EE Remote Desktop Preview" width="100%" /><br />
+        <img src="./assets/previews/swiftdesk.webp?v=20261213-2" alt="SwiftDesk — Free E2EE Remote Desktop Animated Preview" width="100%" /><br />
         <strong>SwiftDesk — E2EE Remote Desktop (Windows &amp; Android)</strong>
       </a>
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/Sanidhya-Vashishth-2003/myntra-order-processing-extension">
-        <img src="./assets/previews/myntra-extension.png?v=20261213-1" alt="Myntra Order Processing Extension Preview" width="100%" /><br />
+        <img src="./assets/previews/myntra-extension.webp?v=20261213-2" alt="Myntra Order Processing Extension Animated Preview" width="100%" /><br />
         <strong>Myntra Order Processing Extension (Chrome MV3)</strong>
       </a>
     </td>
@@ -43,13 +43,13 @@
   <tr>
     <td align="center" width="50%">
       <a href="https://github.com/Sanidhya-Vashishth-2003/amazon-clothing-mapping">
-        <img src="./assets/previews/amazon-clothing-mapping.png?v=20261213-1" alt="Amazon Clothing Mapping Preview" width="100%" /><br />
+        <img src="./assets/previews/amazon-clothing-mapping.webp?v=20261213-2" alt="Amazon Clothing Mapping Animated Preview" width="100%" /><br />
         <strong>Amazon Clothing Mapping (FastAPI XS–XL Monitor)</strong>
       </a>
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/Sanidhya-Vashishth-2003/thermal-batch-label-printer">
-        <img src="./assets/previews/thermal-batch-label-printer.png?v=20261213-1" alt="PrintOS Thermal Batch Label Printer Preview" width="100%" /><br />
+        <img src="./assets/previews/thermal-batch-label-printer.webp?v=20261213-2" alt="PrintOS Thermal Batch Label Printer Animated Preview" width="100%" /><br />
         <strong>PrintOS Thermal — Batch Label Printer (.btw / TSPL)</strong>
       </a>
     </td>
