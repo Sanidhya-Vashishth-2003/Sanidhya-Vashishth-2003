@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?hub=1"><img src="./assets/game-hud/01-operator-header.svg?v=20261213-7" alt="Sanidhya Vashishth — Systems & Full-Stack Software Engineer" width="100%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?hub=1"><img src="./assets/game-hud/01-operator-header.svg?v=20261213-8" alt="Sanidhya Vashishth — Systems & Full-Stack Software Engineer" width="100%" /></a>
 
 <br />
 
