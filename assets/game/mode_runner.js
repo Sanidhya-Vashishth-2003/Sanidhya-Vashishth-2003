@@ -28,7 +28,7 @@
         x: i * 116,
         w: 76 + (i % 4) * 18,
         h: 72 + ((i * 43) % 108),
-        accent: i % 3 === 0 ? "#34D399" : i % 3 === 1 ? "#F59E0B" : "#64748B",
+        accent: i % 3 === 0 ? "#10B981" : i % 3 === 1 ? "#3B82F6" : "#64748B",
         tag: tags[i % tags.length],
         hasSign: i % 2 === 0,
       }));
@@ -102,7 +102,7 @@
     function doJump() {
       if (s.gameOver) {
         restart();
-        core.toast("SKYLINE DASH RESTARTED", "");
+        core.toast("Skyline Runner Reset", "");
         return;
       }
       const p = s.player;
@@ -113,7 +113,7 @@
         p.jumps -= 1;
         if (isSecond) p.flipAngle = 0.01;
         core.sfx("jump");
-        core.emitBurst(p.x, p.y, isSecond ? "#34D399" : "#F59E0B", 9);
+        core.emitBurst(p.x, p.y, isSecond ? "#10B981" : "#3B82F6", 9);
       }
     }
 
@@ -180,7 +180,7 @@
 
     function drawBackground(ctx) {
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-      sky.addColorStop(0, "#07090E");
+      sky.addColorStop(0, "#080D16");
       sky.addColorStop(0.6, "#0D121C");
       sky.addColorStop(1, "#171E2E");
       ctx.fillStyle = sky;
@@ -189,7 +189,7 @@
       // Stars
       stars.forEach((st) => {
         ctx.globalAlpha = 0.35 + 0.45 * Math.abs(Math.sin(s.time * 1.6 + st.tw));
-        ctx.fillStyle = st.r > 1.3 ? "#FBBF24" : "#CBD5E1";
+        ctx.fillStyle = st.r > 1.3 ? "#60A5FA" : "#CBD5E1";
         ctx.fillRect(st.x, st.y, st.r * 1.4, st.r * 1.4);
       });
       ctx.globalAlpha = 1;
@@ -198,18 +198,18 @@
       const orbX = 715;
       const orbY = 128;
       const rad = ctx.createRadialGradient(orbX, orbY, 12, orbX, orbY, 130);
-      rad.addColorStop(0, s.overdrive > 0 ? "rgba(52, 211, 153, 0.24)" : "rgba(245, 158, 11, 0.22)");
-      rad.addColorStop(1, "rgba(12, 14, 18, 0)");
+      rad.addColorStop(0, s.overdrive > 0 ? "rgba(16, 185, 129, 0.24)" : "rgba(59, 130, 246, 0.22)");
+      rad.addColorStop(1, "rgba(11, 15, 23, 0)");
       ctx.fillStyle = rad;
       ctx.beginPath(); ctx.arc(orbX, orbY, 130, 0, Math.PI * 2); ctx.fill();
 
-      ctx.strokeStyle = "rgba(245, 158, 11, 0.28)";
+      ctx.strokeStyle = "rgba(59, 130, 246, 0.28)";
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(orbX, orbY, 54, 0, Math.PI * 2); ctx.stroke();
       ctx.save();
       ctx.translate(orbX, orbY);
       ctx.rotate(-0.24);
-      ctx.strokeStyle = "rgba(52, 211, 153, 0.32)";
+      ctx.strokeStyle = "rgba(16, 185, 129, 0.32)";
       ctx.beginPath(); ctx.ellipse(0, 0, 86, 18, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
 
@@ -225,11 +225,11 @@
         if (b.beacon) {
           ctx.strokeStyle = "#293448";
           ctx.beginPath(); ctx.moveTo(bx + b.w * 0.5, by); ctx.lineTo(bx + b.w * 0.5, by - 18); ctx.stroke();
-          ctx.fillStyle = Math.sin(s.time * 4 + idx) > 0 ? "#FF5E3A" : "#64748B";
+          ctx.fillStyle = Math.sin(s.time * 4 + idx) > 0 ? "#38BDF8" : "#64748B";
           ctx.fillRect(bx + b.w * 0.5 - 2, by - 20, 4, 4);
         }
         // Lit micro window strip
-        ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
+        ctx.fillStyle = "rgba(59, 130, 246, 0.16)";
         for (let wy = by + 14; wy < GROUND_Y - 22; wy += 16) {
           for (let wx = bx + 10; wx < bx + b.w - 12; wx += 14) {
             if (((wx + wy + idx * 7) % 5) !== 0) {
@@ -250,13 +250,13 @@
         ctx.fillRect(bx, by, b.w, 3);
         ctx.globalAlpha = 1;
         if (b.hasSign) {
-          ctx.fillStyle = "#0C0E12";
+          ctx.fillStyle = "#0B0F17";
           ctx.fillRect(bx + 10, by + 12, Math.min(54, b.w - 16), 16);
           ctx.strokeStyle = b.accent;
           ctx.lineWidth = 1;
           ctx.strokeRect(bx + 10, by + 12, Math.min(54, b.w - 16), 16);
           ctx.fillStyle = b.accent;
-          ctx.font = "700 9px Consolas, monospace";
+          ctx.font = "700 9px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText(b.tag, bx + 10 + Math.min(54, b.w - 16) / 2, by + 23);
         }
@@ -264,14 +264,14 @@
 
       // Horizon Atmospheric Glow
       const haze = ctx.createLinearGradient(0, GROUND_Y - 42, 0, GROUND_Y);
-      haze.addColorStop(0, "rgba(245, 158, 11, 0)");
-      haze.addColorStop(1, s.overdrive > 0 ? "rgba(52, 211, 153, 0.16)" : "rgba(245, 158, 11, 0.12)");
+      haze.addColorStop(0, "rgba(59, 130, 246, 0)");
+      haze.addColorStop(1, s.overdrive > 0 ? "rgba(16, 185, 129, 0.16)" : "rgba(59, 130, 246, 0.12)");
       ctx.fillStyle = haze;
       ctx.fillRect(0, GROUND_Y - 42, ARENA_W, 42);
 
       // Speed Streaks
       s.streaks.forEach((st) => {
-        ctx.strokeStyle = s.overdrive > 0 ? "rgba(52, 211, 153, 0.35)" : "rgba(203, 213, 225, 0.16)";
+        ctx.strokeStyle = s.overdrive > 0 ? "rgba(16, 185, 129, 0.35)" : "rgba(203, 213, 225, 0.16)";
         ctx.lineWidth = s.overdrive > 0 ? 2 : 1.2;
         ctx.beginPath();
         ctx.moveTo(st.x, st.y);
@@ -288,7 +288,7 @@
       ctx.fillRect(0, GROUND_Y, ARENA_W, ARENA_H - GROUND_Y);
 
       // Neon Rail Top Lip
-      ctx.strokeStyle = s.overdrive > 0 ? "#34D399" : "#F59E0B";
+      ctx.strokeStyle = s.overdrive > 0 ? "#10B981" : "#3B82F6";
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(ARENA_W, GROUND_Y); ctx.stroke();
 
@@ -301,7 +301,7 @@
         ctx.moveTo(gx, GROUND_Y + 2);
         ctx.lineTo(gx - 34, ARENA_H);
         ctx.stroke();
-        ctx.fillStyle = "#F59E0B";
+        ctx.fillStyle = "#3B82F6";
         ctx.fillRect(gx - 4, GROUND_Y + 3, 8, 3);
       }
 
@@ -309,13 +309,13 @@
       s.platforms.forEach((pl) => {
         ctx.fillStyle = "#161E2B";
         ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
-        ctx.fillStyle = "#34D399";
+        ctx.fillStyle = "#10B981";
         ctx.fillRect(pl.x, pl.y, pl.w, 3);
         ctx.strokeStyle = "#334155";
         ctx.lineWidth = 1;
         ctx.strokeRect(pl.x, pl.y, pl.w, pl.h);
         // Hover Thruster Vents underneath
-        ctx.fillStyle = "rgba(52, 211, 153, 0.35)";
+        ctx.fillStyle = "rgba(16, 185, 129, 0.35)";
         ctx.fillRect(pl.x + 14, pl.y + pl.h, 18, 4);
         ctx.fillRect(pl.x + pl.w - 32, pl.y + pl.h, 18, 4);
       });
@@ -329,7 +329,7 @@
         if (c.boost) {
           const pulse = 1 + Math.sin(s.time * 8) * 0.14;
           ctx.scale(pulse, pulse);
-          ctx.fillStyle = "#F59E0B";
+          ctx.fillStyle = "#3B82F6";
           ctx.strokeStyle = "#FEF3C7";
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -340,17 +340,17 @@
             if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
           ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#0C0E12";
-          ctx.font = "700 11px Consolas, monospace";
+          ctx.fillStyle = "#0B0F17";
+          ctx.font = "700 11px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText("⚡", 0, 4);
         } else {
           ctx.rotate(c.rot);
-          ctx.fillStyle = "#34D399";
+          ctx.fillStyle = "#10B981";
           ctx.fillRect(-7, -7, 14, 14);
-          ctx.fillStyle = "#A7F3D0";
+          ctx.fillStyle = "#6EE7B7";
           ctx.fillRect(-3, -3, 6, 6);
-          ctx.strokeStyle = "#0C0E12";
+          ctx.strokeStyle = "#0B0F17";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(-7, -7, 14, 14);
         }
@@ -364,16 +364,16 @@
           const cy = ob.y + ob.h / 2;
           // Danger glow
           const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, 32);
-          glow.addColorStop(0, "rgba(255, 94, 58, 0.35)");
-          glow.addColorStop(1, "rgba(255, 94, 58, 0)");
+          glow.addColorStop(0, "rgba(239, 68, 68, 0.35)");
+          glow.addColorStop(1, "rgba(239, 68, 68, 0)");
           ctx.fillStyle = glow;
           ctx.beginPath(); ctx.arc(cx, cy, 32, 0, Math.PI * 2); ctx.fill();
 
           ctx.save();
           ctx.translate(cx, cy);
           ctx.rotate(ob.rot);
-          ctx.fillStyle = "#FF5E3A";
-          ctx.strokeStyle = "#FDE68A";
+          ctx.fillStyle = "#EF4444";
+          ctx.strokeStyle = "#93C5FD";
           ctx.lineWidth = 1.2;
           for (let b = 0; b < 8; b++) {
             ctx.rotate(Math.PI / 4);
@@ -386,36 +386,36 @@
           }
           ctx.fillStyle = "#1A202B";
           ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "#FF7E5F"; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = "#FF5E3A";
+          ctx.strokeStyle = "#F87171"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#EF4444";
           ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
 
-          ctx.fillStyle = "#FF7E5F";
-          ctx.font = "700 10px Consolas, monospace";
+          ctx.fillStyle = "#F87171";
+          ctx.font = "700 10px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText("SLIDE ▼", cx, ob.y - 7);
+          ctx.fillText("Slide ▼", cx, ob.y - 7);
         } else {
           // Dual-Pylon Plasma Barrier or Tall Tower
           const cx = ob.x + ob.w / 2;
           // Base plinth
           ctx.fillStyle = "#1A202B";
           ctx.fillRect(ob.x - 2, ob.y + ob.h - 10, ob.w + 4, 10);
-          ctx.strokeStyle = "#FF5E3A";
+          ctx.strokeStyle = "#EF4444";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(ob.x - 2, ob.y + ob.h - 10, ob.w + 4, 10);
           // Outer laser field
-          ctx.fillStyle = "rgba(255, 94, 58, 0.24)";
+          ctx.fillStyle = "rgba(239, 68, 68, 0.24)";
           ctx.fillRect(ob.x + 3, ob.y + 8, ob.w - 6, ob.h - 18);
           // Inner crackling beam
-          ctx.fillStyle = "#FF5E3A";
+          ctx.fillStyle = "#EF4444";
           ctx.fillRect(cx - 4, ob.y + 6, 8, ob.h - 14);
           ctx.fillStyle = "#FFE4D6";
           ctx.fillRect(cx - 1.5, ob.y + 8, 3, ob.h - 18);
           // Emitter Head
           ctx.fillStyle = "#2A3344";
           ctx.fillRect(ob.x, ob.y, ob.w, 10);
-          ctx.fillStyle = "#FF7E5F";
+          ctx.fillStyle = "#F87171";
           ctx.fillRect(ob.x + 4, ob.y + 3, ob.w - 8, 4);
         }
       });
@@ -425,8 +425,8 @@
       const p = s.player;
       const sliding = p.slideTimer > 0 && p.y >= GROUND_Y - 4;
       const invFlash = p.invuln > 0 && Math.floor(p.invuln * 18) % 2 === 0;
-      const bodyCol = s.overdrive > 0 ? "#34D399" : sliding ? "#34D399" : "#F59E0B";
-      const accentCol = s.overdrive > 0 ? "#A7F3D0" : "#FDE68A";
+      const bodyCol = s.overdrive > 0 ? "#10B981" : sliding ? "#10B981" : "#3B82F6";
+      const accentCol = s.overdrive > 0 ? "#6EE7B7" : "#93C5FD";
 
       // Afterimage Ghosts
       p.ghosts.forEach((g) => {
@@ -457,12 +457,12 @@
         ctx.fillStyle = bodyCol;
         ctx.fillRect(-16, -6, 32, 12);
         // Helmet & Visor
-        ctx.fillStyle = "#F3F6FA";
+        ctx.fillStyle = "#F8FAFC";
         ctx.beginPath(); ctx.arc(12, -8, 9, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#0C0E12";
+        ctx.fillStyle = "#0B0F17";
         ctx.fillRect(14, -11, 7, 5);
         // Skid sparks
-        ctx.fillStyle = "#FBBF24";
+        ctx.fillStyle = "#60A5FA";
         ctx.fillRect(-24, 6, 8, 3);
       } else {
         const airborne = p.y < GROUND_Y - 2 && !s.platforms.some((pl) => p.x > pl.x && p.x < pl.x + pl.w && Math.abs(p.y - pl.y) < 3);
@@ -509,11 +509,11 @@
         ctx.stroke();
 
         // Sleek Helmet & Glowing Visor
-        ctx.fillStyle = "#F3F6FA";
+        ctx.fillStyle = "#F8FAFC";
         ctx.beginPath();
         ctx.arc(3, -19, 9.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#0C0E12";
+        ctx.fillStyle = "#0B0F17";
         ctx.fillRect(3, -22, 10, 6);
         ctx.fillStyle = accentCol;
         ctx.fillRect(6, -20.5, 7, 2.5);
@@ -523,9 +523,9 @@
 
     return {
       id: "runner",
-      hint: "<strong>W / UP / SPACE / CLICK RIGHT</strong> Double-Jump & Vault · <strong>S / DOWN / CLICK LEFT</strong> Cyber-Slide / Fast-Drop",
+      hint: "<strong>W / Up / Space / Tap Right</strong> Double-Jump &amp; Vault · <strong>S / Down / Tap Left</strong> Slide / Drop",
       enter() {
-        core.toast("03 SKYLINE DASH — VAULT BRIDGES & GRAB ⚡ OVERDRIVE", "");
+        core.toast("03 Skyline Runner — Vault bridges & collect ⚡ Boost", "");
       },
       onKeyDown(k) {
         if (k === "w" || k === "arrowup" || k === " ") doJump();
@@ -539,11 +539,11 @@
       onActionA() { doJump(); },
       onActionB() { doSlide(); },
       getStats() {
-        const modeTag = s.overdrive > 0 ? "⚡ OVERDRIVE" : `${Math.round(s.speed)} px/s`;
+        const modeTag = s.overdrive > 0 ? "⚡ Boost" : `${Math.round(s.speed)} px/s`;
         return {
-          a: `DIST: ${Math.floor(s.dist)}m | SHIELDS: ${s.shields}`,
-          b: `SCORE: ${s.score}`,
-          c: `SPEED: ${modeTag}`,
+          a: `Dist: ${Math.floor(s.dist)}m | Shields: ${s.shields}`,
+          b: `Score: ${s.score}`,
+          c: `Speed: ${modeTag}`,
           best: core.best.runner || 0,
         };
       },
@@ -564,7 +564,7 @@
         const prevDist = Math.floor(s.dist);
         s.dist += stepDist;
         if (Math.floor(s.dist / 50) > Math.floor(prevDist / 50)) {
-          const pts = core.gainXp(35, `${Math.floor(s.dist)}m MILESTONE`, "mint", true);
+          const pts = core.gainXp(35, `${Math.floor(s.dist)}m Milestone`, "mint", true);
           s.score += pts;
           core.updateBest("runner", s.score);
         }
@@ -632,7 +632,7 @@
               y: p.y,
               sliding: p.slideTimer > 0,
               life: 0.3,
-              col: s.overdrive > 0 ? "#34D399" : "#F59E0B",
+              col: s.overdrive > 0 ? "#10B981" : "#3B82F6",
             });
           }
         }
@@ -684,12 +684,12 @@
           if (hit) {
             if (s.overdrive > 0) {
               // Smash obstacle cleanly in Overdrive!
-              core.emitBurst(ob.x + ob.w / 2, ob.y + ob.h / 2, "#34D399", 16);
+              core.emitBurst(ob.x + ob.w / 2, ob.y + ob.h / 2, "#10B981", 16);
               core.kickShake(6);
-              const pts = core.gainXp(40, "OVERDRIVE SMASH", "mint", true);
+              const pts = core.gainXp(40, "Boost Clear", "mint", true);
               s.score += pts;
               core.updateBest("runner", s.score);
-              core.floatText(ob.x, ob.y, `SMASH +${pts}`, "#34D399");
+              core.floatText(ob.x, ob.y, `Clear +${pts}`, "#10B981");
               core.sfx("hit");
               s.obstacles.splice(i, 1);
               continue;
@@ -697,14 +697,14 @@
               p.invuln = 1.15;
               s.shields -= 1;
               core.kickShake(9);
-              core.emitBurst(p.x, p.y - 24, "#FF5E3A", 14);
+              core.emitBurst(p.x, p.y - 24, "#EF4444", 14);
               core.sfx("damage");
               if (s.shields <= 0) {
                 s.gameOver = true;
                 core.updateBest("runner", s.score);
-                core.toast(`WIPEOUT AT ${Math.floor(s.dist)}m — SPACE / TAP RETRY`, "coral");
+                core.toast(`Run ended at ${Math.floor(s.dist)}m — Space / Tap to retry`, "coral");
               } else {
-                core.toast(`BARRIER HIT! (${s.shields} SHIELDS LEFT)`, "coral");
+                core.toast(`Barrier hit (${s.shields} remaining)`, "coral");
               }
             }
           }
@@ -715,9 +715,9 @@
             const bonus = !ob.nearMissed && dyGap < 24 ? 30 : 15;
             if (bonus === 30) {
               ob.nearMissed = true;
-              core.floatText(p.x, p.y - 64, "CLOSE CALL +30", "#34D399");
+              core.floatText(p.x, p.y - 64, "Near Miss +30", "#10B981");
             } else {
-              core.floatText(p.x, p.y - 58, "CLEAR +15", "#FBBF24");
+              core.floatText(p.x, p.y - 58, "Clear +15", "#60A5FA");
             }
             s.score += bonus;
             core.updateBest("runner", s.score);
@@ -739,18 +739,18 @@
           if (Math.hypot(p.x - c.x, p.y - pH / 2 - c.y) < 32) {
             if (c.boost) {
               s.overdrive = 4.6;
-              core.emitBurst(c.x, c.y, "#FBBF24", 16);
-              const pts = core.gainXp(45, "⚡ OVERDRIVE ACTIVE", "mint", true);
+              core.emitBurst(c.x, c.y, "#60A5FA", 16);
+              const pts = core.gainXp(45, "⚡ Boost Active", "mint", true);
               s.score += pts;
               core.updateBest("runner", s.score);
-              core.floatText(c.x, c.y - 12, "OVERDRIVE!", "#FBBF24");
+              core.floatText(c.x, c.y - 12, "Speed Boost", "#60A5FA");
               core.sfx("boss");
             } else {
-              core.emitBurst(c.x, c.y, "#34D399", 7);
-              const pts = core.gainXp(20, "CELL PICKUP", "mint", true);
+              core.emitBurst(c.x, c.y, "#10B981", 7);
+              const pts = core.gainXp(20, "Speed Cell", "mint", true);
               s.score += pts;
               core.updateBest("runner", s.score);
-              core.floatText(c.x, c.y - 10, `+${pts}`, "#34D399");
+              core.floatText(c.x, c.y - 10, `+${pts}`, "#10B981");
               core.sfx("pickup");
             }
             s.coins.splice(i, 1);
@@ -775,42 +775,42 @@
         core.drawEffects(ctx);
 
         // Arena HUD
-        ctx.fillStyle = "#F3F6FA";
-        ctx.font = "700 14px Consolas, monospace";
+        ctx.fillStyle = "#F8FAFC";
+        ctx.font = "700 14px 'JetBrains Mono', monospace";
         ctx.textAlign = "left";
-        ctx.fillText(`DIST: ${Math.floor(s.dist)}m   SCORE: ${s.score}`, 20, 30);
+        ctx.fillText(`Dist: ${Math.floor(s.dist)}m   Score: ${s.score}`, 20, 30);
         if (s.overdrive > 0) {
-          ctx.fillStyle = "#34D399";
-          ctx.fillText(`⚡ OVERDRIVE: ${s.overdrive.toFixed(1)}s`, 20, 50);
+          ctx.fillStyle = "#10B981";
+          ctx.fillText(`⚡ Boost: ${s.overdrive.toFixed(1)}s`, 20, 50);
         }
         ctx.textAlign = "right";
-        ctx.fillStyle = s.shields > 1 ? "#34D399" : "#FF7E5F";
-        ctx.fillText(`SHIELDS: ${"◆ ".repeat(Math.max(0, s.shields)).trim()}`, ARENA_W - 20, 30);
+        ctx.fillStyle = s.shields > 1 ? "#10B981" : "#F87171";
+        ctx.fillText(`Shields: ${"◆ ".repeat(Math.max(0, s.shields)).trim()}`, ARENA_W - 20, 30);
 
         if (s.gameOver) {
-          ctx.fillStyle = "rgba(12, 14, 18, 0.88)";
+          ctx.fillStyle = "rgba(11, 15, 23, 0.88)";
           ctx.fillRect(ARENA_W / 2 - 210, ARENA_H / 2 - 82, 420, 164);
-          ctx.strokeStyle = "#FF5E3A"; ctx.lineWidth = 2;
+          ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 2;
           ctx.strokeRect(ARENA_W / 2 - 210, ARENA_H / 2 - 82, 420, 164);
-          ctx.fillStyle = "#FF7E5F"; ctx.font = "700 26px Bahnschrift, Segoe UI, sans-serif";
+          ctx.fillStyle = "#F8FAFC"; ctx.font = "700 24px 'Inter', sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("RUN TERMINATED", ARENA_W / 2, ARENA_H / 2 - 28);
-          ctx.fillStyle = "#F3F6FA"; ctx.font = "700 14px Consolas, monospace";
-          ctx.fillText(`DISTANCE: ${Math.floor(s.dist)}m  |  SCORE: ${s.score}  |  BEST: ${core.best.runner || 0}`, ARENA_W / 2, ARENA_H / 2 + 8);
-          ctx.fillStyle = "#FBBF24";
-          ctx.fillText("PRESS SPACE / W OR TAP TO RUN AGAIN", ARENA_W / 2, ARENA_H / 2 + 44);
+          ctx.fillText("Run Complete", ARENA_W / 2, ARENA_H / 2 - 28);
+          ctx.fillStyle = "#F8FAFC"; ctx.font = "700 14px 'JetBrains Mono', monospace";
+          ctx.fillText(`Distance: ${Math.floor(s.dist)}m  |  Score: ${s.score}  |  Best: ${core.best.runner || 0}`, ARENA_W / 2, ARENA_H / 2 + 8);
+          ctx.fillStyle = "#60A5FA";
+          ctx.fillText("Press Space / W or tap to retry", ARENA_W / 2, ARENA_H / 2 + 44);
         }
 
         ctx.restore();
       },
       drawMinimap(mctx) {
-        mctx.fillStyle = s.overdrive > 0 ? "#34D399" : "#F59E0B";
+        mctx.fillStyle = s.overdrive > 0 ? "#10B981" : "#3B82F6";
         mctx.fillRect(0, 62, 128, 2);
-        mctx.fillStyle = "#34D399";
+        mctx.fillStyle = "#10B981";
         s.platforms.forEach((pl) => mctx.fillRect((pl.x / ARENA_W) * 128, (pl.y / ARENA_H) * 62, (pl.w / ARENA_W) * 128, 2));
-        mctx.fillStyle = "#FBBF24";
+        mctx.fillStyle = "#60A5FA";
         mctx.fillRect(18, Math.round((s.player.y / ARENA_H) * 62) - 4, 6, 8);
-        mctx.fillStyle = "#FF5E3A";
+        mctx.fillStyle = "#EF4444";
         s.obstacles.forEach((ob) => {
           mctx.fillRect((ob.x / ARENA_W) * 128, (ob.y / ARENA_H) * 62, 4, 6);
         });

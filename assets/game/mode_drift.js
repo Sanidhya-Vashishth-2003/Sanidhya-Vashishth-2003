@@ -53,15 +53,15 @@
     function triggerBoost() {
       if (s.gameOver) {
         restart();
-        core.toast("NITRO DRIFT RESTARTED", "");
+        core.toast("Highway Express Reset", "");
         return;
       }
       if (s.nitro >= 12) {
         s.boostBurst = 1.45;
         core.sfx("dash");
-        core.emitBurst(s.car.x, s.car.y + 42, "#34D399", 8);
+        core.emitBurst(s.car.x, s.car.y + 42, "#10B981", 8);
       } else {
-        core.toast("LOW NITRO — GRAB ⚡ CANISTERS", "coral");
+        core.toast("Low Boost — Collect ⚡ cells", "coral");
       }
     }
 
@@ -130,7 +130,7 @@
 
     function drawExpressway(ctx) {
       // Dark night surroundings
-      ctx.fillStyle = "#080A0F";
+      ctx.fillStyle = "#080D16";
       ctx.fillRect(0, 0, ARENA_W, ARENA_H);
 
       // Subtle roadside telemetry grid
@@ -142,7 +142,7 @@
       }
 
       // Main Highway Asphalt
-      ctx.fillStyle = "#12161F";
+      ctx.fillStyle = "#111827";
       ctx.fillRect(ROAD_X, 0, ROAD_W, ARENA_H);
 
       // Asphalt Center Sheen
@@ -157,7 +157,7 @@
       ctx.fillStyle = "#242D3D";
       ctx.fillRect(ROAD_X - 16, 0, 16, ARENA_H);
       ctx.fillRect(ROAD_X + ROAD_W, 0, 16, ARENA_H);
-      ctx.fillStyle = "#F59E0B";
+      ctx.fillStyle = "#3B82F6";
       ctx.fillRect(ROAD_X - 3, 0, 3, ARENA_H);
       ctx.fillRect(ROAD_X + ROAD_W, 0, 3, ARENA_H);
 
@@ -178,14 +178,14 @@
       for (let y = pOff - poleStep; y < ARENA_H + poleStep; y += poleStep) {
         [ROAD_X - 24, ROAD_X + ROAD_W + 24].forEach((px, side) => {
           const glow = ctx.createRadialGradient(px, y, 4, px, y, 76);
-          glow.addColorStop(0, "rgba(245, 158, 11, 0.16)");
-          glow.addColorStop(1, "rgba(245, 158, 11, 0)");
+          glow.addColorStop(0, "rgba(59, 130, 246, 0.16)");
+          glow.addColorStop(1, "rgba(59, 130, 246, 0)");
           ctx.fillStyle = glow;
           ctx.beginPath(); ctx.arc(px, y, 76, 0, Math.PI * 2); ctx.fill();
 
           ctx.fillStyle = "#64748B";
           ctx.fillRect(px - 3, y - 3, 6, 6);
-          ctx.fillStyle = "#FBBF24";
+          ctx.fillStyle = "#60A5FA";
           ctx.fillRect(side === 0 ? px + 3 : px - 13, y - 2, 10, 4);
         });
       }
@@ -195,24 +195,24 @@
       if (rem < 42) {
         const cy = (42 - rem) * 14 - 40;
         if (cy > -30 && cy < ARENA_H + 30) {
-          ctx.fillStyle = "rgba(52, 211, 153, 0.16)";
+          ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
           ctx.fillRect(ROAD_X, cy - 10, ROAD_W, 20);
-          ctx.strokeStyle = "#34D399";
+          ctx.strokeStyle = "#10B981";
           ctx.lineWidth = 2;
           ctx.setLineDash([12, 8]);
           ctx.beginPath(); ctx.moveTo(ROAD_X, cy); ctx.lineTo(ROAD_X + ROAD_W, cy); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.fillStyle = "#34D399";
-          ctx.font = "700 12px Consolas, monospace";
+          ctx.fillStyle = "#10B981";
+          ctx.font = "700 12px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
-          ctx.fillText(`CHECKPOINT ${s.nextCheckpoint}m`, ROAD_X + ROAD_W / 2, cy - 14);
+          ctx.fillText(`Checkpoint ${s.nextCheckpoint}m`, ROAD_X + ROAD_W / 2, cy - 14);
         }
       }
 
       // Drift Tire Skids
       s.skids.forEach((sk) => {
         ctx.globalAlpha = Math.max(0, sk.life * 0.45);
-        ctx.fillStyle = "#F59E0B";
+        ctx.fillStyle = "#3B82F6";
         ctx.fillRect(sk.x - 12, sk.y, 4, 14);
         ctx.fillRect(sk.x + 8, sk.y, 4, 14);
       });
@@ -226,28 +226,28 @@
         const pulse = 1 + Math.sin(s.time * 8) * 0.12;
         ctx.scale(pulse, pulse);
         if (it.kind === "SHIELD") {
-          ctx.fillStyle = "rgba(52, 211, 153, 0.2)";
+          ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
           ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#34D399";
+          ctx.fillStyle = "#10B981";
           ctx.strokeStyle = "#ECFDF5";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(0, -12); ctx.lineTo(11, -5); ctx.lineTo(9, 7); ctx.lineTo(0, 13); ctx.lineTo(-9, 7); ctx.lineTo(-11, -5);
           ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#0C0E12";
-          ctx.font = "700 11px Consolas, monospace";
+          ctx.fillStyle = "#0B0F17";
+          ctx.font = "700 11px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText("+", 0, 4);
         } else {
-          ctx.fillStyle = "rgba(245, 158, 11, 0.24)";
+          ctx.fillStyle = "rgba(59, 130, 246, 0.24)";
           ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#F59E0B";
+          ctx.fillStyle = "#3B82F6";
           ctx.strokeStyle = "#FEF3C7";
           ctx.lineWidth = 2;
           ctx.fillRect(-10, -12, 20, 24);
           ctx.strokeRect(-10, -12, 20, 24);
-          ctx.fillStyle = "#0C0E12";
-          ctx.font = "700 12px Consolas, monospace";
+          ctx.fillStyle = "#0B0F17";
+          ctx.font = "700 12px 'JetBrains Mono', monospace";
           ctx.textAlign = "center";
           ctx.fillText("⚡", 0, 4);
         }
@@ -295,7 +295,7 @@
           ctx.beginPath();
           ctx.roundRect ? ctx.roundRect(-t.w / 2, -t.h / 2, t.w, t.h, 8) : ctx.fillRect(-t.w / 2, -t.h / 2, t.w, t.h);
           ctx.fill();
-          ctx.strokeStyle = "#0C0E12";
+          ctx.strokeStyle = "#0B0F17";
           ctx.lineWidth = 2;
           ctx.stroke();
 
@@ -307,21 +307,21 @@
           if (t.kind === "INTERCEPTOR") {
             // Police Lightbar Flashing Red/Blue-Mint
             const leftOn = Math.floor(s.time * 12) % 2 === 0;
-            ctx.fillStyle = leftOn ? "#FF5E3A" : "#34D399";
+            ctx.fillStyle = leftOn ? "#EF4444" : "#10B981";
             ctx.fillRect(-13, -3, 12, 6);
-            ctx.fillStyle = leftOn ? "#34D399" : "#FF5E3A";
+            ctx.fillStyle = leftOn ? "#10B981" : "#EF4444";
             ctx.fillRect(1, -3, 12, 6);
           }
         }
 
         // Glowing Crimson Brake/Taillights
-        ctx.fillStyle = "#FF5E3A";
+        ctx.fillStyle = "#EF4444";
         ctx.fillRect(-t.w / 2 + 4, t.h / 2 - 4, 9, 4);
         ctx.fillRect(t.w / 2 - 13, t.h / 2 - 4, 9, 4);
 
         // Turn-Signal Blinker before lane shift
         if (t.signalTimer > 0 && Math.floor(s.time * 10) % 2 === 0) {
-          ctx.fillStyle = "#FBBF24";
+          ctx.fillStyle = "#60A5FA";
           const sx = t.targetLane > t.lane ? t.w / 2 - 2 : -t.w / 2 - 4;
           ctx.fillRect(sx, -t.h / 2 + 6, 6, 8);
         }
@@ -341,8 +341,8 @@
       const beamLen = activeBoost ? 235 : 185;
       [-12, 12].forEach((hx) => {
         const g = ctx.createLinearGradient(hx, -36, hx, -36 - beamLen);
-        g.addColorStop(0, activeBoost ? "rgba(52, 211, 153, 0.34)" : "rgba(251, 191, 36, 0.28)");
-        g.addColorStop(1, "rgba(251, 191, 36, 0)");
+        g.addColorStop(0, activeBoost ? "rgba(16, 185, 129, 0.34)" : "rgba(96, 165, 250, 0.28)");
+        g.addColorStop(1, "rgba(96, 165, 250, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.moveTo(hx - 5, -36);
@@ -356,7 +356,7 @@
       if (activeBoost) {
         const fLen = 28 + Math.random() * 20;
         [-10, 10].forEach((ex) => {
-          ctx.fillStyle = "#34D399";
+          ctx.fillStyle = "#10B981";
           ctx.beginPath();
           ctx.moveTo(ex - 5, 38); ctx.lineTo(ex, 38 + fLen); ctx.lineTo(ex + 5, 38);
           ctx.closePath(); ctx.fill();
@@ -368,7 +368,7 @@
       }
 
       // Supercar Body (SV-GT)
-      ctx.fillStyle = activeBoost ? "#34D399" : "#F59E0B";
+      ctx.fillStyle = activeBoost ? "#10B981" : "#3B82F6";
       ctx.strokeStyle = "#FEF3C7";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -389,14 +389,14 @@
       // Rear Wing Spoiler
       ctx.fillStyle = "#1E293B";
       ctx.fillRect(-23, 30, 46, 8);
-      ctx.strokeStyle = activeBoost ? "#34D399" : "#FBBF24";
+      ctx.strokeStyle = activeBoost ? "#10B981" : "#60A5FA";
       ctx.strokeRect(-23, 30, 46, 8);
 
       // Headlights & Taillights
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(-16, -39, 8, 4);
       ctx.fillRect(8, -39, 8, 4);
-      ctx.fillStyle = "#FF5E3A";
+      ctx.fillStyle = "#EF4444";
       ctx.fillRect(-16, 36, 9, 4);
       ctx.fillRect(7, 36, 9, 4);
 
@@ -404,7 +404,7 @@
 
       // Subtle Shield Halo
       if (s.shields > 1) {
-        ctx.strokeStyle = s.shields === 3 ? "rgba(52, 211, 153, 0.25)" : "rgba(251, 191, 36, 0.22)";
+        ctx.strokeStyle = s.shields === 3 ? "rgba(16, 185, 129, 0.25)" : "rgba(96, 165, 250, 0.22)";
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(c.x, c.y, 48, 0, Math.PI * 2); ctx.stroke();
       }
@@ -413,7 +413,7 @@
     function drawSlipstreams(ctx) {
       s.slipstreams.forEach((sl) => {
         ctx.globalAlpha = Math.max(0, sl.life * 2);
-        ctx.strokeStyle = "#34D399";
+        ctx.strokeStyle = "#10B981";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(sl.x, sl.y);
@@ -425,9 +425,9 @@
 
     return {
       id: "drift",
-      hint: "<strong>A/D or ARROWS / DRAG</strong> Weave Traffic · <strong>W / UP / SPACE / CLICK</strong> ⚡ Nitro Boost · <strong>S / DOWN</strong> Brake",
+      hint: "<strong>A/D or Arrows / Drag</strong> Steer · <strong>W / Up / Space / Tap</strong> ⚡ Boost · <strong>S / Down</strong> Brake",
       enter() {
-        core.toast("04 NITRO DRIFT — WEAVE TRAFFIC & HIT ⚡ NITRO BOOST", "");
+        core.toast("04 Highway Express — Steer traffic & tap ⚡ Boost", "");
       },
       onKeyDown(k) {
         if (k === " ") triggerBoost();
@@ -449,13 +449,13 @@
         }
       },
       onActionA() { triggerBoost(); },
-      onActionB() { restart(); core.toast("NITRO DRIFT RESET", ""); },
+      onActionB() { restart(); core.toast("Highway Express Reset", ""); },
       getStats() {
         const kmh = Math.round(s.speed * 0.38);
         return {
-          a: `DIST: ${Math.floor(s.dist)}m | SHIELDS: ${s.shields}`,
-          b: `SCORE: ${s.score}`,
-          c: `SPEED: ${kmh} km/h | NITRO: ${Math.round(s.nitro)}%`,
+          a: `Dist: ${Math.floor(s.dist)}m | Shields: ${s.shields}`,
+          b: `Score: ${s.score}`,
+          c: `${kmh} km/h · Boost ${Math.round(s.nitro)}%`,
           best: core.best.drift || 0,
         };
       },
@@ -516,7 +516,7 @@
         s.roadScroll += s.speed * dt;
         s.dist += (s.speed * dt) / 10;
         if (s.dist >= s.nextCheckpoint) {
-          const pts = core.gainXp(60, `${s.nextCheckpoint}m CHECKPOINT`, "mint", true);
+          const pts = core.gainXp(60, `${s.nextCheckpoint}m Checkpoint`, "mint", true);
           s.score += pts;
           core.updateBest("drift", s.score);
           s.nextCheckpoint += 500;
@@ -566,12 +566,12 @@
           if (hit) {
             if (wantBoost) {
               // Nitro Ram! Smashes traffic aside!
-              core.emitBurst(t.x, t.y, "#FBBF24", 18);
+              core.emitBurst(t.x, t.y, "#60A5FA", 18);
               core.kickShake(8);
-              const pts = core.gainXp(45, "NITRO TAKEDOWN", "mint", true);
+              const pts = core.gainXp(45, "Boost Pass", "mint", true);
               s.score += pts;
               core.updateBest("drift", s.score);
-              core.floatText(t.x, t.y, `TAKEDOWN +${pts}`, "#FBBF24");
+              core.floatText(t.x, t.y, `Clear +${pts}`, "#60A5FA");
               core.sfx("hit");
               s.traffic.splice(i, 1);
               continue;
@@ -579,14 +579,14 @@
               c.invuln = 1.25;
               s.shields -= 1;
               core.kickShake(10);
-              core.emitBurst(c.x, c.y, "#FF5E3A", 16);
+              core.emitBurst(c.x, c.y, "#EF4444", 16);
               core.sfx("damage");
               if (s.shields <= 0) {
                 s.gameOver = true;
                 core.updateBest("drift", s.score);
-                core.toast(`CRASHED AT ${Math.floor(s.dist)}m — SPACE / TAP RETRY`, "coral");
+                core.toast(`Run ended at ${Math.floor(s.dist)}m — Space / Tap to retry`, "coral");
               } else {
-                core.toast(`COLLISION! (${s.shields} SHIELDS LEFT)`, "coral");
+                core.toast(`Impact (${s.shields} remaining)`, "coral");
               }
             }
           }
@@ -599,7 +599,7 @@
             if (bonus >= 35) {
               t.nearMissed = true;
               s.slipstreams.push({ x: (c.x + t.x) / 2, y: c.y, life: 0.4 });
-              core.floatText(c.x, c.y - 54, `CLOSE PASS +${bonus}`, "#34D399");
+              core.floatText(c.x, c.y - 54, `Close Pass +${bonus}`, "#10B981");
               core.sfx("pickup");
             }
             s.score += bonus;
@@ -617,17 +617,17 @@
             if (it.kind === "SHIELD") {
               if (s.shields < 3) {
                 s.shields += 1;
-                core.toast("HULL SHIELD RESTORED (+1)", "mint");
+                core.toast("Shield Restored (+1)", "mint");
               } else {
-                const pts = core.gainXp(50, "SHIELD BONUS", "mint", true);
+                const pts = core.gainXp(50, "Shield Bonus", "mint", true);
                 s.score += pts;
               }
-              core.emitBurst(it.x, it.y, "#34D399", 10);
+              core.emitBurst(it.x, it.y, "#10B981", 10);
             } else {
               s.nitro = Math.min(100, s.nitro + 42);
-              const pts = core.gainXp(25, "NITRO CELL +42%", "mint", true);
+              const pts = core.gainXp(25, "Boost Cell +42%", "mint", true);
               s.score += pts;
-              core.emitBurst(it.x, it.y, "#FBBF24", 10);
+              core.emitBurst(it.x, it.y, "#60A5FA", 10);
             }
             core.updateBest("drift", s.score);
             core.sfx("pickup");
@@ -655,63 +655,63 @@
         core.drawEffects(ctx);
 
         // Arena Dashboard HUD (cleanly framed on left shoulder clear of guardrail)
-        ctx.fillStyle = "#F3F6FA";
-        ctx.font = "700 13.5px Consolas, monospace";
+        ctx.fillStyle = "#F8FAFC";
+        ctx.font = "700 13.5px 'JetBrains Mono', monospace";
         ctx.textAlign = "left";
         ctx.fillText(`${Math.round(s.speed * 0.38)} km/h`, 18, 28);
         ctx.fillStyle = "#CBD5E1";
-        ctx.fillText(`DIST ${Math.floor(s.dist)}m`, 18, 48);
-        ctx.fillStyle = "#FBBF24";
-        ctx.fillText(`SCORE ${s.score}`, 18, 68);
+        ctx.fillText(`Dist ${Math.floor(s.dist)}m`, 18, 48);
+        ctx.fillStyle = "#60A5FA";
+        ctx.fillText(`Score ${s.score}`, 18, 68);
 
         // Nitro Gauge Top-Right
         ctx.textAlign = "right";
-        ctx.fillStyle = s.shields > 1 ? "#34D399" : "#FF7E5F";
-        ctx.fillText(`SHIELDS: ${"◆ ".repeat(Math.max(0, s.shields)).trim()}`, ARENA_W - 18, 28);
+        ctx.fillStyle = s.shields > 1 ? "#10B981" : "#F87171";
+        ctx.fillText(`Shields: ${"◆ ".repeat(Math.max(0, s.shields)).trim()}`, ARENA_W - 18, 28);
 
-        ctx.fillStyle = "#0C0E12";
+        ctx.fillStyle = "#0B0F17";
         ctx.fillRect(ARENA_W - 172, 38, 154, 12);
         ctx.strokeStyle = "#64748B";
         ctx.lineWidth = 1;
         ctx.strokeRect(ARENA_W - 172, 38, 154, 12);
-        ctx.fillStyle = activeBoost ? "#34D399" : "#F59E0B";
+        ctx.fillStyle = activeBoost ? "#10B981" : "#3B82F6";
         ctx.fillRect(ARENA_W - 170, 40, Math.round(150 * (s.nitro / 100)), 8);
-        ctx.fillStyle = "#FBBF24";
-        ctx.font = "700 10px Consolas, monospace";
-        ctx.fillText(`⚡ NITRO ${Math.round(s.nitro)}%`, ARENA_W - 18, 63);
+        ctx.fillStyle = "#60A5FA";
+        ctx.font = "700 10px 'JetBrains Mono', monospace";
+        ctx.fillText(`⚡ Boost ${Math.round(s.nitro)}%`, ARENA_W - 18, 63);
 
         if (s.gameOver) {
-          ctx.fillStyle = "rgba(12, 14, 18, 0.88)";
+          ctx.fillStyle = "rgba(11, 15, 23, 0.88)";
           ctx.fillRect(ARENA_W / 2 - 210, ARENA_H / 2 - 82, 420, 164);
-          ctx.strokeStyle = "#FF5E3A"; ctx.lineWidth = 2;
+          ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 2;
           ctx.strokeRect(ARENA_W / 2 - 210, ARENA_H / 2 - 82, 420, 164);
-          ctx.fillStyle = "#FF7E5F"; ctx.font = "700 26px Bahnschrift, Segoe UI, sans-serif";
+          ctx.fillStyle = "#F8FAFC"; ctx.font = "700 24px 'Inter', sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("WRECKED ON EXPRESSWAY", ARENA_W / 2, ARENA_H / 2 - 26);
-          ctx.fillStyle = "#F3F6FA"; ctx.font = "700 14px Consolas, monospace";
-          ctx.fillText(`DIST: ${Math.floor(s.dist)}m  |  TOP ${Math.round(s.maxSpeed * 0.38)} km/h  |  BEST: ${core.best.drift || 0}`, ARENA_W / 2, ARENA_H / 2 + 8);
-          ctx.fillStyle = "#FBBF24";
-          ctx.fillText("PRESS SPACE OR TAP TO RACE AGAIN", ARENA_W / 2, ARENA_H / 2 + 44);
+          ctx.fillText("Run Complete", ARENA_W / 2, ARENA_H / 2 - 26);
+          ctx.fillStyle = "#F8FAFC"; ctx.font = "700 14px 'JetBrains Mono', monospace";
+          ctx.fillText(`Dist: ${Math.floor(s.dist)}m  |  Top ${Math.round(s.maxSpeed * 0.38)} km/h  |  Best: ${core.best.drift || 0}`, ARENA_W / 2, ARENA_H / 2 + 8);
+          ctx.fillStyle = "#60A5FA";
+          ctx.fillText("Press Space or tap to retry", ARENA_W / 2, ARENA_H / 2 + 44);
         }
 
         ctx.restore();
       },
       drawMinimap(mctx) {
-        mctx.fillStyle = "#12161F";
+        mctx.fillStyle = "#111827";
         mctx.fillRect(28, 0, 72, 80);
-        mctx.fillStyle = "#FF5E3A";
+        mctx.fillStyle = "#EF4444";
         s.traffic.forEach((t) => {
           const mx = 28 + ((t.x - ROAD_X) / ROAD_W) * 72;
           const my = (t.y / ARENA_H) * 80;
           mctx.fillRect(mx - 2, my - 3, 4, 6);
         });
-        mctx.fillStyle = "#34D399";
+        mctx.fillStyle = "#10B981";
         s.items.forEach((it) => {
           const mx = 28 + ((it.x - ROAD_X) / ROAD_W) * 72;
           const my = (it.y / ARENA_H) * 80;
           mctx.fillRect(mx - 2, my - 2, 4, 4);
         });
-        mctx.fillStyle = "#FBBF24";
+        mctx.fillStyle = "#60A5FA";
         const px = 28 + ((s.car.x - ROAD_X) / ROAD_W) * 72;
         mctx.fillRect(px - 2.5, 62, 5, 8);
       },
