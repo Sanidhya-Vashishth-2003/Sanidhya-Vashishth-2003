@@ -75,8 +75,8 @@
   const MODES = [
     { id: "patrol", num: "01", name: "SECTOR PATROL", tag: "EXPLORE & SHOOT", desc: "Free-roam cyber-drone explorer. Blast Glitch Drones, collect Data Packets, and scan all 7 repo portals." },
     { id: "breaker", num: "02", name: "CORE BREAKER", tag: "PHYSICS ARCADE", desc: "High-speed neon brick-breaker with aimable paddle physics, Multi-Ball x3 splits, Wide Shield, & Dual Lasers." },
-    { id: "runner", num: "03", name: "SKYLINE DASH", tag: "PARKOUR RUNNER", desc: "Endless high-velocity cyber-runner. Double-jump spikes, slide under patrol saws, snag coins & near-miss combos." },
-    { id: "defense", num: "04", name: "ORBITAL DEFENSE", tag: "STRATEGY + ACTION", desc: "Deploy Pulse, Cryo & Railgun turrets on hex pads while manually sniping waves of Breach Bots attacking your Core." },
+    { id: "runner", num: "03", name: "SKYLINE DASH", tag: "ROOFTOP PARKOUR", desc: "Multi-layer cyber-city parkour. Double-jump plasma gates, vault sky-bridges, slide under razor saws & unleash ⚡ Overdrive." },
+    { id: "defense", num: "04", name: "ORBITAL DEFENSE", tag: "SCI-FI BASTION", desc: "Hover hex pads to preview firing ranges, upgrade twin Pulse/Cryo/Railgun turrets, and fire Commander Orbital Strikes." },
   ];
 
   function loadSave() {

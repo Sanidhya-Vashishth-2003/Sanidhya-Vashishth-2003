@@ -11,8 +11,8 @@
 <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=patrol"><img src="./assets/game-hud/06-game-patrol.svg?v=20261213-3" alt="Game 01: Sector Patrol — Open-Map Drone Arena" width="49%" /></a>
 <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=breaker"><img src="./assets/game-hud/06-game-breaker.svg?v=20261213-3" alt="Game 02: Core Breaker — Physics Brick-Breaker" width="49%" /></a>
 <br />
-<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=runner"><img src="./assets/game-hud/06-game-skyline.svg?v=20261213-3" alt="Game 03: Skyline Dash — Endless Parkour Runner" width="49%" /></a>
-<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=defense"><img src="./assets/game-hud/06-game-defense.svg?v=20261213-3" alt="Game 04: Orbital Defense — Tower Defense Strategy" width="49%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=runner"><img src="./assets/game-hud/06-game-skyline.svg?v=20261213-4" alt="Game 03: Skyline Dash — Rooftop Parkour Runner" width="49%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=defense"><img src="./assets/game-hud/06-game-defense.svg?v=20261213-4" alt="Game 04: Orbital Defense — Tactical Sci-Fi Bastion" width="49%" /></a>
 
 <br />
 
