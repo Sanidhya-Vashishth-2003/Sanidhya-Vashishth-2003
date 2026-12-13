@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 68" width="900" height="68" role="img" aria-label="Profile Footer Banner">
+  <defs>
+    <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="50%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0B1020"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="898" height="66" rx="14" fill="url(#footGrad)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="450" y="38" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Cyber Blue &amp; Deep Navy Custom Profile  ·  github.com/Sanidhya-Vashishth-2003</text>
+</svg>
