@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Operator Sanidhya Vashishth Tactical Game HUD">
-<title>OP-SANIDHYA // LVL 23 — Systems and Full-Stack Operator HUD</title>
+<title>OP-SANIDHYA // LVL 23 — 4-Game Systems and Full-Stack Operator HUD</title>
 <style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}@keyframes hudIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes beacon{0%,100%{opacity:1}50%{opacity:.35}}.in{animation:hudIn .42s cubic-bezier(0.22,1,0.36,1) both}.pulse{animation:beacon 2.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
 <defs>
   <pattern id="ggrid" width="32" height="32" patternUnits="userSpaceOnUse">
@@ -58,22 +58,22 @@
 
 <!-- Right Telemetry Box -->
 <polygon points="866,34 1158,34 1170,46 1170,274 1158,286 866,286 854,274 854,46" fill="#1A202B" stroke="#64748B" stroke-width="1.2"/>
-<text class="mono" x="874" y="64" font-size="15" font-weight="700" fill="#8E9BB0">OPERATOR TELEMETRY</text>
+<text class="mono" x="874" y="64" font-size="15" font-weight="700" fill="#CBD5E1">OPERATOR TELEMETRY</text>
 <circle class="pulse" cx="1142" cy="59" r="5" fill="#34D399"/>
 <line x1="874" y1="80" x2="1150" y2="80" stroke="#2A3344" stroke-width="1"/>
 
-<text class="mono" x="874" y="114" font-size="14" fill="#8592A8">BASE</text>
-<text class="mono" x="1150" y="114" text-anchor="end" font-size="15" font-weight="700" fill="#F3F6FA">RD ENG // INDIA</text>
+<text class="mono" x="874" y="112" font-size="14" fill="#8E9BB0">BASE</text>
+<text class="mono" x="1150" y="112" text-anchor="end" font-size="15" font-weight="700" fill="#F3F6FA">RD ENG // INDIA</text>
 
-<text class="mono" x="874" y="156" font-size="14" fill="#8592A8">PLATFORMS</text>
-<text class="mono" x="1150" y="156" text-anchor="end" font-size="15" font-weight="700" fill="#F3F6FA">WIN + ANDROID + WEB</text>
+<text class="mono" x="874" y="152" font-size="14" fill="#8E9BB0">PLATFORMS</text>
+<text class="mono" x="1150" y="152" text-anchor="end" font-size="15" font-weight="700" fill="#F3F6FA">WIN + ANDROID + WEB</text>
 
-<text class="mono" x="874" y="198" font-size="14" fill="#8592A8">QUESTS</text>
-<text class="mono" x="1150" y="198" text-anchor="end" font-size="15" font-weight="700" fill="#FBBF24">1 BOSS + 6 FEATURED</text>
+<text class="mono" x="874" y="192" font-size="14" fill="#8E9BB0">ARCADE</text>
+<text class="mono" x="1150" y="192" text-anchor="end" font-size="15" font-weight="700" fill="#FBBF24">4 PLAYABLE GAMES</text>
 
-<text class="mono" x="874" y="240" font-size="14" fill="#8592A8">STATUS</text>
-<text class="mono" x="1150" y="240" text-anchor="end" font-size="15" font-weight="700" fill="#34D399">ARENA ONLINE</text>
+<text class="mono" x="874" y="232" font-size="14" fill="#8E9BB0">STATUS</text>
+<text class="mono" x="1150" y="232" text-anchor="end" font-size="15" font-weight="700" fill="#34D399">ARENA ONLINE</text>
 
-<rect x="874" y="256" width="276" height="18" rx="2" fill="#0C0E12" stroke="#2A3344" stroke-width="1"/>
-<text class="mono" x="1012" y="269" text-anchor="middle" font-size="12.5" fill="#8E9BB0">4 PLAYABLE ARCADE MODES ONLINE</text>
+<rect x="874" y="250" width="276" height="24" rx="2" fill="#332A1C" stroke="#F59E0B" stroke-width="1"/>
+<text class="mono" x="1012" y="266" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FBBF24">PATROL · BREAKER · SKYLINE · DEFENSE</text>
 </svg>

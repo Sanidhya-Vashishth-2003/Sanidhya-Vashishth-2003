@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 216" width="588" height="216" role="img" aria-label="Game 01: Sector Patrol — Open-Map Drone Arena">
+<title>GAME 01 // SECTOR PATROL — Play Cyber-Drone Arena</title>
+<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}</style>
+<polygon points="18,2 570,2 586,18 586,198 570,214 18,214 2,198 2,18" fill="#13171F" stroke="#64748B" stroke-width="1.5"/>
+<polyline points="2,34 2,18 18,2 34,2" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<polyline points="554,2 570,2 586,18 586,34" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<polyline points="2,182 2,198 18,214 34,214" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<polyline points="554,214 570,214 586,198 586,182" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+
+<text class="mono" x="26" y="37" font-size="14" font-weight="700" fill="#FBBF24">GAME 01 // ARENA SHOOTER</text>
+<rect x="444" y="18" width="118" height="26" rx="2" fill="#F59E0B"/>
+<text class="mono" x="503" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0C0E12">&#x25B6; PLAY 01</text>
+<line x1="26" y1="54" x2="562" y2="54" stroke="#2A3344" stroke-width="1"/>
+
+<text class="disp" x="26" y="92" font-size="27" font-weight="700" letter-spacing="0.3" fill="#F3F6FA">SECTOR PATROL</text>
+<text class="sans" x="26" y="120" font-size="15" fill="#CBD5E1">Pilot a Cyber-Drone across an open</text>
+<text class="sans" x="26" y="142" font-size="15" fill="#CBD5E1">map, blast Drones &amp; scan 7 portals.</text>
+
+<text class="mono" x="26" y="182" font-size="13.5" font-weight="700" fill="#34D399">OPEN ARENA &#x25B8;</text>
+<text class="mono" x="26" y="200" font-size="12" fill="#8E9BB0">WASD / ARROWS · SPACE FIRE · 1-7 WARP</text>
+
+<!-- Tactical Preview Box -->
+<rect x="368" y="68" width="194" height="128" rx="3" fill="#0C0E12" stroke="#2A3344" stroke-width="1.2"/>
+<line x1="368" y1="110" x2="562" y2="110" stroke="#171D28" stroke-width="1"/>
+<line x1="368" y1="152" x2="562" y2="152" stroke="#171D28" stroke-width="1"/>
+<line x1="432" y1="68" x2="432" y2="196" stroke="#171D28" stroke-width="1"/>
+<line x1="498" y1="68" x2="498" y2="196" stroke="#171D28" stroke-width="1"/>
+<!-- Boss Portal Octagon -->
+<polygon points="512,86 528,86 538,96 538,112 528,122 512,122 502,112 502,96" fill="#1A202B" stroke="#FF5E3A" stroke-width="2"/>
+<text class="mono" x="520" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#FF7E5F">BOSS</text>
+<!-- Player Cyber-Drone & Laser Bolt -->
+<polygon points="396,144 416,134 408,144 416,154" fill="#F59E0B" stroke="#FBBF24" stroke-width="1.2" transform="rotate(180 406 144)"/>
+<rect x="434" y="142" width="24" height="4" rx="2" fill="#FBBF24"/>
+<!-- Glitch Drone Target -->
+<polygon points="498,136 510,148 498,160 486,148" fill="#FF5E3A" stroke="#FF7E5F" stroke-width="1.5"/>
+<!-- XP Packet -->
+<rect x="444" y="88" width="12" height="12" rx="2" transform="rotate(45 450 94)" fill="#34D399"/>
+</svg>

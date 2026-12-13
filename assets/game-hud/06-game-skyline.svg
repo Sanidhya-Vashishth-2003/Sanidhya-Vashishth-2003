@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 216" width="588" height="216" role="img" aria-label="Game 03: Skyline Dash — Parallax Endless Parkour Runner">
+<title>GAME 03 // SKYLINE DASH — Play Endless Parkour Runner</title>
+<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}</style>
+<polygon points="18,2 570,2 586,18 586,198 570,214 18,214 2,198 2,18" fill="#13171F" stroke="#64748B" stroke-width="1.5"/>
+<polyline points="2,34 2,18 18,2 34,2" fill="none" stroke="#34D399" stroke-width="2.5"/>
+<polyline points="554,2 570,2 586,18 586,34" fill="none" stroke="#34D399" stroke-width="2.5"/>
+<polyline points="2,182 2,198 18,214 34,214" fill="none" stroke="#34D399" stroke-width="2.5"/>
+<polyline points="554,214 570,214 586,198 586,182" fill="none" stroke="#34D399" stroke-width="2.5"/>
+
+<text class="mono" x="26" y="37" font-size="14" font-weight="700" fill="#34D399">GAME 03 // ENDLESS PARKOUR</text>
+<rect x="444" y="18" width="118" height="26" rx="2" fill="#34D399"/>
+<text class="mono" x="503" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0C0E12">&#x25B6; PLAY 03</text>
+<line x1="26" y1="54" x2="562" y2="54" stroke="#2A3344" stroke-width="1"/>
+
+<text class="disp" x="26" y="92" font-size="27" font-weight="700" letter-spacing="0.3" fill="#F3F6FA">SKYLINE DASH</text>
+<text class="sans" x="26" y="120" font-size="15" fill="#CBD5E1">Double-jump barriers &amp; cyber-slide</text>
+<text class="sans" x="26" y="142" font-size="15" fill="#CBD5E1">under saw drones to grab XP cells.</text>
+
+<text class="mono" x="26" y="182" font-size="13.5" font-weight="700" fill="#34D399">RUN THE SKYLINE &#x25B8;</text>
+<text class="mono" x="26" y="200" font-size="12" fill="#8E9BB0">W/UP/TAP x2 JUMP · S/DOWN CYBER-SLIDE</text>
+
+<!-- Skyline Runner Preview Box -->
+<rect x="368" y="68" width="194" height="128" rx="3" fill="#0C0E12" stroke="#2A3344" stroke-width="1.2"/>
+<!-- Parallax Skyline Silhouette -->
+<rect x="378" y="112" width="22" height="58" fill="#171D28"/>
+<rect x="406" y="96" width="26" height="74" fill="#1A202B"/>
+<rect x="442" y="118" width="20" height="52" fill="#171D28"/>
+<rect x="474" y="88" width="28" height="82" fill="#1A202B"/>
+<rect x="514" y="108" width="32" height="62" fill="#171D28"/>
+<!-- Neon Track Floor -->
+<line x1="368" y1="170" x2="562" y2="170" stroke="#34D399" stroke-width="2"/>
+<!-- Cyber-Runner Mid-Jump -->
+<path d="M 384 152 Q 402 126 418 118" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="412" y="106" width="16" height="24" rx="3" fill="#FBBF24"/>
+<!-- Ground Spike Barrier -->
+<polygon points="452,170 462,146 472,170" fill="#FF5E3A" stroke="#FF7E5F" stroke-width="1.2"/>
+<!-- Hovering Saw Drone -->
+<circle cx="518" cy="128" r="11" fill="#1A202B" stroke="#FF5E3A" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="518" cy="128" r="4" fill="#FF7E5F"/>
+<!-- Collectible Cell Arc -->
+<circle cx="446" cy="96" r="4.5" fill="#34D399"/>
+<circle cx="464" cy="92" r="4.5" fill="#34D399"/>
+<circle cx="482" cy="98" r="4.5" fill="#34D399"/>
+</svg>

@@ -1,10 +1,18 @@
 <div align="center">
 
-<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/"><img src="./assets/game-hud/01-operator-header.svg?v=20261213-2" alt="OP-SANIDHYA // LVL 23 Tactical Game HUD" width="100%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?hub=1"><img src="./assets/game-hud/01-operator-header.svg?v=20261213-3" alt="OP-SANIDHYA // LVL 23 Tactical Game HUD" width="100%" /></a>
 
 <br />
 
-<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/"><img src="./assets/game-hud/05-cta-launch-arena.svg?v=20261213-2" alt="Launch 4-Game Playable Arcade" width="100%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?hub=1"><img src="./assets/game-hud/05-cta-launch-arena.svg?v=20261213-3" alt="Open 4-Game Playable Arcade Hub" width="100%" /></a>
+
+<br />
+
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=patrol"><img src="./assets/game-hud/06-game-patrol.svg?v=20261213-3" alt="Game 01: Sector Patrol — Open-Map Drone Arena" width="49%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=breaker"><img src="./assets/game-hud/06-game-breaker.svg?v=20261213-3" alt="Game 02: Core Breaker — Physics Brick-Breaker" width="49%" /></a>
+<br />
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=runner"><img src="./assets/game-hud/06-game-skyline.svg?v=20261213-3" alt="Game 03: Skyline Dash — Endless Parkour Runner" width="49%" /></a>
+<a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=defense"><img src="./assets/game-hud/06-game-defense.svg?v=20261213-3" alt="Game 04: Orbital Defense — Tower Defense Strategy" width="49%" /></a>
 
 <br />
 
@@ -30,6 +38,6 @@
 
 <br />
 
-<sub>Backend module for Quest 03: <a href="https://github.com/Sanidhya-Vashishth-2003/backend">Sanidhya-Vashishth-2003/backend</a> · Playable 4-Game Arcade (Patrol · Breaker · Skyline Dash · Orbital Defense): <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/">Launch Live Arcade</a></sub>
+<sub>Backend module for Quest 03: <a href="https://github.com/Sanidhya-Vashishth-2003/backend">Sanidhya-Vashishth-2003/backend</a> · Play directly: <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=patrol">01 Patrol</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=breaker">02 Breaker</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=runner">03 Skyline Dash</a> · <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=defense">04 Orbital Defense</a></sub>
 
 </div>

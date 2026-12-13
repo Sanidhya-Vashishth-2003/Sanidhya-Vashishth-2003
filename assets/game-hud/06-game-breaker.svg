@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 216" width="588" height="216" role="img" aria-label="Game 02: Core Breaker — Physics Brick-Breaker">
+<title>GAME 02 // CORE BREAKER — Play Physics Brick-Breaker</title>
+<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}</style>
+<polygon points="18,2 570,2 586,18 586,198 570,214 18,214 2,198 2,18" fill="#13171F" stroke="#64748B" stroke-width="1.5"/>
+<polyline points="2,34 2,18 18,2 34,2" fill="none" stroke="#FF5E3A" stroke-width="2.5"/>
+<polyline points="554,2 570,2 586,18 586,34" fill="none" stroke="#FF5E3A" stroke-width="2.5"/>
+<polyline points="2,182 2,198 18,214 34,214" fill="none" stroke="#FF5E3A" stroke-width="2.5"/>
+<polyline points="554,214 570,214 586,198 586,182" fill="none" stroke="#FF5E3A" stroke-width="2.5"/>
+
+<text class="mono" x="26" y="37" font-size="14" font-weight="700" fill="#FF7E5F">GAME 02 // PHYSICS ARCADE</text>
+<rect x="444" y="18" width="118" height="26" rx="2" fill="#FF5E3A"/>
+<text class="mono" x="503" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0C0E12">&#x25B6; PLAY 02</text>
+<line x1="26" y1="54" x2="562" y2="54" stroke="#2A3344" stroke-width="1"/>
+
+<text class="disp" x="26" y="92" font-size="27" font-weight="700" letter-spacing="0.3" fill="#F3F6FA">CORE BREAKER</text>
+<text class="sans" x="26" y="120" font-size="15" fill="#CBD5E1">Shatter 3-HP shield walls &amp; bounce</text>
+<text class="sans" x="26" y="142" font-size="15" fill="#CBD5E1">energy orbs with MULTI &amp; LASER drops.</text>
+
+<text class="mono" x="26" y="182" font-size="13.5" font-weight="700" fill="#FBBF24">SHATTER WAVES &#x25B8;</text>
+<text class="mono" x="26" y="200" font-size="12" fill="#8E9BB0">MOUSE / A-D / TOUCH DRAG · SPACE LASER</text>
+
+<!-- Physics Breaker Preview Box -->
+<rect x="368" y="68" width="194" height="128" rx="3" fill="#0C0E12" stroke="#2A3344" stroke-width="1.2"/>
+<!-- Row 1 Armor Bricks (Coral) -->
+<rect x="380" y="80" width="38" height="11" rx="2" fill="#FF5E3A"/>
+<rect x="424" y="80" width="38" height="11" rx="2" fill="#FF5E3A"/>
+<rect x="468" y="80" width="38" height="11" rx="2" fill="#FF5E3A"/>
+<rect x="512" y="80" width="38" height="11" rx="2" fill="#FF5E3A"/>
+<!-- Row 2 Core Bricks (Amber) -->
+<rect x="380" y="96" width="38" height="11" rx="2" fill="#F59E0B"/>
+<rect x="468" y="96" width="38" height="11" rx="2" fill="#F59E0B"/>
+<rect x="512" y="96" width="38" height="11" rx="2" fill="#F59E0B"/>
+<!-- Row 3 Shield Bricks (Mint) -->
+<rect x="380" y="112" width="38" height="11" rx="2" fill="#34D399"/>
+<rect x="424" y="112" width="38" height="11" rx="2" fill="#34D399"/>
+<rect x="512" y="112" width="38" height="11" rx="2" fill="#34D399"/>
+<!-- Energy Ball & Trajectory -->
+<line x1="464" y1="168" x2="444" y2="124" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="444" cy="124" r="6" fill="#FBBF24"/>
+<!-- Powerup Capsule -->
+<rect x="492" y="136" width="42" height="14" rx="7" fill="#34D399"/>
+<text class="mono" x="513" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#0C0E12">MULTI</text>
+<!-- Cyber Paddle -->
+<rect x="426" y="172" width="76" height="9" rx="4" fill="#F59E0B" stroke="#FBBF24" stroke-width="1"/>
+</svg>

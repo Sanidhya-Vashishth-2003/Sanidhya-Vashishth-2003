@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 114" width="1200" height="114" role="img" aria-label="Launch Playable Game Arena">
-<title>Launch Interactive Playable Tactical Game Arena</title>
-<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}@keyframes hudIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes beacon{0%,100%{opacity:1}50%{opacity:.35}}.in{animation:hudIn .42s cubic-bezier(0.22,1,0.36,1) both}.pulse{animation:beacon 2.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
-<polygon points="18,2 1182,2 1198,18 1198,96 1182,112 18,112 2,96 2,18" fill="#F59E0B" stroke="#FBBF24" stroke-width="2"/>
-<polyline points="12,34 12,20 26,12 42,12" fill="none" stroke="#0C0E12" stroke-width="2.5"/>
-<polyline points="1188,80 1188,94 1174,102 1158,102" fill="none" stroke="#0C0E12" stroke-width="2.5"/>
-<text class="disp" x="48" y="52" font-size="29" font-weight="700" letter-spacing="0.4" fill="#0C0E12">&#x25B6;  LAUNCH 4-GAME PLAYABLE ARCADE  //  OPERATOR SV-2003</text>
-<text class="mono" x="48" y="84" font-size="15.5" font-weight="700" fill="#0C0E12">01 SECTOR PATROL  ·  02 CORE BREAKER  ·  03 SKYLINE DASH  ·  04 ORBITAL DEFENSE  &#x2192;</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="4-Game Interactive Playable Arcade Selector">
+<title>4 Playable Tactical Games — Open Arcade Hub or Pick Any Cartridge Below</title>
+<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+<polygon points="18,2 1182,2 1198,18 1198,86 1182,102 18,102 2,86 2,18" fill="#F59E0B" stroke="#FBBF24" stroke-width="2"/>
+<polyline points="12,32 12,18 24,10 40,10" fill="none" stroke="#0C0E12" stroke-width="2.5"/>
+<polyline points="1188,72 1188,86 1176,94 1160,94" fill="none" stroke="#0C0E12" stroke-width="2.5"/>
+<text class="disp" x="44" y="48" font-size="28" font-weight="700" letter-spacing="0.4" fill="#0C0E12">&#x25B6;  PLAYABLE ARCADE HUB  //  4 DISTINCT TACTICAL GAMES</text>
+<text class="mono" x="44" y="79" font-size="15" font-weight="700" fill="#0C0E12">CLICK THIS BANNER FOR THE 4-GAME LOBBY  —  OR PICK ANY GAME CARTRIDGE BELOW TO LAUNCH DIRECTLY  &#x2193;</text>
 </svg>
