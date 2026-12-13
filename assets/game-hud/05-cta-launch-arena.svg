@@ -1,9 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="4-Game Interactive Playable Arcade Selector">
-<title>4 Playable Tactical Games — Open Arcade Hub or Pick Any Cartridge Below</title>
-<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
-<polygon points="18,2 1182,2 1198,18 1198,86 1182,102 18,102 2,86 2,18" fill="#F59E0B" stroke="#FBBF24" stroke-width="2"/>
-<polyline points="12,32 12,18 24,10 40,10" fill="none" stroke="#0C0E12" stroke-width="2.5"/>
-<polyline points="1188,72 1188,86 1176,94 1160,94" fill="none" stroke="#0C0E12" stroke-width="2.5"/>
-<text class="disp" x="44" y="48" font-size="28" font-weight="700" letter-spacing="0.4" fill="#0C0E12">&#x25B6;  PLAYABLE ARCADE HUB  //  4 DISTINCT TACTICAL GAMES</text>
-<text class="mono" x="44" y="79" font-size="15" font-weight="700" fill="#0C0E12">CLICK THIS BANNER FOR THE 4-GAME LOBBY  —  OR PICK ANY GAME CARTRIDGE BELOW TO LAUNCH DIRECTLY  &#x2193;</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 92" width="1200" height="92" role="img" aria-label="Interactive Project Explorer and Browser Demos">
+<title>Open Interactive Engineering Showcase &amp; Four Browser Mini-Games</title>
+<style>
+.disp{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+.sans{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.live{animation:pulse 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<defs>
+  <linearGradient id="ctaBg" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#1E3A8A"/>
+    <stop offset="100%" stop-color="#2563EB"/>
+  </linearGradient>
+</defs>
+<rect x="1" y="1" width="1198" height="90" rx="12" fill="url(#ctaBg)" stroke="#3B82F6" stroke-width="1.5"/>
+<text class="disp" x="34" y="42" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#FFFFFF">Interactive Project Explorer &amp; Four Canvas Mini-Games</text>
+<text class="sans" x="34" y="68" font-size="14.5" fill="#DBEAFE">Open the portfolio workspace or pick any interactive HTML5 Canvas demo below to run directly in your browser.</text>
+<rect x="980" y="24" width="188" height="44" rx="8" fill="#FFFFFF"/>
+<text class="sans" x="1074" y="51" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E3A8A">Open Workspace  &#x2192;</text>
 </svg>

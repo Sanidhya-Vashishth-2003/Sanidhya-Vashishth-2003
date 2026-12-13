@@ -1,70 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 400" width="588" height="400" role="img" aria-label="Tactical Sector Radar">
-<title>Sector Radar — SwiftDesk Boss Target and 6 Active Domains</title>
-<style>.disp{font-family:'Bahnschrift','Segoe UI',system-ui,-apple-system,sans-serif}.sans{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}.mono{font-family:'Cascadia Code',ui-monospace,'SFMono-Regular',Consolas,monospace}@keyframes hudIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes beacon{0%,100%{opacity:1}50%{opacity:.35}}.in{animation:hudIn .42s cubic-bezier(0.22,1,0.36,1) both}.pulse{animation:beacon 2.2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}</style>
-<defs>
-  <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
-    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-  </linearGradient>
-</defs>
-<polygon points="18,2 570,2 586,18 586,382 570,398 18,398 2,382 2,18" fill="#13171F" stroke="#64748B" stroke-width="1.5"/><polyline points="2,34 2,18 18,2 34,2" fill="none" stroke="#F59E0B" stroke-width="2.5"/><polyline points="554,2 570,2 586,18 586,34" fill="none" stroke="#F59E0B" stroke-width="2.5"/><polyline points="2,366 2,382 18,398 34,398" fill="none" stroke="#F59E0B" stroke-width="2.5"/><polyline points="554,398 570,398 586,382 586,366" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
-<text class="mono" x="28" y="40" font-size="16" font-weight="700" letter-spacing="0.8" fill="#F3F6FA">SECTOR RADAR // TARGET LOCK</text>
-<text class="mono" x="560" y="40" text-anchor="end" font-size="14.5" font-weight="600" fill="#34D399">SCANNING</text>
-<line x1="28" y1="56" x2="560" y2="56" stroke="#2A3344" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 390" width="588" height="390" role="img" aria-label="SwiftDesk Architecture Telemetry">
+<title>SwiftDesk System Architecture — Pacing, Encryption, and Transport</title>
+<style>
+.disp{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+.sans{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.live{animation:pulse 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<rect x="1" y="1" width="586" height="388" rx="12" fill="#111827" stroke="#273449" stroke-width="1.5"/>
+<text class="sans" x="28" y="38" font-size="16" font-weight="700" fill="#F8FAFC">Systems Architecture · SwiftDesk</text>
+<text class="mono" x="560" y="38" text-anchor="end" font-size="12.5" font-weight="600" fill="#34D399">ACTIVE BUILD</text>
+<line x1="28" y1="54" x2="560" y2="54" stroke="#1E293B" stroke-width="1"/>
 
-<!-- Radar Viewport cx=186 cy=220 r=132 -->
-<circle cx="186" cy="220" r="132" fill="#0C0E12" stroke="#64748B" stroke-width="1.5"/>
-<circle cx="186" cy="220" r="88" fill="none" stroke="#2A3344" stroke-width="1" stroke-dasharray="4 4"/>
-<circle cx="186" cy="220" r="44" fill="none" stroke="#2A3344" stroke-width="1"/>
-<line x1="54" y1="220" x2="318" y2="220" stroke="#2A3344" stroke-width="1"/>
-<line x1="186" y1="88" x2="186" y2="352" stroke="#2A3344" stroke-width="1"/>
+<!-- Clean Network Mesh Diagram (Left) -->
+<rect x="28" y="74" width="268" height="288" rx="10" fill="#0B0F17" stroke="#1E293B"/>
+<line x1="162" y1="146" x2="88" y2="218" stroke="#273449" stroke-width="1.5"/>
+<line x1="162" y1="146" x2="236" y2="218" stroke="#273449" stroke-width="1.5"/>
+<line x1="88" y1="218" x2="162" y2="290" stroke="#3B82F6" stroke-opacity="0.5" stroke-width="1.5"/>
+<line x1="236" y1="218" x2="162" y2="290" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.5"/>
+<circle cx="162" cy="146" r="24" fill="#182232" stroke="#3B82F6" stroke-width="2"/>
+<text class="mono" x="162" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F8FAFC">HOST</text>
+<circle cx="88" cy="218" r="20" fill="#182232" stroke="#38BDF8" stroke-width="1.6"/>
+<text class="mono" x="88" y="222" text-anchor="middle" font-size="9.5" fill="#CBD5E1">P2P</text>
+<circle cx="236" cy="218" r="20" fill="#182232" stroke="#10B981" stroke-width="1.6"/>
+<text class="mono" x="236" y="222" text-anchor="middle" font-size="9.5" fill="#CBD5E1">E2EE</text>
+<circle cx="162" cy="290" r="24" fill="#182232" stroke="#60A5FA" stroke-width="2"/>
+<text class="mono" x="162" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F8FAFC">CLIENT</text>
+<text class="mono" x="162" y="342" text-anchor="middle" font-size="11.5" fill="#64748B">Win ↔ Android ↔ Laptop</text>
 
-<!-- Rotating Sweep Wedge -->
-<g transform="translate(186,220)">
-  <g>
-    <path d="M 0 0 L 128 -24 A 130 130 0 0 1 128 24 Z" fill="url(#sweep)"/>
-    <line x1="0" y1="0" x2="130" y2="0" stroke="#F59E0B" stroke-width="1.5"/>
-    <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="6s" repeatCount="indefinite"/>
-  </g>
-</g>
+<!-- Engineering Telemetry Metrics (Right) -->
+<rect x="314" y="74" width="246" height="288" rx="10" fill="#0B0F17" stroke="#1E293B"/>
+<text class="sans" x="334" y="106" font-size="14" font-weight="700" fill="#F8FAFC">Runtime Profile</text>
+<line x1="334" y1="120" x2="540" y2="120" stroke="#1E293B"/>
 
-<!-- Boss Blip + Sector Nodes -->
-<circle cx="186" cy="140" r="13" fill="none" stroke="#FF5E3A" stroke-width="1.5">
-  <animate attributeName="r" values="8;16;8" dur="2.4s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.9;0.2;0.9" dur="2.4s" repeatCount="indefinite"/>
-</circle>
-<circle cx="186" cy="140" r="6" fill="#FF5E3A"/>
-<text class="mono" x="198" y="136" font-size="13" font-weight="700" fill="#FF7E5F">SWIFTDESK</text>
+<text class="sans" x="334" y="148" font-size="12.5" fill="#94A3B8">Frame Pacing</text>
+<text class="mono" x="540" y="148" text-anchor="end" font-size="12.5" font-weight="600" fill="#F8FAFC">&lt;= 60 FPS</text>
+<rect x="334" y="158" width="206" height="7" rx="3.5" fill="#182232"/><rect x="334" y="158" width="184" height="7" rx="3.5" fill="#3B82F6"/>
 
-<circle cx="114" cy="186" r="5" fill="#F59E0B"/>
-<text class="mono" x="76" y="176" font-size="12.5" fill="#FBBF24">REACT</text>
-<circle cx="256" cy="182" r="5" fill="#34D399"/>
-<text class="mono" x="266" y="186" font-size="12.5" fill="#34D399">PYTHON</text>
-<circle cx="128" cy="284" r="5" fill="#F59E0B"/>
-<text class="mono" x="88" y="302" font-size="12.5" fill="#FBBF24">JAVA</text>
-<circle cx="248" cy="276" r="5" fill="#34D399"/>
-<text class="mono" x="258" y="280" font-size="12.5" fill="#34D399">C/C++</text>
-<circle cx="186" cy="220" r="4" fill="#F3F6FA"/>
+<text class="sans" x="334" y="196" font-size="12.5" fill="#94A3B8">Encryption</text>
+<text class="mono" x="540" y="196" text-anchor="end" font-size="12.5" font-weight="600" fill="#34D399">X25519 + AES</text>
+<rect x="334" y="206" width="206" height="7" rx="3.5" fill="#182232"/><rect x="334" y="206" width="206" height="7" rx="3.5" fill="#10B981"/>
 
-<!-- Right Telemetry Stack -->
-<polygon points="348,80 554,80 562,88 562,360 554,368 348,368 340,360 340,88" fill="#1A202B" stroke="#2A3344" stroke-width="1"/>
-<text class="mono" x="356" y="108" font-size="14" font-weight="700" fill="#FF7E5F">LOCK: SWIFTDESK [S]</text>
-<line x1="356" y1="120" x2="546" y2="120" stroke="#2A3344" stroke-width="1"/>
+<text class="sans" x="334" y="244" font-size="12.5" fill="#94A3B8">Discovery</text>
+<text class="mono" x="540" y="244" text-anchor="end" font-size="12.5" font-weight="600" fill="#60A5FA">4-Tier Relay</text>
+<rect x="334" y="254" width="206" height="7" rx="3.5" fill="#182232"/><rect x="334" y="254" width="176" height="7" rx="3.5" fill="#60A5FA"/>
 
-<text class="mono" x="356" y="148" font-size="13.5" fill="#8592A8">STREAM FPS</text>
-<text class="mono" x="546" y="148" text-anchor="end" font-size="14" font-weight="700" fill="#F3F6FA">&lt;= 60 PACED</text>
-<rect x="356" y="158" width="190" height="8" rx="1" fill="#0C0E12"/><rect x="356" y="158" width="176" height="8" rx="1" fill="#F59E0B"/>
-
-<text class="mono" x="356" y="196" font-size="13.5" fill="#8592A8">CRYPTO</text>
-<text class="mono" x="546" y="196" text-anchor="end" font-size="14" font-weight="700" fill="#34D399">X25519 + AES</text>
-<rect x="356" y="206" width="190" height="8" rx="1" fill="#0C0E12"/><rect x="356" y="206" width="190" height="8" rx="1" fill="#34D399"/>
-
-<text class="mono" x="356" y="244" font-size="13.5" fill="#8592A8">TRANSPORT</text>
-<text class="mono" x="546" y="244" text-anchor="end" font-size="14" font-weight="700" fill="#F3F6FA">4-TIER P2P</text>
-<rect x="356" y="254" width="190" height="8" rx="1" fill="#0C0E12"/><rect x="356" y="254" width="166" height="8" rx="1" fill="#FF5E3A"/>
-
-<line x1="356" y1="284" x2="546" y2="284" stroke="#2A3344" stroke-width="1"/>
-<text class="mono" x="356" y="310" font-size="13.5" fill="#8E9BB0">TOTAL SECTORS: 07</text>
-<text class="mono" x="356" y="332" font-size="13.5" fill="#8E9BB0">PUBLIC REPOS : 15</text>
-<text class="mono" x="356" y="354" font-size="13.5" fill="#34D399">SHIELD       : ARMED</text>
+<line x1="334" y1="282" x2="540" y2="282" stroke="#1E293B"/>
+<text class="sans" x="334" y="308" font-size="13" fill="#94A3B8">Featured Codebases: <tspan class="mono" fill="#F8FAFC">07</tspan></text>
+<text class="sans" x="334" y="330" font-size="13" fill="#94A3B8">Resume Window: <tspan class="mono" fill="#34D399">35s Buffer</tspan></text>
+<text class="sans" x="334" y="352" font-size="13" fill="#94A3B8">Input Mapping: <tspan class="mono" fill="#F8FAFC">Pixel-Exact</tspan></text>
 </svg>
