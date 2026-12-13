@@ -91,7 +91,37 @@
   core.onOpenModal = openPortalModal;
   core.onRenderInspector = renderQuestList;
 
-  function switchMode(modeId) {
+  const MODE_THUMBS = {
+    patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#18202C"/><line x1="140" y1="0" x2="140" y2="76" stroke="#18202C"/><polygon points="222,18 242,18 252,28 252,48 242,58 222,58 212,48 212,28" fill="#1A202B" stroke="#FF5E3A" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#F59E0B" stroke="#FBBF24" stroke-width="1.2"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#FBBF24"/><polygon points="164,26 176,38 164,50 152,38" fill="#FF5E3A"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#34D399"/></svg>`,
+    breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#FF5E3A"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#F59E0B"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#F59E0B"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#34D399"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#34D399"/><circle cx="116" cy="44" r="5" fill="#FBBF24"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#34D399"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#F59E0B"/></svg>`,
+    runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="24" y="24" width="24" height="38" fill="#171D28"/><rect x="64" y="16" width="26" height="46" fill="#1A202B"/><rect x="130" y="28" width="24" height="34" fill="#171D28"/><rect x="194" y="12" width="30" height="50" fill="#1A202B"/><line x1="0" y1="62" x2="280" y2="62" stroke="#34D399" stroke-width="2"/><rect x="52" y="26" width="14" height="22" rx="3" fill="#FBBF24"/><polygon points="108,62 117,40 126,62" fill="#FF5E3A"/><circle cx="180" cy="34" r="9" fill="#1A202B" stroke="#FF5E3A" stroke-width="2" stroke-dasharray="4 3"/><circle cx="88" cy="20" r="4" fill="#34D399"/><circle cx="106" cy="18" r="4" fill="#34D399"/></svg>`,
+    defense: `<svg viewBox="0 0 280 76" aria-hidden="true"><polyline points="14,22 92,22 126,52 224,52" fill="none" stroke="#1E293B" stroke-width="11" stroke-linecap="round"/><polygon points="242,40 254,46 254,58 242,64 230,58 230,46" fill="#1A202B" stroke="#34D399" stroke-width="2"/><circle cx="82" cy="52" r="9" fill="#1A202B" stroke="#34D399" stroke-width="1.8"/><circle cx="158" cy="22" r="9" fill="#1A202B" stroke="#F59E0B" stroke-width="1.8"/><line x1="158" y1="22" x2="118" y2="44" stroke="#FBBF24" stroke-width="2"/><circle cx="118" cy="44" r="5" fill="#FF5E3A"/><circle cx="62" cy="22" r="5" fill="#FF5E3A"/></svg>`,
+  };
+
+  function resolveInitialMode() {
+    const params = new URLSearchParams(window.location.search);
+    const aliases = {
+      patrol: "patrol", sector: "patrol", "1": "patrol", "01": "patrol",
+      breaker: "breaker", brick: "breaker", "2": "breaker", "02": "breaker",
+      runner: "runner", skyline: "runner", dash: "runner", "3": "runner", "03": "runner",
+      defense: "defense", tower: "defense", orbital: "defense", "4": "defense", "04": "defense",
+    };
+    const raw = (params.get("mode") || window.location.hash.replace("#", "")).trim().toLowerCase();
+    const resolved = aliases[raw] || "";
+    const wantHub = params.get("hub") === "1" || !resolved;
+    return { modeId: resolved || "patrol", wantHub };
+  }
+
+  function syncUrlMode(modeId) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("hub");
+      url.searchParams.set("mode", modeId);
+      window.history.replaceState(null, "", url.pathname + url.search);
+    } catch (_) {}
+  }
+
+  function switchMode(modeId, updateHistory = true) {
     if (!modes[modeId]) return;
     core.mode = modeId;
     activeMode = modes[modeId];
@@ -117,6 +147,7 @@
     if (!core.reducedMotion && window.anime) {
       anime({ targets: canvas, opacity: [0.35, 1], duration: 240, easing: "cubicBezier(0.22, 1, 0.36, 1)" });
     }
+    if (updateHistory) syncUrlMode(modeId);
     if (activeMode.enter) activeMode.enter();
   }
 
@@ -226,6 +257,7 @@
     core.modalOpen = true;
     arcadeGrid.innerHTML = core.MODES.map((m) => `
       <div class="hub-card ${core.mode === m.id ? "active" : ""}">
+        <div class="hub-art">${MODE_THUMBS[m.id] || ""}</div>
         <div class="hub-top">
           <span class="hub-num">${m.num} // ${m.tag}</span>
           <span class="hub-best">BEST: ${core.best[m.id] || 0}</span>
@@ -233,14 +265,14 @@
         <h3 class="hub-title">${m.name}</h3>
         <p class="hub-desc">${m.desc}</p>
         <button class="hud-btn hud-btn-amber hub-play" data-launch="${m.id}" type="button">
-          ${core.mode === m.id ? "RESUME GAME ▸" : "LAUNCH MODE ▸"}
+          ${core.mode === m.id ? "PLAY / RESUME ▸" : "PLAY THIS GAME ▸"}
         </button>
       </div>
     `).join("");
     arcadeGrid.querySelectorAll(".hub-play").forEach((btn) => {
       btn.addEventListener("click", () => {
         closeModals();
-        switchMode(btn.dataset.launch);
+        switchMode(btn.dataset.launch, true);
       });
     });
     if (arcadeModal.showModal) arcadeModal.showModal();
@@ -460,8 +492,12 @@
     requestAnimationFrame(frame);
   }
 
+  const initRoute = resolveInitialMode();
   renderQuestList();
   syncTopHud(false);
-  switchMode("patrol");
+  switchMode(initRoute.modeId, false);
+  if (initRoute.wantHub) {
+    openArcadeHub();
+  }
   requestAnimationFrame(frame);
 })();

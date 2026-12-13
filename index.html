@@ -240,16 +240,16 @@
 
     /* Modals */
     dialog.hud-modal {
-      margin: auto; padding: 0; width: min(680px, calc(100vw - 24px));
+      margin: auto; padding: 0; width: min(740px, calc(100vw - 24px));
       background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--amber);
       border-radius: 4px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78); overflow: hidden;
     }
     dialog.hud-modal::backdrop { background: rgba(6, 8, 12, 0.78); }
     .modal-head {
-      padding: 13px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-hairline);
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: 75dvh; overflow-y: auto; }
+    .modal-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 86dvh; overflow-y: auto; }
     .modal-title { font-family: var(--disp); font-size: 24px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
     .modal-desc { font-size: 14px; line-height: 1.5; color: var(--ink-secondary); margin: 0; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -262,17 +262,25 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
 
-    .arcade-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .arcade-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .hub-card {
       background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 3px;
-      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
+    .hub-card:hover { border-color: var(--border-control); background: var(--bg-hover); }
     .hub-card.active { border-color: var(--amber); }
+    .hub-art {
+      width: 100%; height: 54px; border-radius: 2px; border: 1px solid var(--border-hairline);
+      background: #0C0E12; overflow: hidden; display: block;
+    }
+    .hub-art svg { width: 100%; height: 100%; display: block; }
     .hub-top { display: flex; justify-content: space-between; gap: 6px; font-family: var(--mono); font-size: 10.5px; }
-    .hub-num { color: var(--ink-muted); font-weight: 700; }
+    .hub-num { color: var(--amber-bright); font-weight: 700; }
     .hub-best { color: var(--mint); font-weight: 700; }
     .hub-title { font-family: var(--disp); font-size: 19px; font-weight: 700; margin: 0; color: var(--ink-primary); }
-    .hub-desc { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
+    .hub-desc { font-size: 12.2px; color: var(--ink-secondary); line-height: 1.4; margin: 0; }
+    .hub-label-mob { display: none; }
 
     .canvas-fallback { display: none; padding: 20px; overflow-y: auto; height: 100%; }
     .canvas-fallback.active { display: block; }
@@ -294,11 +302,15 @@
       .arcade-grid { grid-template-columns: 1fr; }
       header.hud-bar { padding: 0 8px; gap: 6px; }
       .hud-left, .hud-right { gap: 5px; }
-      .callsign-label, .xp-track, .combo-chip { display: none; }
+      .callsign-label, .xp-track, .combo-chip, .hub-label-desk { display: none; }
+      .hub-label-mob { display: inline; }
       .hud-btn { padding: 5px 7px; font-size: 10.5px; }
       .rank-chip { padding: 2px 6px; font-size: 10.5px; }
       .xp-val { font-size: 11px; }
-      .mode-tab { padding: 4px 8px; font-size: 10.5px; }
+      nav.mode-bar { padding: 0 6px; gap: 4px; }
+      .mode-tabs { gap: 4px; flex: 1; min-width: 0; }
+      .mode-tab { padding: 4px 5px; font-size: 9.6px; letter-spacing: 0.01em; flex: 1; text-align: center; }
+      #openArcadeHub { padding: 4px 7px; font-size: 9.8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -335,7 +347,9 @@
         <button class="mode-tab" data-mode="runner" aria-pressed="false" type="button">03 SKYLINE</button>
         <button class="mode-tab" data-mode="defense" aria-pressed="false" type="button">04 DEFENSE</button>
       </div>
-      <button id="openArcadeHub" class="hud-btn desktop-only" type="button">ARCADE HUB [H]</button>
+      <button id="openArcadeHub" class="hud-btn hud-btn-amber" type="button" style="flex-shrink:0;">
+        <span class="hub-label-desk">4 GAMES [H]</span><span class="hub-label-mob">HUB</span>
+      </button>
     </nav>
 
     <div class="workspace">
