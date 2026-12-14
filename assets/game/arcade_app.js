@@ -122,11 +122,17 @@
   function renderFeaturedProjects() {
     const grid = document.getElementById("featuredProjectsGrid");
     if (!grid) return;
+    const ICONS = {
+      swiftdesk: `<span class="proj-badge swiftdesk" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>`,
+      "myntra-extension": `<span class="proj-badge myntra" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 6 8-6v12"/></svg></span>`,
+      "thermal-printer": `<span class="proj-badge thermal" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>`,
+      "amazon-mapping": `<span class="proj-badge amazon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 1 1 8 0v-2a3 3 0 0 0-6 0"/><path d="M5 17c3.5 2.6 10.5 2.6 14 0"/><polyline points="17 15 19.5 16.5 18 19"/></svg></span>`,
+    };
     const featuredMeta = [
-      { id: "swiftdesk", title: "SwiftDesk", desc: "Encrypted remote desktop with low latency and cross-platform support.", tags: ["Windows", "Android", "E2EE"] },
-      { id: "myntra-extension", title: "Myntra Order Processing", desc: "Chrome extension to automate order workflows and streamline operations.", tags: ["Chrome MV3", "Automation"] },
-      { id: "thermal-printer", title: "PrintOS Thermal", desc: "Desktop batch label printing with native TSPL, GDI, and .btw templates.", tags: ["TSPL", "BTW", "Batch"] },
-      { id: "amazon-mapping", title: "Amazon Clothing Mapping", desc: "FastAPI service to monitor and map apparel catalogues across sizes (XS–XL).", tags: ["FastAPI", "Monitoring"] },
+      { id: "swiftdesk", title: "SwiftDesk", desc: "Encrypted remote desktop · Windows & Android · E2EE", tags: ["E2EE", "Windows", "Android"] },
+      { id: "myntra-extension", title: "Myntra Order Processing", desc: "Chrome Extension · Manifest V3 · Automation", tags: ["Chrome MV3", "Automation", "React"] },
+      { id: "thermal-printer", title: "PrintOS Thermal", desc: "Desktop batch printing · TSPL / BTW · Windows GDI", tags: ["TSPL", "BTW", "Desktop"] },
+      { id: "amazon-mapping", title: "Amazon Clothing Mapping", desc: "FastAPI · Automated catalogue & price monitoring", tags: ["FastAPI", "Monitoring", "Python"] },
     ];
     grid.innerHTML = "";
     featuredMeta.forEach((item) => {
@@ -138,18 +144,21 @@
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", `Inspect ${item.title} details`);
       card.innerHTML = `
-        <div class="proj-thumb-wrap">
-          <img class="proj-thumb" src="${q.preview}" alt="${item.title} preview" loading="lazy" />
-        </div>
         <div class="proj-info">
-          <div>
-            <div class="proj-top">
-              <h3 class="proj-name">${item.title}</h3>
+          <div class="proj-brand-row">
+            <div class="proj-head">
+              ${ICONS[item.id] || ""}
               <a class="proj-ext" href="${q.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${item.title} repository on GitHub">↗</a>
             </div>
-            <p class="proj-desc">${item.desc}</p>
+            <div>
+              <h3 class="proj-name">${item.title}</h3>
+              <p class="proj-desc">${item.desc}</p>
+            </div>
           </div>
-          <div class="proj-tags">${item.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("")}</div>
+          <div class="proj-tags">${item.tags.map((t) => `<span class="tag-pill">${t} <span aria-hidden="true" style="opacity:0.65;">↗</span></span>`).join("")}</div>
+        </div>
+        <div class="proj-thumb-wrap">
+          <img class="proj-thumb" src="${q.preview}" alt="${item.title} preview" loading="lazy" />
         </div>
       `;
       const ext = card.querySelector(".proj-ext");
@@ -333,7 +342,7 @@
         prevEl.alt = `${portal.title} preview`;
         prevWrap.style.display = "block";
       } else {
-        prevEl.removeAttribute("src");
+        prevEl.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
         prevWrap.style.display = "none";
       }
     }
@@ -446,6 +455,11 @@
 
   const enterHeroBtn = document.getElementById("enterWorkspaceHero");
   if (enterHeroBtn) enterHeroBtn.addEventListener("click", () => enterWorkspace("patrol", true));
+  const enterLabBtn = document.getElementById("enterWorkspaceLabBtn");
+  if (enterLabBtn) enterLabBtn.addEventListener("click", () => {
+    enterWorkspace("patrol", true);
+    openArcadeHub();
+  });
   const backBtn = document.getElementById("backToPortfolioBtn");
   if (backBtn) backBtn.addEventListener("click", () => exitWorkspace(true));
   const dirBtn = document.getElementById("openLabDirectoryBtn");

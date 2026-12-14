@@ -1,118 +1,117 @@
 <div align="center">
 <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/">
-  <img src="./assets/game-hud/01-hero-alpine.webp?v=20261213-10" alt="Sanidhya Vashishth — Systems Engineering and Full-Stack Development" width="100%" />
+  <img src="./assets/game-hud/01-hero-alpine.webp?v=20261213-11" alt="Sanidhya Vashishth — Systems Engineering and Full-Stack Development" width="100%" />
 </a>
-<p>
-  <strong>Systems Engineering · Full-Stack Development · Interactive Experiments</strong>
-</p>
-<p>
-  <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/">Explore Portfolio &amp; Live Workspace ↗</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/Sanidhya-Vashishth-2003?tab=repositories">GitHub Repositories ↗</a>
-</p>
 </div>
 
----
+<p>
+<img src="./assets/game-hud/sec-projects.svg?v=20261213-11" alt="Selected Engineering Work — Four Production-Ready Projects" width="100%" />
+</p>
 
-## Selected Engineering Work
-
+<div align="center">
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/Sanidhya-Vashishth-2003/SwiftDesk">
-        <img src="./assets/previews/swiftdesk.webp?v=20261213-2" alt="SwiftDesk — E2EE Remote Desktop" width="100%" /><br />
-        <strong>SwiftDesk</strong>
-      </a><br />
-      <sub>Encrypted remote desktop · Windows &amp; Android · E2EE</sub>
+        <img src="./assets/game-hud/card-swiftdesk.webp?v=20261213-11" alt="SwiftDesk — Encrypted remote desktop for Windows and Android" width="100%" />
+      </a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/Sanidhya-Vashishth-2003/myntra-order-processing-extension">
-        <img src="./assets/previews/myntra-extension.webp?v=20261213-2" alt="Myntra Order Processing Extension" width="100%" /><br />
-        <strong>Myntra Order Processing</strong>
-      </a><br />
-      <sub>Chrome Extension · Manifest V3 Automation</sub>
+        <img src="./assets/game-hud/card-myntra.webp?v=20261213-11" alt="Myntra Order Processing — Chrome Manifest V3 Automation" width="100%" />
+      </a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/Sanidhya-Vashishth-2003/thermal-batch-label-printer">
-        <img src="./assets/previews/thermal-batch-label-printer.webp?v=20261213-2" alt="PrintOS Thermal Batch Label Printer" width="100%" /><br />
-        <strong>PrintOS Thermal</strong>
-      </a><br />
-      <sub>Desktop batch printing · TSPL / BTW / Windows GDI</sub>
+        <img src="./assets/game-hud/card-thermal.webp?v=20261213-11" alt="PrintOS Thermal — Desktop TSPL and BTW Batch Printing" width="100%" />
+      </a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/Sanidhya-Vashishth-2003/amazon-clothing-mapping">
-        <img src="./assets/previews/amazon-clothing-mapping.webp?v=20261213-2" alt="Amazon Clothing Mapping" width="100%" /><br />
-        <strong>Amazon Clothing Mapping</strong>
-      </a><br />
-      <sub>FastAPI · Automated catalogue &amp; price monitoring</sub>
+        <img src="./assets/game-hud/card-amazon.webp?v=20261213-11" alt="Amazon Clothing Mapping — FastAPI Catalogue Monitor" width="100%" />
+      </a>
     </td>
   </tr>
 </table>
+</div>
 
----
-
-## Interactive Engineering Lab
-
-Four browser-based HTML5 Canvas experiments paired with an interactive repository explorer.
+<p>
+<img src="./assets/game-hud/sec-lab.svg?v=20261213-11" alt="Interactive Engineering Lab — Four Browser-Based Experiments" width="100%" />
+</p>
 
 <div align="center">
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="25%" align="center" valign="top">
       <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=patrol">
-        <img src="./assets/game-hud/06-game-patrol.svg?v=20261213-10" alt="Project Navigator" width="100%" /><br />
-        <strong>01 · Project Navigator</strong>
+        <img src="./assets/game-hud/lab-patrol.webp?v=20261213-11" alt="Project Navigator — 2D repository explorer" width="100%" />
       </a>
     </td>
-    <td width="50%" align="center">
+    <td width="25%" align="center" valign="top">
       <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=breaker">
-        <img src="./assets/game-hud/06-game-breaker.svg?v=20261213-10" alt="Brick Breaker" width="100%" /><br />
-        <strong>02 · Brick Breaker</strong>
+        <img src="./assets/game-hud/lab-breaker.webp?v=20261213-11" alt="Brick Breaker — Physics arcade" width="100%" />
       </a>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
+    <td width="25%" align="center" valign="top">
       <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=runner">
-        <img src="./assets/game-hud/06-game-skyline.svg?v=20261213-10" alt="Skyline Runner" width="100%" /><br />
-        <strong>03 · Skyline Runner</strong>
+        <img src="./assets/game-hud/lab-runner.webp?v=20261213-11" alt="Skyline Runner — Rooftop parkour demo" width="100%" />
       </a>
     </td>
-    <td width="50%" align="center">
+    <td width="25%" align="center" valign="top">
       <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?mode=drift">
-        <img src="./assets/game-hud/06-game-drift.svg?v=20261213-10" alt="Highway Express" width="100%" /><br />
-        <strong>04 · Highway Express</strong>
+        <img src="./assets/game-hud/lab-drift.webp?v=20261213-11" alt="Highway Express — 4-lane traffic dodger" width="100%" />
       </a>
     </td>
   </tr>
 </table>
 <p>
   <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/?hub=1">
-    <strong>Launch the Interactive Workspace ↗</strong>
+    <img src="./assets/game-hud/cta-workspace.webp?v=20261213-11" alt="Launch the Interactive Workspace" width="380" />
   </a>
 </p>
 </div>
 
----
-
-## Engineering Toolkit
+<p>
+<img src="./assets/game-hud/sec-toolkit.svg?v=20261213-11" alt="Engineering Toolkit — Systems Architecture and Capabilities" width="100%" />
+</p>
 
 <div align="center">
-<img src="./assets/game-hud/02-telemetry-radar.svg?v=20261213-10" alt="SwiftDesk Architecture Telemetry" width="49%" />
-<img src="./assets/game-hud/03-skill-tree.svg?v=20261213-10" alt="Technical Stack and Capabilities" width="49%" />
+<img src="./assets/game-hud/02-architecture-swiftdesk.webp?v=20261213-11" alt="Systems Architecture — SwiftDesk" width="49%" />
+<img src="./assets/game-hud/03-tech-toolkit.webp?v=20261213-11" alt="Technical Stack and Capabilities" width="49%" />
 </div>
 
----
+<p>
+<img src="./assets/game-hud/sec-repos.svg?v=20261213-11" alt="Additional Repositories — Other Engineering Work and Learning" width="100%" />
+</p>
 
-<p align="center">
+<div align="center">
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/Sanidhya-Vashishth-2003/JAVA_Programs">
+        <img src="./assets/game-hud/repo-java.webp?v=20261213-11" alt="JAVA_Programs — Java" width="100%" />
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/Sanidhya-Vashishth-2003/Python-Programming">
+        <img src="./assets/game-hud/repo-python.webp?v=20261213-11" alt="Python-Programming — Python" width="100%" />
+      </a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/Sanidhya-Vashishth-2003/C-Programming-">
+        <img src="./assets/game-hud/repo-cpp.webp?v=20261213-11" alt="C-Programming- — C and C++" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
+<p>
   <sub>
-    Additional repositories:
+    Also explore:
     <a href="https://github.com/Sanidhya-Vashishth-2003/frontend">Frontend</a> ·
     <a href="https://github.com/Sanidhya-Vashishth-2003/backend">Backend</a> ·
-    <a href="https://github.com/Sanidhya-Vashishth-2003/JAVA_Programs">Java</a> ·
-    <a href="https://github.com/Sanidhya-Vashishth-2003/Python-Programming">Python</a> ·
-    <a href="https://github.com/Sanidhya-Vashishth-2003/C-Programming-">C / C++</a>
+    <a href="https://sanidhya-vashishth-2003.github.io/Sanidhya-Vashishth-2003/">Interactive Web Portfolio ↗</a>
   </sub>
 </p>
+</div>
