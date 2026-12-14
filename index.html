@@ -4,66 +4,335 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" href="data:," />
-  <title>Sanidhya Vashishth — Interactive Project Showcase</title>
+  <title>Sanidhya Vashishth — Systems Engineering &amp; Interactive Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Core surfaces */
-      --bg-canvas: #111512;
-      --bg-surface: #191F1B;
-      --bg-elevated: #222A24;
-      --bg-hover: #2B342D;
+      /* Surfaces */
+      --bg-canvas: #090D12;
+      --bg-surface: #0F141C;
+      --bg-elevated: #151C26;
+      --bg-hover: #1B2431;
 
       /* Typography */
-      --ink-primary: #F1F0E9;
-      --ink-secondary: #C0C5BD;
-      --ink-muted: #89938A;
-      --ink-on-fill: #151A13;
+      --ink-primary: #F1F5F9;
+      --ink-secondary: #B6C2D2;
+      --ink-muted: #7B8A9E;
+      --ink-on-fill: #F8FAFC;
 
-      /* Brand accent */
-      --accent: #B8C58A;
-      --accent-bright: #D0DCA5;
-      --accent-dark: #3B472B;
+      /* Glacier Blue & Sunrise Amber Accents */
+      --accent: #3D73A3;
+      --accent-hover: #4A84B8;
+      --accent-bright: #6EA8DC;
+      --accent-dark: #162B40;
 
-      /* Semantic colours */
-      --coral: #C77E71;
-      --coral-text: #E5A095;
-
-      --mint: #9DB78A;
-      --mint-text: #BED4A8;
+      --amber: #D89451;
+      --amber-text: #E8AD6E;
+      --mint: #4CA884;
+      --mint-text: #72C8A5;
+      --coral: #D16C6C;
+      --coral-text: #EB9191;
 
       /* Borders */
-      --border-hairline: #2A342D;
-      --border-control: #3B473D;
+      --border-hairline: #1D2633;
+      --border-control: #2A3647;
 
-      /* Typography system */
-      --sans: 'Manrope', -apple-system,
-              BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-      --mono: 'IBM Plex Mono', ui-monospace,
-              'SFMono-Regular', Consolas, monospace;
+      /* Fonts */
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
       /* Motion */
       --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --duration-fast: 140ms;
+      --duration-fast: 150ms;
       --duration-normal: 220ms;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
       background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--sans);
-      user-select: none; -webkit-tap-highlight-color: transparent;
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    html.in-workspace, html.in-workspace body {
+      height: 100dvh; overflow: hidden; user-select: none;
+    }
+    html.in-workspace .portfolio-view { display: none; }
+    html:not(.in-workspace) .shell { display: none; }
+
+    /* =========================================
+       PORTFOLIO LANDING VIEW (MIDNIGHT ALPINE)
+       ========================================= */
+    .portfolio-view { min-height: 100dvh; display: flex; flex-direction: column; }
+
+    /* Top Navbar */
+    .top-nav {
+      position: sticky; top: 0; z-index: 30; height: 64px;
+      background: rgba(9, 13, 18, 0.84); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .nav-inner {
+      max-width: 1340px; height: 100%; margin: 0 auto; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink-primary); white-space: nowrap;
+    }
+    .brand-mark { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-sep { color: var(--ink-muted); font-weight: 400; }
+    .brand-name { font-size: 14px; font-weight: 600; color: var(--ink-secondary); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-link {
+      font-size: 13.5px; font-weight: 500; color: var(--ink-muted); text-decoration: none;
+      padding: 6px 2px; border-bottom: 2px solid transparent;
+      transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--ink-primary); }
+    .nav-link.active { border-bottom-color: var(--accent-bright); }
+    .nav-github {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--bg-elevated); border: 1px solid var(--border-control);
+      color: var(--ink-primary); text-decoration: none; white-space: nowrap;
+      transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+    }
+    .nav-github:hover { background: var(--bg-hover); border-color: var(--accent-bright); }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #090D12;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(180deg, rgba(9, 13, 18, 0.25) 0%, rgba(9, 13, 18, 0.05) 45%, #090D12 100%),
+        linear-gradient(96deg, #090D12 0%, rgba(9, 13, 18, 0.94) 36%, rgba(9, 13, 18, 0.52) 64%, rgba(9, 13, 18, 0.14) 100%),
+        url('./assets/hero-alpine.webp');
+      background-size: cover;
+      background-position: right center;
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1340px; margin: 0 auto;
+      padding: 58px 28px 34px; display: flex; flex-direction: column; gap: 38px;
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;
+    }
+    .hero-copy { max-width: 650px; }
+    .hero-title {
+      margin: 0 0 10px; font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: var(--ink-primary);
+    }
+    .hero-subtitle {
+      margin: 0 0 18px; font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.2em; color: var(--ink-secondary); text-transform: uppercase;
+    }
+    .hero-lead {
+      margin: 0 0 26px; font-size: 15.5px; line-height: 1.65; color: var(--ink-secondary);
+      max-width: 560px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 11px 18px; border-radius: 8px; font-family: var(--sans);
+      font-size: 13.5px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, transform var(--duration-normal) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--accent); border: 1px solid rgba(110, 168, 220, 0.45);
+      color: var(--ink-on-fill);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-bright); transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(21, 28, 38, 0.85); border: 1px solid var(--border-control);
+      color: var(--ink-primary);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); border-color: var(--ink-muted); transform: translateY(-1px); }
+
+    .hero-telemetry {
+      display: grid; grid-template-columns: auto auto; gap: 6px 18px;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+      padding-top: 6px; text-transform: uppercase; flex-shrink: 0;
+    }
+    .ht-k { color: var(--ink-muted); }
+    .ht-v { color: var(--ink-primary); font-weight: 600; text-align: right; }
+
+    .pillar-strip {
+      display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center;
+      padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .pillar {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 13px; font-weight: 500; color: var(--ink-secondary);
+      text-decoration: none; cursor: pointer;
+    }
+    .pillar svg { width: 16px; height: 16px; color: var(--ink-muted); flex-shrink: 0; }
+    .pillar:hover { color: var(--ink-primary); }
+    .pillar:hover svg { color: var(--accent-bright); }
+
+    /* Main Content Bento */
+    .content-wrap {
+      max-width: 1340px; width: 100%; margin: 0 auto; padding: 38px 28px 64px;
+      display: flex; flex-direction: column; gap: 44px;
+    }
+    .bento-split {
+      display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 34px; align-items: start;
+    }
+    .section-eyebrow {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-text);
+      margin: 0 0 6px;
+    }
+    .section-eyebrow.blue { color: var(--accent-bright); }
+    .section-head-split {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 20px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .section-title {
+      margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-primary);
+    }
+    .section-lead {
+      margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-muted); max-width: 340px;
     }
 
+    /* Selected Work 2x2 Cards */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    }
+    .proj-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 14px; display: grid;
+      grid-template-columns: 44% minmax(0, 1fr); gap: 14px; align-items: stretch;
+      cursor: pointer; position: relative;
+      transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) ease;
+    }
+    .proj-card:hover {
+      background: var(--bg-elevated); border-color: var(--border-control);
+      transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .proj-thumb-wrap {
+      border-radius: 8px; overflow: hidden; border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas); align-self: center;
+    }
+    .proj-thumb {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+      transition: transform 260ms var(--ease-out);
+    }
+    .proj-card:hover .proj-thumb { transform: scale(1.02); }
+    .proj-info { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; }
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .proj-name {
+      margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+    .proj-ext {
+      color: var(--ink-muted); text-decoration: none; font-size: 14px; line-height: 1;
+      padding: 4px; border-radius: 5px; flex-shrink: 0;
+    }
+    .proj-ext:hover { color: var(--accent-bright); background: var(--bg-hover); }
+    .proj-desc {
+      margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-secondary);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .tag-pill {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+      padding: 3px 8px; border-radius: 5px;
+      background: var(--bg-elevated); border: 1px solid var(--border-hairline); color: var(--ink-secondary);
+    }
+
+    /* Interactive Lab Launcher Stack */
+    .lab-list { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
+    .lab-row {
+      width: 100%; text-align: left; font-family: var(--sans);
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 14px 16px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px; color: var(--ink-primary);
+      transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, transform var(--duration-normal) var(--ease-out);
+    }
+    .lab-row:hover {
+      background: var(--bg-elevated); border-color: var(--border-control);
+      transform: translateX(2px);
+    }
+    .lab-icon {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(61, 115, 163, 0.14); border: 1px solid rgba(110, 168, 220, 0.25);
+      color: var(--accent-bright);
+    }
+    .lab-row.amber .lab-icon {
+      background: rgba(216, 148, 81, 0.12); border-color: rgba(232, 173, 110, 0.25);
+      color: var(--amber-text);
+    }
+    .lab-text { flex: 1; min-width: 0; }
+    .lab-title { font-size: 14.5px; font-weight: 700; color: var(--ink-primary); margin-bottom: 2px; }
+    .lab-sub { font-size: 12.5px; color: var(--ink-muted); }
+    .lab-arrow { font-family: var(--mono); font-size: 15px; color: var(--ink-muted); flex-shrink: 0; transition: transform var(--duration-fast) ease, color var(--duration-fast) ease; }
+    .lab-row:hover .lab-arrow { color: var(--ink-primary); transform: translateX(3px); }
+
+    .lab-more-btn {
+      margin-top: 6px; width: 100%; justify-content: center;
+    }
+
+    /* Engineering Toolkit + About Grid */
+    .toolkit-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+    }
+    .panel-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline);
+    }
+    .panel-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink-primary); }
+    .panel-badge { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--amber-text); }
+    .panel-badge.blue { color: var(--accent-bright); }
+    .metrics-rows { display: flex; flex-direction: column; gap: 13px; }
+    .metric-row { display: flex; flex-direction: column; gap: 6px; }
+    .metric-labels { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-secondary); }
+    .metric-labels strong { font-family: var(--mono); font-size: 12.5px; color: var(--ink-primary); }
+    .metric-bar { height: 5px; border-radius: 99px; background: var(--bg-elevated); overflow: hidden; }
+    .metric-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--accent-bright); }
+    .metric-bar.amber > span { background: var(--amber-text); }
+    .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .stack-item {
+      background: var(--bg-canvas); border: 1px solid var(--border-hairline);
+      border-radius: 8px; padding: 12px;
+    }
+    .stack-lang { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent-bright); margin-bottom: 4px; }
+    .stack-item.amber .stack-lang { color: var(--amber-text); }
+    .stack-sub { font-size: 12px; color: var(--ink-muted); }
+
+    /* Footer / About */
+    .about-band {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 22px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .about-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .repo-pill {
+      font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: 6px;
+      background: var(--bg-canvas); border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary); text-decoration: none;
+      transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+    .repo-pill:hover { border-color: var(--accent-bright); color: var(--ink-primary); }
+
+    /* =========================================
+       INTERACTIVE CANVAS WORKSPACE VIEW
+       ========================================= */
     .shell {
       display: grid; grid-template-rows: 50px 42px 1fr; height: 100dvh; width: 100%; overflow: hidden;
     }
-
-    /* Row 1: Top Header Bar */
     header.hud-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 0 14px; background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline);
@@ -71,26 +340,41 @@
     }
     .hud-left, .hud-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .callsign {
-      font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+      font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
       color: var(--ink-primary); white-space: nowrap; display: flex; align-items: center; gap: 8px;
     }
-    .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+    .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-bright); flex-shrink: 0; }
     .rank-chip {
-      font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 3px 9px;
+      font-size: 11.5px; font-weight: 600; padding: 3px 9px;
       background: var(--bg-elevated); border: 1px solid var(--border-control); color: var(--accent-bright);
       border-radius: 6px; white-space: nowrap;
     }
     .xp-wrap { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
     .xp-track {
-      width: 92px; height: 6px; background: var(--bg-canvas); border: 1px solid var(--border-control);
+      width: 92px; height: 5px; background: var(--bg-hover); border: none;
       border-radius: 99px; overflow: hidden; flex-shrink: 0;
     }
-    .xp-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 99px; }
+    .xp-fill {
+      height: 100%; width: 100%; background: var(--accent-bright); border-radius: 99px;
+      transform: scaleX(0); transform-origin: left center; will-change: transform;
+    }
     .xp-val { font-variant-numeric: tabular-nums; color: var(--ink-secondary); font-weight: 600; white-space: nowrap; }
     .combo-chip {
       font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 3px 8px;
-      border-radius: 6px; background: rgba(157, 183, 138, 0.12); border: 1px solid rgba(157, 183, 138, 0.35);
-      color: var(--mint-text); white-space: nowrap;
+      border-radius: 6px; background: rgba(216, 148, 81, 0.12); border: 1px solid rgba(232, 173, 110, 0.35);
+      color: var(--amber-text); white-space: nowrap;
+    }
+
+    .hud-btn,
+    .mode-tab,
+    .filter-btn,
+    .qc-btn,
+    .act-btn {
+      transition:
+        color var(--duration-fast) ease,
+        background-color var(--duration-fast) ease,
+        border-color var(--duration-fast) ease,
+        transform var(--duration-normal) var(--ease-out);
     }
 
     .hud-btn {
@@ -100,10 +384,19 @@
       text-decoration: none; white-space: nowrap;
     }
     .hud-btn:hover { background: var(--bg-hover); border-color: var(--accent-bright); }
-    .hud-btn.active { border-color: var(--accent); color: var(--accent-bright); }
+    .hud-btn.active { border-color: var(--accent-bright); color: var(--accent-bright); }
+    .hud-btn-primary,
+    .act-primary,
+    .act-scan.ready {
+      background: var(--accent); border-color: var(--accent-bright); color: var(--ink-on-fill); box-shadow: none;
+    }
+    .hud-btn-primary:hover,
+    .act-primary:hover {
+      background: var(--accent-hover); border-color: var(--accent-bright); color: var(--ink-on-fill);
+    }
     .mobile-only { display: none; }
 
-    /* Row 2: Mode Navigation Bar */
+    /* Mode Bar */
     nav.mode-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 0 14px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline);
@@ -117,22 +410,23 @@
       background: transparent; color: var(--ink-muted); cursor: pointer; white-space: nowrap;
     }
     .mode-tab:hover { color: var(--ink-primary); background: var(--bg-surface); }
+    .mode-tab.active {
+      background: rgba(110, 168, 220, 0.12); border-color: rgba(110, 168, 220, 0.38); color: var(--accent-bright);
+    }
 
-    /* Row 3: Workspace Split */
+    /* Arena Split */
     .workspace {
       display: grid; grid-template-columns: 1fr 336px; height: 100%; min-height: 0; min-width: 0; overflow: hidden;
     }
-
     .arena-pane {
       position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
       background: var(--bg-canvas); overflow: hidden;
     }
     canvas#arenaCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
-
     .arena-hint {
       position: absolute; left: 14px; bottom: 12px; pointer-events: none;
-      background: rgba(25, 31, 27, 0.92); border: 1px solid var(--border-hairline);
-      padding: 6px 12px; border-radius: 6px; font-family: var(--sans); font-size: 11.5px; color: var(--ink-muted);
+      background: rgba(15, 20, 28, 0.92); border: 1px solid var(--border-hairline);
+      padding: 6px 12px; border-radius: 6px; font-size: 11.5px; color: var(--ink-muted);
       max-width: calc(100% - 28px);
     }
     .arena-hint strong { color: var(--ink-primary); font-weight: 600; }
@@ -142,9 +436,9 @@
       display: none; align-items: center; gap: 8px; padding: 8px 16px;
       background: var(--accent); color: var(--ink-on-fill); border: 1px solid var(--accent-bright);
       border-radius: 8px; font-family: var(--sans); font-size: 12.5px; font-weight: 600;
-      cursor: pointer; z-index: 12; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      cursor: pointer; z-index: 12; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
-    .scan-prompt:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
+    .scan-prompt:hover { background: var(--accent-hover); }
     .scan-prompt.visible { display: inline-flex; }
 
     .toast-feed {
@@ -153,10 +447,9 @@
       pointer-events: none; z-index: 15; width: 92%; max-width: 440px;
     }
     .toast-item {
-      background: rgba(25, 31, 27, 0.96); border: 1px solid var(--border-control);
+      background: rgba(15, 20, 28, 0.96); border: 1px solid var(--border-control);
       color: var(--ink-primary); padding: 7px 14px; border-radius: 8px;
-      font-family: var(--sans); font-size: 12px; font-weight: 600; text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      font-size: 12px; font-weight: 600; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
     .toast-item.mint { border-color: var(--mint); color: var(--mint-text); }
     .toast-item.coral { border-color: var(--coral); color: var(--coral-text); }
@@ -166,18 +459,14 @@
       display: flex; flex-direction: column; min-height: 0; min-width: 0;
       background: var(--bg-surface); border-left: 1px solid var(--border-hairline);
     }
-    .inspector-head {
-      padding: 12px 14px; border-bottom: 1px solid var(--border-hairline);
-      display: flex; flex-direction: column; gap: 10px;
-    }
+    .inspector-head { padding: 12px 14px; border-bottom: 1px solid var(--border-hairline); display: flex; flex-direction: column; gap: 10px; }
     .minimap-wrap {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 8px 10px;
     }
-    canvas#minimapCanvas { width: 128px; height: 80px; display: block; border-radius: 4px; border: 1px solid var(--border-hairline); background: #0E120F; flex-shrink: 0; }
+    canvas#minimapCanvas { width: 128px; height: 80px; display: block; border-radius: 4px; border: 1px solid var(--border-hairline); background: #070A0F; flex-shrink: 0; }
     .mini-stats { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 10.8px; min-width: 0; flex: 1; }
     .mini-stats span { color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .defense-tools { display: none; }
 
     .filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -186,47 +475,57 @@
       background: var(--bg-elevated); border: 1px solid var(--border-hairline); color: var(--ink-muted);
       border-radius: 6px; cursor: pointer;
     }
-    .filter-btn[aria-pressed="true"] { background: var(--accent-dark); border-color: var(--accent); color: var(--ink-primary); }
+    .filter-btn[aria-pressed="true"] { background: var(--accent-dark); border-color: var(--accent-bright); color: var(--ink-primary); }
 
     .quest-list {
       flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 14px;
       display: flex; flex-direction: column; gap: 10px;
     }
     .quest-card {
-      display: flex; flex-direction: column; gap: 6px;
-      transition: transform var(--duration-normal) var(--ease-out), border-color var(--duration-fast) ease, box-shadow var(--duration-normal) ease, background-color var(--duration-fast) ease;
+      background: var(--bg-elevated); border: 1px solid var(--border-hairline);
+      border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .quest-card.boss { border-color: rgba(110, 168, 220, 0.45); }
+    .quest-card.cleared { border-color: rgba(76, 168, 132, 0.40); }
+    .quest-card:hover {
+      background: var(--bg-hover); border-color: var(--accent-bright);
+      transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
     .qc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; }
     .qc-badge { padding: 2px 7px; border-radius: 5px; font-family: var(--sans); font-size: 10.5px; font-weight: 600; }
-    .qc-badge.pending { background: var(--bg-elevated); color: var(--ink-muted); border: 1px solid var(--border-control); }
-    .qc-badge.cleared { background: rgba(157, 183, 138, 0.14); color: var(--mint-text); border: 1px solid rgba(157, 183, 138, 0.35); }
-    .qc-title { font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--ink-primary); overflow-wrap: anywhere; }
+    .qc-badge.boss { background: rgba(110, 168, 220, 0.14); color: var(--accent-bright); }
+    .qc-badge.pending { background: var(--bg-surface); color: var(--ink-muted); border: 1px solid var(--border-control); }
+    .qc-badge.cleared { background: rgba(76, 168, 132, 0.14); color: var(--mint-text); border: 1px solid rgba(76, 168, 132, 0.35); }
+    .qc-title { font-size: 13.5px; font-weight: 700; color: var(--ink-primary); overflow-wrap: anywhere; }
     .qc-desc { font-size: 12px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
+    .qc-thumb-wrap,
+    .modal-preview-wrap { border-radius: 9px; }
     .qc-thumb-wrap {
-      position: relative; overflow: hidden;
-      border: 1px solid var(--border-hairline); margin: 2px 0 4px; background: var(--bg-canvas);
+      position: relative; overflow: hidden; border: 1px solid var(--border-hairline);
+      margin: 2px 0 4px; background: var(--bg-canvas);
       transition: border-color var(--duration-fast) ease;
     }
-    .quest-card:hover .qc-thumb-wrap { border-color: rgba(184, 197, 138, 0.45); }
+    .quest-card:hover .qc-thumb-wrap { border-color: rgba(110, 168, 220, 0.45); }
+    .qc-thumb-wrap::after,
+    .modal-preview-wrap::after { content: none !important; display: none !important; animation: none !important; }
     .qc-thumb {
       width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+      transition: transform 260ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .quest-card:hover .qc-thumb { transform: scale(1.015); }
     }
     .modal-preview-wrap {
-      position: relative; overflow: hidden;
-      border: 1px solid var(--border-control); background: var(--bg-canvas); display: none;
+      position: relative; overflow: hidden; border: 1px solid var(--border-control);
+      background: var(--bg-canvas); display: none;
     }
-    .modal-preview {
-      width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
-    }
+    .modal-preview { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
     .modal-live-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(157, 183, 138, 0.12); border: 1px solid rgba(190, 212, 168, 0.40);
-      font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--mint-text);
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(110, 168, 220, 0.12); border: 1px solid rgba(110, 168, 220, 0.35);
+      font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent-bright);
     }
-    .modal-live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
-    }
+    .modal-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation: none; }
     .qc-actions { display: flex; gap: 6px; margin-top: 2px; }
     .qc-btn {
       font-family: var(--sans); font-size: 11px; font-weight: 600; padding: 5px 9px;
@@ -234,10 +533,9 @@
       color: var(--ink-primary); cursor: pointer; text-decoration: none;
     }
     .qc-btn:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
-
     .empty-state {
       border: 1px dashed var(--border-control); padding: 20px 14px; text-align: center;
-      border-radius: 8px; font-family: var(--sans); font-size: 12px; color: var(--ink-muted);
+      border-radius: 8px; font-size: 12px; color: var(--ink-muted);
       display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
 
@@ -256,7 +554,6 @@
     .dpad-btn.active, .dpad-btn:active { background: var(--accent); color: var(--ink-on-fill); border-color: var(--accent-bright); }
     .dpad-up { grid-column: 2; grid-row: 1; } .dpad-left { grid-column: 1; grid-row: 2; }
     .dpad-down { grid-column: 2; grid-row: 2; } .dpad-right { grid-column: 3; grid-row: 2; }
-
     .touch-actions { display: flex; flex-direction: column; gap: 6px; flex: 1; max-width: 170px; }
     .act-btn {
       width: 100%; min-height: 42px; border-radius: 8px; border: 1px solid var(--border-control);
@@ -264,23 +561,22 @@
       background: var(--bg-elevated); color: var(--ink-primary); touch-action: none;
     }
     .act-btn.active, .act-btn:active { opacity: 0.9; }
-    .act-primary { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
-    .act-mint { background: var(--mint); border-color: var(--mint-text); color: var(--ink-on-fill); }
+    .act-mint { background: var(--amber); border-color: var(--amber-text); color: #090D12; }
     .act-scan { background: var(--bg-elevated); color: var(--ink-muted); }
 
     /* Modals */
     dialog.hud-modal {
       margin: auto; padding: 0; width: min(740px, calc(100vw - 24px));
       background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-control);
-      border-radius: 12px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78); overflow: hidden;
+      border-radius: 12px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8); overflow: hidden;
     }
-    dialog.hud-modal::backdrop { background: rgba(10, 14, 11, 0.80); backdrop-filter: blur(4px); }
+    dialog.hud-modal::backdrop { background: rgba(5, 8, 12, 0.82); backdrop-filter: blur(4px); }
     .modal-head {
       padding: 13px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-hairline);
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .modal-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 86dvh; overflow-y: auto; }
-    .modal-title { font-family: var(--sans); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
+    .modal-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
     .modal-desc { font-size: 14px; line-height: 1.55; color: var(--ink-secondary); margin: 0; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
@@ -291,15 +587,14 @@
       padding: 12px 16px; border-top: 1px solid var(--border-hairline); background: var(--bg-canvas);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-
     .arcade-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .hub-card {
       background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 10px;
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-      transition: border-color 140ms ease, background-color 140ms ease;
+      transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
     }
     .hub-card:hover { border-color: var(--border-control); background: var(--bg-hover); }
-    .hub-card.active { border-color: var(--accent); }
+    .hub-card.active { border-color: var(--accent-bright); }
     .hub-art {
       width: 100%; height: 54px; border-radius: 6px; border: 1px solid var(--border-hairline);
       background: var(--bg-canvas); overflow: hidden; display: block;
@@ -307,15 +602,45 @@
     .hub-art svg { width: 100%; height: 100%; display: block; }
     .hub-top { display: flex; justify-content: space-between; gap: 6px; font-family: var(--mono); font-size: 11px; }
     .hub-num { color: var(--accent-bright); font-weight: 600; }
-    .hub-best { color: var(--mint-text); font-weight: 600; }
-    .hub-title { font-family: var(--sans); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin: 0; color: var(--ink-primary); }
+    .hub-best { color: var(--amber-text); font-weight: 600; }
+    .hub-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin: 0; color: var(--ink-primary); }
     .hub-desc { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.45; margin: 0; }
     .hub-label-mob { display: none; }
-
     .canvas-fallback { display: none; padding: 20px; overflow-y: auto; height: 100%; }
     .canvas-fallback.active { display: block; }
 
+    /* Focus Accessibility */
+    .hud-btn:focus-visible,
+    .mode-tab:focus-visible,
+    .qc-btn:focus-visible,
+    .filter-btn:focus-visible,
+    .act-btn:focus-visible,
+    .dpad-btn:focus-visible,
+    .scan-prompt:focus-visible,
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .nav-link:focus-visible,
+    .nav-github:focus-visible,
+    .lab-row:focus-visible,
+    .proj-card:focus-visible,
+    .proj-ext:focus-visible,
+    .repo-pill:focus-visible,
+    .pillar:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .bento-split { grid-template-columns: 1fr; }
+      .toolkit-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-top { flex-direction: column; gap: 20px; }
+      .hero-telemetry { grid-template-columns: repeat(3, auto); gap: 8px 20px; }
+      .ht-v { text-align: left; }
+
       .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
       .desktop-only { display: none !important; }
       .mobile-only { display: inline-flex; gap: 4px; align-items: center; }
@@ -328,7 +653,14 @@
       }
       aside.inspector.open { transform: translateY(0); }
     }
+    @media (max-width: 720px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 600px) {
+      .nav-inner, .hero-inner, .content-wrap { padding-left: 16px; padding-right: 16px; }
+      .brand-sep, .brand-name { display: none; }
+      .proj-card { grid-template-columns: 1fr; }
       .arcade-grid { grid-template-columns: 1fr; }
       header.hud-bar { padding: 0 10px; gap: 6px; }
       .hud-left, .hud-right { gap: 5px; }
@@ -345,133 +677,12 @@
     @media (max-width: 480px) {
       .rank-chip { display: none; }
       .hud-btn { padding: 5px 7px; font-size: 11px; }
-    }
-    /* --------------------------------
-       Refined interface components
-    --------------------------------- */
-
-    .hud-btn,
-    .mode-tab,
-    .filter-btn,
-    .qc-btn,
-    .act-btn {
-      transition:
-        color var(--duration-fast) ease,
-        background-color var(--duration-fast) ease,
-        border-color var(--duration-fast) ease,
-        transform var(--duration-normal) var(--ease-out);
-    }
-
-    .hud-btn-primary,
-    .act-primary,
-    .act-scan.ready {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--ink-on-fill);
-      box-shadow: none;
-    }
-
-    .hud-btn-primary:hover,
-    .act-primary:hover {
-      background: var(--accent-bright);
-      border-color: var(--accent-bright);
-      color: var(--ink-on-fill);
-    }
-
-    .mode-tab.active {
-      background: rgba(184, 197, 138, 0.10);
-      border-color: rgba(184, 197, 138, 0.35);
-      color: var(--accent-bright);
-    }
-
-    .quest-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-left: none;
-      border-radius: 10px;
-      padding: 13px;
-    }
-
-    .quest-card.boss {
-      border-color: rgba(184, 197, 138, 0.55);
-    }
-
-    .quest-card.cleared {
-      border-color: rgba(157, 183, 138, 0.40);
-    }
-
-    .quest-card:hover {
-      background: var(--bg-hover);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    }
-
-    .qc-badge.boss {
-      background: rgba(184, 197, 138, 0.12);
-      color: var(--accent-bright);
-    }
-
-    .qc-thumb-wrap,
-    .modal-preview-wrap {
-      border-radius: 9px;
-    }
-
-    /* No continuous decorative scanning effects */
-    .qc-thumb-wrap::after,
-    .modal-preview-wrap::after {
-      content: none !important;
-      display: none !important;
-      animation: none !important;
-    }
-
-    /* A small, purposeful image interaction */
-    .qc-thumb {
-      transition: transform 260ms var(--ease-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .quest-card:hover .qc-thumb {
-        transform: scale(1.015);
-      }
-    }
-
-    /* More refined progress indicator */
-    .xp-track {
-      height: 5px;
-      border: none;
-      background: var(--bg-hover);
-    }
-
-    .xp-fill {
-      width: 100%;
-      transform: scaleX(0);
-      transform-origin: left center;
-      will-change: transform;
-    }
-
-    /* Remove unnecessary status blinking */
-    .modal-live-dot {
-      animation: none;
-    }
-
-    /* Consistent keyboard accessibility */
-    .hud-btn:focus-visible,
-    .mode-tab:focus-visible,
-    .qc-btn:focus-visible,
-    .filter-btn:focus-visible,
-    .act-btn:focus-visible,
-    .dpad-btn:focus-visible,
-    .scan-prompt:focus-visible {
-      outline: 2px solid var(--accent-bright);
-      outline-offset: 3px;
+      .hero-telemetry { grid-template-columns: auto auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
-
-    /* Manual motion toggle */
     .motion-off *,
     .motion-off *::before,
     .motion-off *::after {
@@ -482,9 +693,226 @@
   </style>
 </head>
 <body>
-  <div class="shell">
+
+  <!-- =====================================
+       EDITORIAL ALPINE PORTFOLIO LANDING
+       ===================================== -->
+  <div id="portfolioView" class="portfolio-view">
+    <header class="top-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#hero">
+          <span class="brand-mark">SV</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-name">Sanidhya Vashishth</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary sections">
+          <a class="nav-link active" href="#hero">Home</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#lab">Lab</a>
+          <a class="nav-link" href="#toolkit">Toolkit</a>
+          <a class="nav-link" href="#about">About</a>
+        </nav>
+        <a class="nav-github" href="https://github.com/Sanidhya-Vashishth-2003" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+          <span>View on GitHub ↗</span>
+        </a>
+      </div>
+    </header>
+
+    <section id="hero" class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <h1 class="hero-title">Sanidhya Vashishth</h1>
+            <p class="hero-subtitle">Systems Engineering &nbsp;/&nbsp; Full-Stack Development</p>
+            <p class="hero-lead">
+              I build reliable low-latency systems, developer tools, and full-stack applications focused on speed, clean architecture, and practical real-world execution.
+            </p>
+            <div class="hero-ctas">
+              <button id="enterWorkspaceHero" class="btn-primary" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Explore Interactive Workspace →</span>
+              </button>
+              <a class="btn-secondary" href="https://github.com/Sanidhya-Vashishth-2003?tab=repositories" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+                <span>GitHub Repositories →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-telemetry" aria-label="Profile quick stats">
+            <span class="ht-k">REPOS</span><span class="ht-v">13 PUBLIC</span>
+            <span class="ht-k">PLATFORMS</span><span class="ht-v">WIN · ANDROID · WEB</span>
+            <span class="ht-k">FOCUS</span><span class="ht-v">SYSTEMS · TOOLS · E2EE</span>
+          </div>
+        </div>
+
+        <div class="pillar-strip">
+          <a class="pillar" href="#projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Systems Development</span>
+          </a>
+          <a class="pillar" href="#toolkit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Full-Stack Applications</span>
+          </a>
+          <a class="pillar" href="#projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Automation &amp; Tooling</span>
+          </a>
+          <a class="pillar" href="#lab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+            <span>Interactive Experiments</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main class="content-wrap">
+      <!-- Two-Column Bento: Projects + Interactive Lab -->
+      <div class="bento-split">
+        <section id="projects" aria-labelledby="projectsHeading">
+          <div class="section-head-split">
+            <div>
+              <p class="section-eyebrow">Projects</p>
+              <h2 id="projectsHeading" class="section-title">Selected Engineering Work</h2>
+            </div>
+            <p class="section-lead">Real-world applications, desktop utilities, and encrypted networking built for daily operational throughput.</p>
+          </div>
+          <div id="featuredProjectsGrid" class="projects-grid"></div>
+        </section>
+
+        <section id="lab" aria-labelledby="labHeading">
+          <p class="section-eyebrow">Interactive Lab</p>
+          <h2 id="labHeading" class="section-title">Interactive Engineering Lab</h2>
+          <p class="section-lead" style="margin-top:6px;">Four browser-based HTML5 Canvas experiments paired with live repository telemetry.</p>
+
+          <div class="lab-list">
+            <button class="lab-row" data-launch-mode="patrol" type="button">
+              <div class="lab-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              </div>
+              <div class="lab-text">
+                <div class="lab-title">01 · Project Navigator</div>
+                <div class="lab-sub">Interactive 2D project map</div>
+              </div>
+              <span class="lab-arrow">→</span>
+            </button>
+
+            <button class="lab-row amber" data-launch-mode="breaker" type="button">
+              <div class="lab-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="4" rx="1"/><rect x="14" y="4" width="7" height="4" rx="1"/><rect x="6" y="10" width="12" height="4" rx="1"/><line x1="6" y1="20" x2="18" y2="20"/></svg>
+              </div>
+              <div class="lab-text">
+                <div class="lab-title">02 · Brick Breaker</div>
+                <div class="lab-sub">Physics-based paddle arcade</div>
+              </div>
+              <span class="lab-arrow">→</span>
+            </button>
+
+            <button class="lab-row" data-launch-mode="runner" type="button">
+              <div class="lab-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div class="lab-text">
+                <div class="lab-title">03 · Skyline Runner</div>
+                <div class="lab-sub">Parallax runner with dynamic obstacles</div>
+              </div>
+              <span class="lab-arrow">→</span>
+            </button>
+
+            <button class="lab-row amber" data-launch-mode="drift" type="button">
+              <div class="lab-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+              </div>
+              <div class="lab-text">
+                <div class="lab-title">04 · Highway Express</div>
+                <div class="lab-sub">Four-lane traffic dodger with scaling speed</div>
+              </div>
+              <span class="lab-arrow">→</span>
+            </button>
+
+            <button id="openLabDirectoryBtn" class="btn-secondary lab-more-btn" type="button">Open All 8 Repository Cards →</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Engineering Toolkit -->
+      <section id="toolkit" aria-labelledby="toolkitHeading">
+        <div class="section-head-split">
+          <div>
+            <p class="section-eyebrow blue">Toolkit</p>
+            <h2 id="toolkitHeading" class="section-title">Engineering Toolkit &amp; Architecture</h2>
+          </div>
+          <p class="section-lead">Core languages, real-time transport primitives, and cross-platform UI engineering.</p>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 class="panel-title">Systems Architecture · SwiftDesk</h3>
+              <span class="panel-badge">ACTIVE BUILD</span>
+            </div>
+            <div class="metrics-rows">
+              <div class="metric-row">
+                <div class="metric-labels"><span>DXGI &amp; MediaCodec Frame Pacing</span><strong>&lt;= 60 FPS</strong></div>
+                <div class="metric-bar"><span style="width:90%;"></span></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-labels"><span>End-to-End Transport Security</span><strong>X25519 + AES-256</strong></div>
+                <div class="metric-bar amber"><span style="width:100%;"></span></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-labels"><span>Peer Discovery &amp; Session Continuity</span><strong>4-Tier Relay · 35s Buffer</strong></div>
+                <div class="metric-bar"><span style="width:86%;"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 class="panel-title">Technical Stack &amp; Capabilities</h3>
+              <span class="panel-badge blue">FULL-STACK</span>
+            </div>
+            <div class="stack-grid">
+              <div class="stack-item"><div class="stack-lang">C / C++</div><div class="stack-sub">Memory &amp; DSA</div></div>
+              <div class="stack-item amber"><div class="stack-lang">Java &amp; OOP</div><div class="stack-sub">Design Patterns</div></div>
+              <div class="stack-item"><div class="stack-lang">React &amp; Web</div><div class="stack-sub">TypeScript &amp; UI</div></div>
+              <div class="stack-item amber"><div class="stack-lang">Python</div><div class="stack-sub">FastAPI &amp; Async</div></div>
+              <div class="stack-item"><div class="stack-lang">Android</div><div class="stack-sub">Kotlin &amp; Compose</div></div>
+              <div class="stack-item amber"><div class="stack-lang">Node.js</div><div class="stack-sub">REST APIs &amp; Sockets</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About & Additional Archives -->
+      <section id="about" class="about-band" aria-label="About and additional repositories">
+        <div>
+          <p class="section-eyebrow" style="margin-bottom:4px;">About</p>
+          <div style="font-size:14.5px;color:var(--ink-secondary);line-height:1.55;">
+            B.Tech CS at RD Engineering College, India · Exploring systems software, desktop tooling, and real-time networking.
+          </div>
+        </div>
+        <div class="about-links">
+          <a class="repo-pill" href="https://github.com/Sanidhya-Vashishth-2003/frontend" target="_blank" rel="noopener noreferrer">Frontend ↗</a>
+          <a class="repo-pill" href="https://github.com/Sanidhya-Vashishth-2003/backend" target="_blank" rel="noopener noreferrer">Backend ↗</a>
+          <a class="repo-pill" href="https://github.com/Sanidhya-Vashishth-2003/JAVA_Programs" target="_blank" rel="noopener noreferrer">JAVA_Programs ↗</a>
+          <a class="repo-pill" href="https://github.com/Sanidhya-Vashishth-2003/Python-Programming" target="_blank" rel="noopener noreferrer">Python-Programming ↗</a>
+          <a class="repo-pill" href="https://github.com/Sanidhya-Vashishth-2003/C-Programming-" target="_blank" rel="noopener noreferrer">C-Programming- ↗</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================
+       INTERACTIVE CANVAS WORKSPACE SHELL
+       ===================================== -->
+  <div id="workspaceShell" class="shell">
     <header class="hud-bar">
       <div class="hud-left">
+        <button id="backToPortfolioBtn" class="hud-btn" type="button">← Home</button>
         <div class="callsign">
           <span class="dot-online" aria-hidden="true"></span>
           <span class="callsign-label">Sanidhya Vashishth</span>
@@ -528,7 +956,7 @@
       <aside id="inspectorPanel" class="inspector" aria-label="Session Overview and Repositories">
         <div class="inspector-head">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink-primary);">Session Overview</span>
+            <span style="font-size:12.5px;font-weight:700;color:var(--ink-primary);">Session Overview</span>
             <div style="display:flex;gap:8px;align-items:center;">
               <span id="clearedText" style="font-family:var(--mono);font-size:11px;color:var(--mint-text);font-weight:600;">0/8 Reviewed</span>
               <button id="closeInspector" class="hud-btn mobile-only" type="button">Close</button>
@@ -608,10 +1036,10 @@
       <h2 id="modalTitle" class="modal-title">SwiftDesk</h2>
       <p id="modalDesc" class="modal-desc"></p>
       <div id="modalChips" class="chips"></div>
-      <div id="modalExtra" style="font-family:var(--sans);font-size:13px;color:var(--ink-muted);"></div>
+      <div id="modalExtra" style="font-size:13px;color:var(--ink-muted);"></div>
     </div>
     <div class="modal-foot">
-      <button id="modalResume" class="hud-btn" type="button">Resume</button>
+      <button id="modalResume" class="hud-btn" type="button">Close Preview</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a id="modalSecondaryRepo" class="hud-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Backend Repo ↗</a>
         <a id="modalOpenRepo" class="hud-btn hud-btn-primary" href="#" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
@@ -622,7 +1050,7 @@
   <!-- Interactive Workspace Mode Switcher Modal -->
   <dialog id="arcadeModal" class="hud-modal" aria-labelledby="arcadeTitle">
     <div class="modal-head">
-      <span id="arcadeTitle" style="font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink-primary);">Interactive Workspace — Select Mode</span>
+      <span id="arcadeTitle" style="font-size:14px;font-weight:700;color:var(--ink-primary);">Interactive Workspace — Select Mode</span>
       <button id="arcadeCloseX" class="hud-btn" type="button">Close</button>
     </div>
     <div class="modal-body">

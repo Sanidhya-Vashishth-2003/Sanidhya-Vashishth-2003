@@ -11,6 +11,7 @@
 
   let activeMode = modes.patrol;
   let questFilter = "all";
+  let inWorkspace = false;
 
   // DOM References
   const canvas = document.getElementById("arenaCanvas");
@@ -97,10 +98,10 @@
   core.onRenderInspector = renderQuestList;
 
   const MODE_THUMBS = {
-    patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#222A24"/><line x1="140" y1="0" x2="140" y2="76" stroke="#222A24"/><circle cx="232" cy="38" r="18" fill="#222A24" stroke="#B8C58A" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#D0DCA5"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#B8C58A"/><circle cx="164" cy="38" r="9" fill="#C77E71" fill-opacity="0.9"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#9DB78A"/></svg>`,
-    breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#B8C58A"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#D0DCA5"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#D0DCA5"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#9DB78A"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#9DB78A"/><circle cx="116" cy="44" r="5" fill="#F1F0E9"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#9DB78A"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#D0DCA5"/></svg>`,
-    runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><circle cx="242" cy="24" r="14" fill="none" stroke="#B8C58A" stroke-opacity="0.35"/><rect x="18" y="20" width="24" height="42" fill="#191F1B"/><rect x="52" y="14" width="26" height="48" fill="#222A24"/><rect x="52" y="14" width="26" height="2" fill="#9DB78A"/><rect x="128" y="34" width="44" height="4" rx="2" fill="#9DB78A"/><line x1="0" y1="62" x2="280" y2="62" stroke="#B8C58A" stroke-width="2.5"/><path d="M 38 38 Q 48 32 56 26" fill="none" stroke="#D0DCA5" stroke-width="2.5" stroke-linecap="round"/><rect x="55" y="25" width="10" height="13" rx="2" fill="#D0DCA5"/><circle cx="60" cy="19" r="4" fill="#F1F0E9"/><rect x="112" y="42" width="5" height="20" fill="#C77E71"/><circle cx="198" cy="34" r="9" fill="#222A24" stroke="#C77E71" stroke-width="1.8" stroke-dasharray="3 2"/></svg>`,
-    drift: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="74" y="0" width="132" height="76" fill="#191F1B"/><rect x="70" y="0" width="4" height="76" fill="#B8C58A"/><rect x="206" y="0" width="4" height="76" fill="#B8C58A"/><line x1="118" y1="0" x2="118" y2="76" stroke="#2A342D" stroke-dasharray="10 8"/><line x1="162" y1="0" x2="162" y2="76" stroke="#2A342D" stroke-dasharray="10 8"/><polygon points="104,58 92,70 116,70" fill="#9DB78A" opacity="0.45"/><rect x="96" y="34" width="16" height="28" rx="4" fill="#D0DCA5"/><rect x="132" y="10" width="16" height="28" rx="4" fill="#C0C5BD"/><rect x="174" y="24" width="18" height="34" rx="3" fill="#5A665C"/></svg>`,
+    patrol: `<svg viewBox="0 0 280 76" aria-hidden="true"><line x1="0" y1="38" x2="280" y2="38" stroke="#151C26"/><line x1="140" y1="0" x2="140" y2="76" stroke="#151C26"/><circle cx="232" cy="38" r="18" fill="#151C26" stroke="#6EA8DC" stroke-width="2"/><polygon points="56,38 36,28 42,38 36,48" fill="#F1F5F9"/><rect x="78" y="36" width="26" height="4" rx="2" fill="#6EA8DC"/><circle cx="164" cy="38" r="9" fill="#D16C6C" fill-opacity="0.9"/><rect x="116" y="14" width="11" height="11" rx="2" transform="rotate(45 121 19)" fill="#E8AD6E"/></svg>`,
+    breaker: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="28" y="10" width="50" height="8" rx="2" fill="#3D73A3"/><rect x="84" y="10" width="50" height="8" rx="2" fill="#3D73A3"/><rect x="140" y="10" width="50" height="8" rx="2" fill="#3D73A3"/><rect x="196" y="10" width="50" height="8" rx="2" fill="#3D73A3"/><rect x="28" y="22" width="50" height="8" rx="2" fill="#6EA8DC"/><rect x="140" y="22" width="50" height="8" rx="2" fill="#6EA8DC"/><rect x="196" y="22" width="50" height="8" rx="2" fill="#D89451"/><rect x="84" y="22" width="50" height="8" rx="2" fill="#D89451"/><circle cx="116" cy="44" r="5" fill="#F1F5F9"/><rect x="172" y="38" width="38" height="11" rx="5.5" fill="#E8AD6E"/><rect x="92" y="61" width="76" height="7" rx="3.5" fill="#6EA8DC"/></svg>`,
+    runner: `<svg viewBox="0 0 280 76" aria-hidden="true"><circle cx="242" cy="24" r="14" fill="none" stroke="#E8AD6E" stroke-opacity="0.35"/><rect x="18" y="20" width="24" height="42" fill="#0F141C"/><rect x="52" y="14" width="26" height="48" fill="#151C26"/><rect x="52" y="14" width="26" height="2" fill="#E8AD6E"/><rect x="128" y="34" width="44" height="4" rx="2" fill="#E8AD6E"/><line x1="0" y1="62" x2="280" y2="62" stroke="#3D73A3" stroke-width="2.5"/><path d="M 38 38 Q 48 32 56 26" fill="none" stroke="#6EA8DC" stroke-width="2.5" stroke-linecap="round"/><rect x="55" y="25" width="10" height="13" rx="2" fill="#6EA8DC"/><circle cx="60" cy="19" r="4" fill="#F1F5F9"/><rect x="112" y="42" width="5" height="20" fill="#D16C6C"/><circle cx="198" cy="34" r="9" fill="#151C26" stroke="#D16C6C" stroke-width="1.8" stroke-dasharray="3 2"/></svg>`,
+    drift: `<svg viewBox="0 0 280 76" aria-hidden="true"><rect x="74" y="0" width="132" height="76" fill="#0F141C"/><rect x="70" y="0" width="4" height="76" fill="#3D73A3"/><rect x="206" y="0" width="4" height="76" fill="#3D73A3"/><line x1="118" y1="0" x2="118" y2="76" stroke="#1D2633" stroke-dasharray="10 8"/><line x1="162" y1="0" x2="162" y2="76" stroke="#1D2633" stroke-dasharray="10 8"/><polygon points="104,58 92,70 116,70" fill="#E8AD6E" opacity="0.45"/><rect x="96" y="34" width="16" height="28" rx="4" fill="#6EA8DC"/><rect x="132" y="10" width="16" height="28" rx="4" fill="#B6C2D2"/><rect x="174" y="24" width="18" height="34" rx="3" fill="#334155"/></svg>`,
   };
 
   function resolveInitialMode() {
@@ -113,8 +114,79 @@
     };
     const raw = (params.get("mode") || window.location.hash.replace("#", "")).trim().toLowerCase();
     const resolved = aliases[raw] || "";
-    const wantHub = params.get("hub") === "1" || !resolved;
-    return { modeId: resolved || "patrol", wantHub };
+    const wantHub = params.get("hub") === "1";
+    const wantWorkspace = Boolean(resolved) || wantHub || params.get("workspace") === "1";
+    return { modeId: resolved || "patrol", wantHub, wantWorkspace };
+  }
+
+  function renderFeaturedProjects() {
+    const grid = document.getElementById("featuredProjectsGrid");
+    if (!grid) return;
+    const featuredMeta = [
+      { id: "swiftdesk", title: "SwiftDesk", desc: "Encrypted remote desktop with low latency and cross-platform support.", tags: ["Windows", "Android", "E2EE"] },
+      { id: "myntra-extension", title: "Myntra Order Processing", desc: "Chrome extension to automate order workflows and streamline operations.", tags: ["Chrome MV3", "Automation"] },
+      { id: "thermal-printer", title: "PrintOS Thermal", desc: "Desktop batch label printing with native TSPL, GDI, and .btw templates.", tags: ["TSPL", "BTW", "Batch"] },
+      { id: "amazon-mapping", title: "Amazon Clothing Mapping", desc: "FastAPI service to monitor and map apparel catalogues across sizes (XS–XL).", tags: ["FastAPI", "Monitoring"] },
+    ];
+    grid.innerHTML = "";
+    featuredMeta.forEach((item) => {
+      const q = core.QUESTS.find((entry) => entry.id === item.id);
+      if (!q) return;
+      const card = document.createElement("div");
+      card.className = "proj-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Inspect ${item.title} details`);
+      card.innerHTML = `
+        <div class="proj-thumb-wrap">
+          <img class="proj-thumb" src="${q.preview}" alt="${item.title} preview" loading="lazy" />
+        </div>
+        <div class="proj-info">
+          <div>
+            <div class="proj-top">
+              <h3 class="proj-name">${item.title}</h3>
+              <a class="proj-ext" href="${q.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${item.title} repository on GitHub">↗</a>
+            </div>
+            <p class="proj-desc">${item.desc}</p>
+          </div>
+          <div class="proj-tags">${item.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("")}</div>
+        </div>
+      `;
+      const ext = card.querySelector(".proj-ext");
+      if (ext) ext.addEventListener("click", (e) => e.stopPropagation());
+      card.addEventListener("click", () => openPortalModal(q));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPortalModal(q);
+        }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function enterWorkspace(modeId, updateHistory = true) {
+    inWorkspace = true;
+    document.documentElement.classList.add("in-workspace");
+    window.scrollTo(0, 0);
+    switchMode(modeId || core.mode || "patrol", updateHistory);
+    resizeCanvas();
+  }
+
+  function exitWorkspace(updateHistory = true) {
+    inWorkspace = false;
+    closeModals();
+    inspectorPanel.classList.remove("open");
+    document.documentElement.classList.remove("in-workspace");
+    if (updateHistory) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("mode");
+        url.searchParams.delete("hub");
+        url.searchParams.delete("workspace");
+        window.history.replaceState(null, "", url.pathname + url.search);
+      } catch (_) {}
+    }
   }
 
   function syncUrlMode(modeId) {
@@ -372,6 +444,24 @@
     syncMotionPreference();
   });
 
+  const enterHeroBtn = document.getElementById("enterWorkspaceHero");
+  if (enterHeroBtn) enterHeroBtn.addEventListener("click", () => enterWorkspace("patrol", true));
+  const backBtn = document.getElementById("backToPortfolioBtn");
+  if (backBtn) backBtn.addEventListener("click", () => exitWorkspace(true));
+  const dirBtn = document.getElementById("openLabDirectoryBtn");
+  if (dirBtn) dirBtn.addEventListener("click", () => {
+    enterWorkspace("patrol", true);
+    if (window.innerWidth <= 960) inspectorPanel.classList.add("open");
+  });
+  document.querySelectorAll("[data-launch-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => enterWorkspace(btn.dataset.launchMode, true));
+  });
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      document.querySelectorAll(".nav-link").forEach((n) => n.classList.toggle("active", n === link));
+    });
+  });
+
   document.getElementById("mobileQuestToggle").addEventListener("click", () => inspectorPanel.classList.toggle("open"));
   document.getElementById("closeInspector").addEventListener("click", () => inspectorPanel.classList.remove("open"));
   scanPrompt.addEventListener("click", () => { if (activeMode.onActionB) activeMode.onActionB(); });
@@ -389,7 +479,7 @@
       inspectorPanel.classList.remove("open");
       return;
     }
-    if (core.modalOpen) return;
+    if (!inWorkspace || core.modalOpen) return;
     const k = e.key.toLowerCase();
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
     keys.add(k);
@@ -475,6 +565,11 @@
   function frame(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
+
+    if (!inWorkspace) {
+      requestAnimationFrame(frame);
+      return;
+    }
     resizeCanvas();
 
     if (!core.modalOpen) {
@@ -512,7 +607,7 @@
     const ch = canvas.clientHeight;
     ctx.save();
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = "#111512";
+    ctx.fillStyle = "#090D12";
     ctx.fillRect(0, 0, cw, ch);
     if (core.shake > 0.2) {
       ctx.translate((Math.random() - 0.5) * core.shake, (Math.random() - 0.5) * core.shake);
@@ -521,7 +616,7 @@
     ctx.restore();
 
     if (miniCtx && activeMode.drawMinimap) {
-      miniCtx.fillStyle = "#0E120F";
+      miniCtx.fillStyle = "#070A0F";
       miniCtx.fillRect(0, 0, 128, 80);
       activeMode.drawMinimap(miniCtx);
     }
@@ -530,11 +625,14 @@
   }
 
   const initRoute = resolveInitialMode();
+  renderFeaturedProjects();
   renderQuestList();
   syncTopHud(false);
-  switchMode(initRoute.modeId, false);
-  if (initRoute.wantHub) {
-    openArcadeHub();
+  if (initRoute.wantWorkspace) {
+    enterWorkspace(initRoute.modeId, false);
+    if (initRoute.wantHub) openArcadeHub();
+  } else {
+    switchMode(initRoute.modeId, false);
   }
   requestAnimationFrame(frame);
 })();

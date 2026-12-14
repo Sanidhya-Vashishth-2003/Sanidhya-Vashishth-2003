@@ -233,7 +233,7 @@
       floatText(x, y, text, color) {
         if (core.reducedMotion) return;
         if (core.floaters.length > 30) core.floaters.shift();
-        core.floaters.push({ x, y, text, color: color || "#D0DCA5", life: 0.75 });
+        core.floaters.push({ x, y, text, color: color || "#6EA8DC", life: 0.75 });
       },
 
       kickShake(amount) {
@@ -277,7 +277,7 @@
       },
 
       drawGrid(ctx, w, h, step, offsetX, offsetY) {
-        ctx.strokeStyle = "#1D241E";
+        ctx.strokeStyle = "#161E29";
         ctx.lineWidth = 1;
         const sx = -(offsetX || 0) % step;
         const sy = -(offsetY || 0) % step;

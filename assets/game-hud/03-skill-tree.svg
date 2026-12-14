@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 390" width="588" height="390" role="img" aria-label="Technical Stack and Capabilities">
 <title>Technical Stack — Systems, Mobile, and Full-Stack Web</title>
 <style>
-.disp{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-.sans{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.disp{font-family:'Plus Jakarta Sans','Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.sans{font-family:'Plus Jakarta Sans','Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 .mono{font-family:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Consolas,monospace}
 </style>
-<rect x="1" y="1" width="586" height="388" rx="12" fill="#191F1B" stroke="#2A342D" stroke-width="1.5"/>
-<text class="sans" x="28" y="38" font-size="16" font-weight="700" fill="#F1F0E9">Technical Stack &amp; Capabilities</text>
-<text class="mono" x="560" y="38" text-anchor="end" font-size="12.5" font-weight="600" fill="#B8C58A">FULL-STACK</text>
-<line x1="28" y1="54" x2="560" y2="54" stroke="#2A342D" stroke-width="1"/>
+<rect x="1" y="1" width="586" height="388" rx="12" fill="#0F141C" stroke="#1D2633" stroke-width="1.5"/>
+<text class="sans" x="28" y="38" font-size="16" font-weight="700" fill="#F1F5F9">Technical Stack &amp; Capabilities</text>
+<text class="mono" x="560" y="38" text-anchor="end" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6EA8DC">TOOLKIT</text>
+<line x1="28" y1="54" x2="560" y2="54" stroke="#1D2633" stroke-width="1"/>
 
-<rect x="134" y="70" width="320" height="42" rx="8" fill="#222A24" stroke="#B8C58A" stroke-width="1.4"/>
-<text class="sans" x="294" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#F1F0E9">DSA &amp; Systems Architecture</text>
+<rect x="134" y="70" width="320" height="42" rx="8" fill="#151C26" stroke="#3D73A3" stroke-width="1.4"/>
+<text class="sans" x="294" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#F1F5F9">DSA &amp; Systems Architecture</text>
 
-<path d="M 294 112 L 294 132 L 106 132 L 106 148" fill="none" stroke="#3B473D" stroke-width="1.5"/>
-<path d="M 294 112 L 294 148" fill="none" stroke="#3B473D" stroke-width="1.5"/>
-<path d="M 294 112 L 294 132 L 482 132 L 482 148" fill="none" stroke="#3B473D" stroke-width="1.5"/>
-<line x1="106" y1="218" x2="106" y2="238" stroke="#3B473D" stroke-width="1.5"/>
-<line x1="294" y1="218" x2="294" y2="238" stroke="#3B473D" stroke-width="1.5"/>
-<line x1="482" y1="218" x2="482" y2="238" stroke="#3B473D" stroke-width="1.5"/>
+<path d="M 294 112 L 294 132 L 106 132 L 106 148" fill="none" stroke="#2A3647" stroke-width="1.5"/>
+<path d="M 294 112 L 294 148" fill="none" stroke="#2A3647" stroke-width="1.5"/>
+<path d="M 294 112 L 294 132 L 482 132 L 482 148" fill="none" stroke="#2A3647" stroke-width="1.5"/>
+<line x1="106" y1="218" x2="106" y2="238" stroke="#2A3647" stroke-width="1.5"/>
+<line x1="294" y1="218" x2="294" y2="238" stroke="#2A3647" stroke-width="1.5"/>
+<line x1="482" y1="218" x2="482" y2="238" stroke="#2A3647" stroke-width="1.5"/>
 
 <!-- Row 1 -->
-<rect x="20" y="148" width="172" height="70" rx="8" fill="#111512" stroke="#2A342D"/><text class="mono" x="34" y="176" font-size="14" font-weight="700" fill="#BED4A8">C / C++</text><text class="sans" x="34" y="200" font-size="13" fill="#C0C5BD">Memory &amp; Algorithms</text>
-<rect x="208" y="148" width="172" height="70" rx="8" fill="#111512" stroke="#2A342D"/><text class="mono" x="222" y="176" font-size="14" font-weight="700" fill="#D0DCA5">Java &amp; OOP</text><text class="sans" x="222" y="200" font-size="13" fill="#C0C5BD">Design Patterns</text>
-<rect x="396" y="148" width="172" height="70" rx="8" fill="#111512" stroke="#2A342D"/><text class="mono" x="410" y="176" font-size="14" font-weight="700" fill="#B8C58A">React &amp; Web</text><text class="sans" x="410" y="200" font-size="13" fill="#C0C5BD">TypeScript &amp; UI</text>
+<rect x="20" y="148" width="172" height="70" rx="8" fill="#090D12" stroke="#1D2633"/><text class="mono" x="34" y="176" font-size="14" font-weight="700" fill="#6EA8DC">C / C++</text><text class="sans" x="34" y="200" font-size="13" fill="#B6C2D2">Memory &amp; Algorithms</text>
+<rect x="208" y="148" width="172" height="70" rx="8" fill="#090D12" stroke="#1D2633"/><text class="mono" x="222" y="176" font-size="14" font-weight="700" fill="#E8AD6E">Java &amp; OOP</text><text class="sans" x="222" y="200" font-size="13" fill="#B6C2D2">Design Patterns</text>
+<rect x="396" y="148" width="172" height="70" rx="8" fill="#090D12" stroke="#1D2633"/><text class="mono" x="410" y="176" font-size="14" font-weight="700" fill="#6EA8DC">React &amp; Web</text><text class="sans" x="410" y="200" font-size="13" fill="#B6C2D2">TypeScript &amp; UI</text>
 
 <!-- Row 2 -->
-<rect x="20" y="238" width="172" height="70" rx="8" fill="#111512" stroke="#2A342D"/><text class="mono" x="34" y="266" font-size="14" font-weight="700" fill="#BED4A8">Python</text><text class="sans" x="34" y="290" font-size="13" fill="#C0C5BD">FastAPI &amp; Async</text>
-<rect x="208" y="238" width="172" height="70" rx="8" fill="#111512" stroke="#2A342D"/><text class="mono" x="222" y="266" font-size="14" font-weight="700" fill="#D0DCA5">Android</text><text class="sans" x="222" y="290" font-size="13" fill="#C0C5BD">Kotlin &amp; Compose</text>
-<rect x="396" y="238" width="172" height="70" rx="8" fill="#111512" stroke="#2A342D"/><text class="mono" x="410" y="266" font-size="14" font-weight="700" fill="#B8C58A">Node.js</text><text class="sans" x="410" y="290" font-size="13" fill="#C0C5BD">REST APIs &amp; Sockets</text>
+<rect x="20" y="238" width="172" height="70" rx="8" fill="#090D12" stroke="#1D2633"/><text class="mono" x="34" y="266" font-size="14" font-weight="700" fill="#E8AD6E">Python</text><text class="sans" x="34" y="290" font-size="13" fill="#B6C2D2">FastAPI &amp; Async</text>
+<rect x="208" y="238" width="172" height="70" rx="8" fill="#090D12" stroke="#1D2633"/><text class="mono" x="222" y="266" font-size="14" font-weight="700" fill="#6EA8DC">Android</text><text class="sans" x="222" y="290" font-size="13" fill="#B6C2D2">Kotlin &amp; Compose</text>
+<rect x="396" y="238" width="172" height="70" rx="8" fill="#090D12" stroke="#1D2633"/><text class="mono" x="410" y="266" font-size="14" font-weight="700" fill="#E8AD6E">Node.js</text><text class="sans" x="410" y="290" font-size="13" fill="#B6C2D2">REST APIs &amp; Sockets</text>
 
-<line x1="28" y1="332" x2="560" y2="332" stroke="#2A342D" stroke-width="1"/>
-<text class="sans" x="28" y="362" font-size="13.5" fill="#89938A">Applied Systems: <tspan class="mono" fill="#F1F0E9">DXGI Frame Capture · WebCodecs · End-to-End Encryption</tspan></text>
+<line x1="28" y1="332" x2="560" y2="332" stroke="#1D2633" stroke-width="1"/>
+<text class="sans" x="28" y="362" font-size="13.5" fill="#7B8A9E">Applied Systems: <tspan class="mono" fill="#F1F5F9">DXGI Frame Capture · WebCodecs · End-to-End Encryption</tspan></text>
 </svg>

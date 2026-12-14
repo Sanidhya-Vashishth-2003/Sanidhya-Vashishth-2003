@@ -163,14 +163,14 @@
               const d = s.drones[j];
               if (Math.hypot(b.x - d.x, b.y - d.y) < 23) {
                 hit = true;
-                core.emitBurst(d.x, d.y, "#C77E71", 12);
+                core.emitBurst(d.x, d.y, "#D16C6C", 12);
                 core.kickShake(4);
                 s.drones.splice(j, 1);
                 s.dronesDefeated += 1;
                 const pts = core.gainXp(50, "Anomaly", "coral", true);
                 s.score += pts;
                 core.updateBest("patrol", s.score);
-                core.floatText(d.x, d.y - 10, `+${pts}`, "#E5A095");
+                core.floatText(d.x, d.y - 10, `+${pts}`, "#EB9191");
                 core.sfx("hit");
                 setTimeout(spawnDrone, 1200);
                 break;
@@ -184,13 +184,13 @@
           const pk = s.packets[i];
           pk.rot += dt * 2.4;
           if (Math.hypot(p.x - pk.x, p.y - pk.y) < 28) {
-            core.emitBurst(pk.x, pk.y, "#BED4A8", 8);
+            core.emitBurst(pk.x, pk.y, "#E8AD6E", 8);
             s.packets.splice(i, 1);
             s.packetsCollected += 1;
             const pts = core.gainXp(25, "Data Node", "mint", true);
             s.score += pts;
             core.updateBest("patrol", s.score);
-            core.floatText(pk.x, pk.y - 8, `+${pts}`, "#BED4A8");
+            core.floatText(pk.x, pk.y - 8, `+${pts}`, "#E8AD6E");
             core.sfx("pickup");
             setTimeout(spawnPacket, 1100);
           }
@@ -233,25 +233,25 @@
         ctx.save();
         ctx.translate(cw / 2 - s.cam.x, ch / 2 - s.cam.y);
         core.drawGrid(ctx, WORLD_W, WORLD_H, 64, 0, 0);
-        ctx.strokeStyle = "#2A342D"; ctx.lineWidth = 2;
+        ctx.strokeStyle = "#1D2633"; ctx.lineWidth = 2;
         ctx.strokeRect(16, 16, WORLD_W - 32, WORLD_H - 32);
 
-        ctx.strokeStyle = "#222A24"; ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = "#151C26"; ctx.setLineDash([6, 6]);
         core.QUESTS.forEach((q) => { ctx.beginPath(); ctx.moveTo(800, 520); ctx.lineTo(q.x, q.y); ctx.stroke(); });
         ctx.setLineDash([]);
 
         if (s.waypoint) {
-          ctx.strokeStyle = "#D0DCA5"; ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#6EA8DC"; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(s.waypoint.x, s.waypoint.y, 12, 0, Math.PI * 2); ctx.stroke();
         }
 
         core.QUESTS.forEach((q) => {
           const cleared = core.discovered.has(q.id);
           const near = s.nearbyPortal && s.nearbyPortal.id === q.id;
-          const col = cleared ? "#9DB78A" : q.isBoss ? "#D0DCA5" : "#B8C58A";
+          const col = cleared ? "#72C8A5" : q.isBoss ? "#E8AD6E" : "#6EA8DC";
           const pulse = core.reducedMotion ? 0 : Math.sin(now / 360 + q.num) * 4;
           ctx.save(); ctx.translate(q.x, q.y);
-          ctx.fillStyle = "#191F1B"; ctx.strokeStyle = near ? "#F1F0E9" : col; ctx.lineWidth = near ? 3 : 2;
+          ctx.fillStyle = "#0F141C"; ctx.strokeStyle = near ? "#F1F5F9" : col; ctx.lineWidth = near ? 3 : 2;
           ctx.beginPath();
           const sides = q.isBoss ? 8 : 6;
           for (let i = 0; i < sides; i++) {
@@ -265,34 +265,34 @@
           ctx.globalAlpha = 1;
           ctx.fillStyle = col; ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.textAlign = "center";
           ctx.fillText(cleared ? "✓" : q.isBoss ? "Flagship" : `0${q.num - 1}`, 0, 4);
-          ctx.fillStyle = "#F1F0E9"; ctx.font = "600 13px 'Manrope', sans-serif";
+          ctx.fillStyle = "#F1F5F9"; ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
           ctx.fillText(q.title, 0, q.radius + 24);
           ctx.restore();
         });
 
         s.packets.forEach((pk) => {
           ctx.save(); ctx.translate(pk.x, pk.y); ctx.rotate(core.reducedMotion ? 0 : pk.rot);
-          ctx.fillStyle = "#BED4A8"; ctx.fillRect(-7, -7, 14, 14);
-          ctx.strokeStyle = "#111512"; ctx.lineWidth = 1.5; ctx.strokeRect(-7, -7, 14, 14);
+          ctx.fillStyle = "#E8AD6E"; ctx.fillRect(-7, -7, 14, 14);
+          ctx.strokeStyle = "#090D12"; ctx.lineWidth = 1.5; ctx.strokeRect(-7, -7, 14, 14);
           ctx.restore();
         });
 
         s.drones.forEach((d) => {
           ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(Math.atan2(d.vy, d.vx));
-          ctx.fillStyle = "#C77E71"; ctx.beginPath();
+          ctx.fillStyle = "#D16C6C"; ctx.beginPath();
           ctx.moveTo(16, 0); ctx.lineTo(-12, 11); ctx.lineTo(-7, 0); ctx.lineTo(-12, -11);
           ctx.closePath(); ctx.fill(); ctx.restore();
         });
 
-        ctx.fillStyle = "#D0DCA5";
+        ctx.fillStyle = "#6EA8DC";
         s.bullets.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill(); });
 
         core.drawEffects(ctx);
 
         const p = s.player;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.fillStyle = p.hitFlash > 0 ? "#C77E71" : "#B8C58A";
-        ctx.strokeStyle = "#F1F0E9"; ctx.lineWidth = 2;
+        ctx.fillStyle = p.hitFlash > 0 ? "#D16C6C" : "#3D73A3";
+        ctx.strokeStyle = "#F1F5F9"; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-12, 12); ctx.lineTo(-6, 0); ctx.lineTo(-12, -12);
         ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
 
@@ -300,10 +300,10 @@
       },
       drawMinimap(mctx) {
         core.QUESTS.forEach((q) => {
-          mctx.fillStyle = core.discovered.has(q.id) ? "#9DB78A" : q.isBoss ? "#D0DCA5" : "#B8C58A";
+          mctx.fillStyle = core.discovered.has(q.id) ? "#72C8A5" : q.isBoss ? "#E8AD6E" : "#6EA8DC";
           mctx.fillRect((q.x / WORLD_W) * 128 - 2.5, (q.y / WORLD_H) * 80 - 2.5, 5, 5);
         });
-        mctx.fillStyle = "#F1F0E9";
+        mctx.fillStyle = "#F1F5F9";
         mctx.fillRect((s.player.x / WORLD_W) * 128 - 2, (s.player.y / WORLD_H) * 80 - 2, 4, 4);
       },
     };
